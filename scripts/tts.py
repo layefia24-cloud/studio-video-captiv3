@@ -72,10 +72,12 @@ if a.voix and not os.path.exists(a.voix):
     if nom not in CAT:
         sys.exit(f'voix inconnue : {a.voix}  (voir  tts.py --liste-voix)')
     a.voix = os.path.join(PRETES, nom + '.pt')
+    TEXTE_FR = CAT[nom]['langue'] == 'français'
     if a.lang is None: a.lang = CAT[nom]['lang']
     if a.speed is None: a.speed = CAT[nom]['speed']
     print(f"Voix prête : {nom} — {CAT[nom]['description']}", flush=True)
 a.lang = a.lang or 'fr'; a.speed = a.speed or 1.0
+if 'TEXTE_FR' not in dir(): TEXTE_FR = a.lang == 'fr'
 if a.ref and not a.ref_text:
     sys.exit("--ref demande --ref-text (le texte exact dit dans l'extrait)")
 
@@ -155,6 +157,15 @@ else:
 if a.garder_voix:
     prompt.save(a.garder_voix); print('Voix enregistrée :', a.garder_voix)
 
+def phrase_ok(x, p):
+    # Durée parlée attendue : au moins 1 s pour 24 lettres (débit très rapide), sinon la phrase a été avalée.
+    lettres = len(re.sub(r'[^\w]', '', p))
+    f = max(1, int(sr * 0.05)); n = len(x) // f
+    if n == 0: return False
+    rms = np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1))
+    parle = (rms > max(0.02, 0.25 * float(np.percentile(rms, 95)))).sum() * 0.05
+    return parle >= lettres / 24 / max(a.speed, 0.5)
+
 segs, t = [], 0.0
 for i, p in enumerate(parts):
     if i == 0 and first is not None:
@@ -162,6 +173,17 @@ for i, p in enumerate(parts):
     else:
         print(f'[{i + 1}/{len(parts)}]', p, flush=True)
         s = m.generate(text=p, voice_clone_prompt=prompt, **opts)[0]
+        # Contrôle : une phrase avalée (trop courte ou presque muette) est refaite avec un autre tirage,
+        # puis, pour un texte français lu avec un accent marqué, avec l'accent léger (langue fr).
+        for essai in range(3):
+            if phrase_ok(np.asarray(s, dtype=np.float32), p): break
+            o = dict(opts)
+            if essai == 2:
+                if not (TEXTE_FR and a.lang != 'fr'): break
+                o['language'] = 'fr'
+            print('  phrase mal lue, nouvel essai', flush=True)
+            torch.manual_seed(a.seed + 100 + essai); np.random.seed(a.seed + 100 + essai)
+            s = m.generate(text=p, voice_clone_prompt=prompt, **o)[0]
     s = np.asarray(s, dtype=np.float32)
     segs.append((p, t, t + len(s) / sr)); t += len(s) / sr + a.pause
     out += [s, np.zeros(int(sr * a.pause), dtype=np.float32)]
