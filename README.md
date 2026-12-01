@@ -6,6 +6,7 @@ Kit du skill **Studio vidéo CAPTIV** : moteur de rendu et look book pour fabriq
 
 - `SKILL.md` : la méthode de travail et les instructions du skill
 - `references/` : le look book en codes (`codes.md`), les styles, les cibles, les exemples de configuration et les vignettes de chaque code
+- `voix-pretes/` : les voix IA prêtes à l'emploi choisies par STUDIO CAPTIV (`.pt` + échantillon `.mp3`, liste dans `voix.json`, `tts.py --liste-voix`)
 - `scripts/` : le moteur (`short.js`, `premium.js`, `render.mjs`, `engine.html`), les outils Python (`guide.py`, `prepare.py`, `tts.py` : voix IA OmniVoice en français et en wolof) et les polices
 - `outils/` : outils complémentaires (`OUTILS.md`), le pack video-agent-skills et reanimate (licences MIT)
 

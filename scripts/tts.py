@@ -15,6 +15,12 @@ Faire choisir la voix à l'utilisateur (6 échantillons sur le début de SON tex
   python3 tts.py voix.txt --voix voix/03_….pt    -> toute la voix off avec exactement la voix choisie.
   Garde le .pt choisi : la même voix resservira pour toutes ses vidéos.
 
+Voix prêtes du kit (choisies par STUDIO CAPTIV, dossier voix-pretes/, échantillon .mp3 à côté de chaque voix) :
+  python3 tts.py --liste-voix                          liste les voix prêtes
+  python3 tts.py voix.txt --voix homme_fr_pub_adulte   toute la voix off avec cette voix
+  La langue, l'accent et la vitesse de chaque voix sont appliqués automatiquement (--lang / --speed restent possibles).
+  Les voix « _wo_ » parlent wolof : le texte doit être en wolof.
+
 Choisir la voix soi-même (la même voix est gardée sur toutes les phrases) :
   (rien)                         voix féminine française par défaut : "female, young adult, moderate pitch", --seed 0
   --instruct "female, low pitch" voix décrite, attributs en anglais séparés par des virgules :
@@ -36,15 +42,16 @@ Sans carte graphique, compte environ 5 s de calcul par seconde de voix (--steps 
 import argparse, os, re, sys
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument('texte', help='fichier texte (ou le texte lui-même)')
+ap.add_argument('texte', nargs='?', help='fichier texte (ou le texte lui-même)')
 ap.add_argument('--out', default='work/voix_ia.wav')
-ap.add_argument('--lang', default='fr', help='fr (français), wo (wolof), ou tout code pris en charge par OmniVoice')
+ap.add_argument('--lang', default=None, help='fr (français), wo (wolof), ou tout code pris en charge par OmniVoice')
 ap.add_argument('--instruct', default='female, young adult, moderate pitch', help='description de la voix (en anglais), ex. "male, low pitch"')
 ap.add_argument('--ref', help='extrait audio de 3 à 10 s à cloner (avec accord de la personne)')
 ap.add_argument('--ref-text', help="texte exact dit dans l'extrait --ref")
-ap.add_argument('--voix', help='voix enregistrée avec --garder-voix (.pt)')
+ap.add_argument('--voix', help='nom d\'une voix prête (voir --liste-voix) ou voix enregistrée avec --garder-voix (.pt)')
+ap.add_argument('--liste-voix', action='store_true', help='liste les voix prêtes du kit')
 ap.add_argument('--garder-voix', help='enregistre la voix utilisée dans ce fichier .pt')
-ap.add_argument('--speed', type=float, default=1.0, help='> 1 plus rapide, < 1 plus lent')
+ap.add_argument('--speed', type=float, default=None, help='> 1 plus rapide, < 1 plus lent')
 ap.add_argument('--pause', type=float, default=0.25, help='silence entre les phrases (s)')
 ap.add_argument('--steps', type=int, default=32, help='étapes de calcul (16 = deux fois plus rapide, un peu moins net)')
 ap.add_argument('--seed', type=int, default=0, help='change la voix choisie automatiquement')
@@ -52,6 +59,23 @@ ap.add_argument('--words', action='store_true', help='écrit aussi words.json (t
 ap.add_argument('--catalogue', choices=['femme', 'homme'], help='écrit 6 échantillons de voix dans --out (dossier, par défaut voix/) pour faire choisir')
 ap.add_argument('--model', default='k2-fsa/OmniVoice')
 a = ap.parse_args()
+import json
+PRETES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voix-pretes')
+CAT = json.load(open(os.path.join(PRETES, 'voix.json'), encoding='utf-8')) if os.path.exists(os.path.join(PRETES, 'voix.json')) else {}
+if a.liste_voix:
+    for nom, v in CAT.items(): print(f"{nom:36} {v['description']}  (échantillon : voix-pretes/{nom}.mp3)")
+    sys.exit(0)
+if not a.texte:
+    ap.error('texte manquant')
+if a.voix and not os.path.exists(a.voix):
+    nom = os.path.basename(a.voix).removesuffix('.pt')
+    if nom not in CAT:
+        sys.exit(f'voix inconnue : {a.voix}  (voir  tts.py --liste-voix)')
+    a.voix = os.path.join(PRETES, nom + '.pt')
+    if a.lang is None: a.lang = CAT[nom]['lang']
+    if a.speed is None: a.speed = CAT[nom]['speed']
+    print(f"Voix prête : {nom} — {CAT[nom]['description']}", flush=True)
+a.lang = a.lang or 'fr'; a.speed = a.speed or 1.0
 if a.ref and not a.ref_text:
     sys.exit("--ref demande --ref-text (le texte exact dit dans l'extrait)")
 
