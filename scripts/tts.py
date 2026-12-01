@@ -158,13 +158,13 @@ if a.garder_voix:
     prompt.save(a.garder_voix); print('Voix enregistrée :', a.garder_voix)
 
 def phrase_ok(x, p):
-    # Durée parlée attendue : au moins 1 s pour 24 lettres (débit très rapide), sinon la phrase a été avalée.
+    # Durée parlée attendue : une voix normale tient 20 à 30 lettres par seconde parlée ; au-delà de 45, la phrase a été avalée.
     lettres = len(re.sub(r'[^\w]', '', p))
     f = max(1, int(sr * 0.05)); n = len(x) // f
     if n == 0: return False
     rms = np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1))
     parle = (rms > max(0.02, 0.25 * float(np.percentile(rms, 95)))).sum() * 0.05
-    return parle >= lettres / 24 / max(a.speed, 0.5)
+    return parle >= lettres / 45 / max(a.speed, 0.5)
 
 segs, t = [], 0.0
 for i, p in enumerate(parts):
