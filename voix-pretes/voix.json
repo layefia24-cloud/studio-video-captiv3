@@ -1,290 +1,416 @@
 {
- "femme_fr_accent_cameroun_marque": {
-  "description": "Femme, français avec un accent camerounais (douala) marqué",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "camerounais marqué",
-  "style": "naturel",
-  "lang": "dua",
-  "speed": 1.0
- },
- "femme_fr_accent_cotedivoire_leger": {
-  "description": "Femme, français avec un léger accent ivoirien (baoulé)",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "ivoirien léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "femme_fr_accent_cotedivoire_leger_2": {
-  "description": "Femme, voix plus aiguë, français avec un léger accent ivoirien (dioula)",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "ivoirien léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "femme_fr_accent_cotedivoire_leger_3": {
-  "description": "Femme, français avec un léger accent ivoirien (dioula)",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "ivoirien léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "femme_fr_accent_cotedivoire_marque": {
-  "description": "Femme, français avec un accent ivoirien (baoulé) marqué",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "ivoirien marqué",
-  "style": "naturel",
-  "lang": "bci",
-  "speed": 1.0
- },
- "femme_fr_accent_cotedivoire_marque_2": {
-  "description": "Femme, français avec un accent ivoirien (dioula) marqué",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "ivoirien marqué",
-  "style": "naturel",
-  "lang": "dyu",
-  "speed": 1.0
- },
- "femme_fr_accent_rwanda_leger": {
-  "description": "Femme, français avec un léger accent rwandais",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "rwandais léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "femme_fr_accent_senegal_marque": {
-  "description": "Femme, français avec un accent sénégalais (wolof) marqué",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "sénégalais marqué",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "femme_fr_accent_senegal_marque_2": {
-  "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué",
-  "genre": "femme",
-  "langue": "français",
-  "accent": "sénégalais marqué",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "femme_wo_adulte": {
-  "description": "Femme adulte qui parle wolof",
-  "genre": "femme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "femme_wo_jeune": {
-  "description": "Femme jeune qui parle wolof",
-  "genre": "femme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "femme_wo_jeune_2": {
-  "description": "Femme jeune qui parle wolof (deuxième timbre)",
-  "genre": "femme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "homme_fr_accent_cotedivoire_leger": {
-  "description": "Homme, français avec un léger accent ivoirien (baoulé)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "ivoirien léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_accent_senegal_leger": {
-  "description": "Homme, voix très grave, français avec un léger accent sénégalais",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "sénégalais léger",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_accent_senegal_marque": {
-  "description": "Homme, voix très grave, français avec un accent sénégalais marqué",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "sénégalais marqué",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "homme_fr_adulte_grave": {
-  "description": "Homme adulte, voix grave, posée",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_adulte_grave_2": {
-  "description": "Homme adulte, voix grave (deuxième timbre)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_adulte_grave_3": {
-  "description": "Homme adulte, voix grave (troisième timbre)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_adulte_tres_grave": {
-  "description": "Homme adulte, voix très grave",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_adulte_tres_grave_2": {
-  "description": "Homme adulte, voix très grave (deuxième timbre)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_decontracte_adulte": {
-  "description": "Homme adulte, voix grave, ton décontracté",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "décontracté",
-  "lang": "fr",
-  "speed": 0.95
- },
- "homme_fr_decontracte_jeune": {
-  "description": "Homme jeune, voix grave, ton décontracté",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "décontracté",
-  "lang": "fr",
-  "speed": 0.95
- },
- "homme_fr_jeune_grave": {
-  "description": "Homme jeune, voix grave",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_jeune_grave_2": {
-  "description": "Homme jeune, voix grave (deuxième timbre)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_jeune_tres_grave": {
-  "description": "Homme jeune, voix très grave",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_jeune_tres_grave_2": {
-  "description": "Homme jeune, voix très grave (deuxième timbre)",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "fr",
-  "speed": 1.0
- },
- "homme_fr_pub_adulte": {
-  "description": "Homme adulte, voix grave, ton publicitaire",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "publicitaire",
-  "lang": "fr",
-  "speed": 1.1
- },
- "homme_fr_pub_jeune": {
-  "description": "Homme jeune, voix grave, ton publicitaire énergique",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "publicitaire",
-  "lang": "fr",
-  "speed": 1.1
- },
- "homme_fr_pub_jeune_tres_grave": {
-  "description": "Homme jeune, voix très grave, ton publicitaire",
-  "genre": "homme",
-  "langue": "français",
-  "accent": "aucun",
-  "style": "publicitaire",
-  "lang": "fr",
-  "speed": 1.1
- },
- "homme_wo_adulte_tres_grave": {
-  "description": "Homme adulte, voix très grave, qui parle wolof",
-  "genre": "homme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "homme_wo_jeune_tres_grave": {
-  "description": "Homme jeune, voix très grave, qui parle wolof",
-  "genre": "homme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- },
- "homme_wo_senior": {
-  "description": "Homme âgé, voix grave, qui parle wolof",
-  "genre": "homme",
-  "langue": "wolof",
-  "accent": "aucun",
-  "style": "naturel",
-  "lang": "wo",
-  "speed": 1.0
- }
+  "femme_fr_accent_cameroun_marque": {
+    "description": "Femme, français avec un accent camerounais (douala) marqué",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "camerounais marqué",
+    "style": "naturel",
+    "lang": "dua",
+    "speed": 1.0
+  },
+  "femme_fr_accent_cotedivoire_leger": {
+    "description": "Femme, français avec un léger accent ivoirien (baoulé)",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "ivoirien léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_accent_cotedivoire_leger_2": {
+    "description": "Femme, voix plus aiguë, français avec un léger accent ivoirien (dioula)",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "ivoirien léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_accent_cotedivoire_leger_3": {
+    "description": "Femme, français avec un léger accent ivoirien (dioula)",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "ivoirien léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_accent_cotedivoire_marque": {
+    "description": "Femme, français avec un accent ivoirien (baoulé) marqué",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "ivoirien marqué",
+    "style": "naturel",
+    "lang": "bci",
+    "speed": 1.0
+  },
+  "femme_fr_accent_cotedivoire_marque_2": {
+    "description": "Femme, français avec un accent ivoirien (dioula) marqué",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "ivoirien marqué",
+    "style": "naturel",
+    "lang": "dyu",
+    "speed": 1.0
+  },
+  "femme_fr_accent_rwanda_leger": {
+    "description": "Femme, français avec un léger accent rwandais",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "rwandais léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_accent_senegal_marque_2": {
+    "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "sénégalais marqué",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "femme_fr_accent_senegal_marque_2_energique": {
+    "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué, ton plus énergique et rythmé",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "sénégalais marqué",
+    "style": "énergique",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "femme_fr_decontracte_adulte": {
+    "description": "Femme adulte, ton décontracté, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_decontracte_jeune": {
+    "description": "Femme jeune, ton décontracté, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "femme_fr_energique_adulte": {
+    "description": "Femme adulte, ton énergique, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "femme_fr_energique_adulte_grave": {
+    "description": "Femme adulte, voix grave, ton énergique, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "femme_fr_energique_jeune_grave": {
+    "description": "Femme jeune, voix grave, ton énergique, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "femme_fr_pub_adulte": {
+    "description": "Femme adulte, ton publicitaire, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.08
+  },
+  "femme_fr_pub_jeune": {
+    "description": "Femme jeune, ton publicitaire, vivant et naturel",
+    "genre": "femme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.08
+  },
+  "femme_wo_adulte": {
+    "description": "Femme adulte qui parle wolof",
+    "genre": "femme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "femme_wo_jeune": {
+    "description": "Femme jeune qui parle wolof",
+    "genre": "femme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "femme_wo_jeune_2": {
+    "description": "Femme jeune qui parle wolof (deuxième timbre)",
+    "genre": "femme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "homme_fr_accent_cotedivoire_leger": {
+    "description": "Homme, français avec un léger accent ivoirien (baoulé)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "ivoirien léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_accent_senegal_leger": {
+    "description": "Homme, voix très grave, français avec un léger accent sénégalais",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "sénégalais léger",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_accent_senegal_leger_energique": {
+    "description": "Homme, voix très grave, français avec un léger accent sénégalais, ton plus énergique et rythmé",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "sénégalais léger",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_accent_senegal_marque": {
+    "description": "Homme, voix très grave, français avec un accent sénégalais marqué",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "sénégalais marqué",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "homme_fr_accent_senegal_marque_energique": {
+    "description": "Homme, voix très grave, français avec un accent sénégalais marqué, ton plus énergique et rythmé",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "sénégalais marqué",
+    "style": "énergique",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "homme_fr_adulte_grave": {
+    "description": "Homme adulte, voix grave, posée",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_adulte_grave_2": {
+    "description": "Homme adulte, voix grave (deuxième timbre)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_adulte_grave_3": {
+    "description": "Homme adulte, voix grave (troisième timbre)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_adulte_tres_grave": {
+    "description": "Homme adulte, voix très grave",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_adulte_tres_grave_2": {
+    "description": "Homme adulte, voix très grave (deuxième timbre)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_decontracte_adulte": {
+    "description": "Homme adulte, voix grave, ton décontracté",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 0.95
+  },
+  "homme_fr_decontracte_adulte_tres_grave": {
+    "description": "Homme adulte, voix très grave, ton décontracté, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_decontracte_jeune": {
+    "description": "Homme jeune, voix grave, ton décontracté",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 0.95
+  },
+  "homme_fr_energique_adulte_tres_grave": {
+    "description": "Homme adulte, voix très grave, ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_adulte_tres_grave_2": {
+    "description": "Homme adulte, voix très grave, ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_jeune_grave": {
+    "description": "Homme jeune, voix grave, ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_jeune_grave": {
+    "description": "Homme jeune, voix grave",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_jeune_grave_2": {
+    "description": "Homme jeune, voix grave (deuxième timbre)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_jeune_tres_grave": {
+    "description": "Homme jeune, voix très grave",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_jeune_tres_grave_2": {
+    "description": "Homme jeune, voix très grave (deuxième timbre)",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "fr",
+    "speed": 1.0
+  },
+  "homme_fr_pub_adulte": {
+    "description": "Homme adulte, voix grave, ton publicitaire",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_pub_adulte_tres_grave": {
+    "description": "Homme adulte, voix très grave, ton publicitaire, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.08
+  },
+  "homme_fr_pub_jeune": {
+    "description": "Homme jeune, voix grave, ton publicitaire énergique",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_pub_jeune_tres_grave": {
+    "description": "Homme jeune, voix très grave, ton publicitaire",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_wo_adulte_tres_grave": {
+    "description": "Homme adulte, voix très grave, qui parle wolof",
+    "genre": "homme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "homme_wo_jeune_tres_grave": {
+    "description": "Homme jeune, voix très grave, qui parle wolof",
+    "genre": "homme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  },
+  "homme_wo_senior": {
+    "description": "Homme âgé, voix grave, qui parle wolof",
+    "genre": "homme",
+    "langue": "wolof",
+    "accent": "aucun",
+    "style": "naturel",
+    "lang": "wo",
+    "speed": 1.0
+  }
 }

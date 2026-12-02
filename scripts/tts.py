@@ -63,7 +63,7 @@ import json
 PRETES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voix-pretes')
 CAT = json.load(open(os.path.join(PRETES, 'voix.json'), encoding='utf-8')) if os.path.exists(os.path.join(PRETES, 'voix.json')) else {}
 if a.liste_voix:
-    for nom, v in CAT.items(): print(f"{nom:36} {v['description']}  (échantillon : voix-pretes/{nom}.mp3)")
+    for nom, v in CAT.items(): print(f"{nom:42} {v['description']}  (échantillon : voix-pretes/{nom}.mp3)")
     sys.exit(0)
 if not a.texte:
     ap.error('texte manquant')
