@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow.
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -203,3 +203,36 @@ Fond noir avec sol quadrillé, barre de progression segmentée en couleurs (un s
 | N7 | Brouillon + feu rouge / vert | Validation avant envoi |
 | N8 | Chef + sous-tâches | Hiérarchie, délégation |
 | N9 | Couverture du guide + téléphone avec mot-clé | Fin qui collecte des contacts |
+
+## M · Motion explicatif « dossier sombre » et « toile blanche » (scène `motion`)
+
+Tiré de l'analyse image par image d'un style de Reels éducatifs très regardé (`lecons-motion.md`). Cadre : titre cinématique en haut, animation au centre, personne en bas (`aroll:"bottom"`), un seul accent rouge. Marche en 9:16 et en 16:9. Réglages : `motion.md`. Exemples : `exemple-motion-9x16.json`, `exemple-motion-16x9.json`.
+
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| M1 | Titre cinématique souligné rouge, un mot en italique | `title` (`top`, `main` avec `*mot*`) | ✅ |
+| M2 | Entonnoir de disques rouges 3D (chapitres) | `funnel` (`items`) | ✅ |
+| M3 | Foule en anneaux + icône centrale + pilule | `crowd` `mode:"ring"`, `center`, `label`, `red` | ✅ |
+| M4 | Grille d'audience + point d'interrogation | `crowd` `mode:"grid"`, `q` | ✅ |
+| M5 | Pipeline de nœuds reliés (système, parcours) | `flow` (`nodes`, `links`) | ✅ |
+| M6 | Échange entre deux personnes (thème clair) | `bg:"light"` + `flow` en ronds + `icon` money | ✅ |
+| M7 | Document ou objet réel aux coins arrondis | `card` (`src`) ou `card` + `script` | ✅ |
+| M8 | Téléphone / vidéo arrondie | `card` `phone:true` (`src` ou `aroll:true`) | ✅ |
+| M9 | Avatars en orbite autour d'un objet | `orbit` (`imgs`, `center`) | ✅ |
+| M10 | Boîte de script, mots forts en couleur | `script` (`lines` avec `*mot*`) | ✅ |
+| M11 | Courbe de croissance lumineuse | `chart` (`points`, `value`) | ✅ |
+| M12 | Compteur / profil qui grimpe | `counter` (+ `icon` user ou `card` profil) | ✅ |
+| M13 | Prompt d'IA qui s'écrit | `prompt` (`text`) | ✅ |
+| M14 | Options en tuiles, la bonne en rouge | `icon` × 3, `accent:true` sur le choix | ✅ |
+| M15 | Objet focal lumineux (cerveau, idée) | `image` (PNG fourni) ou `icon` `tile:"glow"` | ≈ (pas de 3D) |
+| M16 | Chronomètre | `clock` (`label`) | ✅ |
+| M17 | Pilule d'emphase | `pill` | ✅ |
+| M18 | Grand mot en capitales sur la personne | `aroll:"full"` + `word` (`text`, `small`) | ✅ |
+| M19 | Toile blanche, phrase qui s'écrit, mot clé en boîte bleue (16:9) | `bg:"canvas"` + `typeline` (`[mot]`) | ✅ |
+| M20 | Pastilles numérotées au bout de fils (chapitres) | `badges` `lines:true` | ✅ |
+| M21 | Anneau de pourcentage, personne décalée à droite | `aroll:"right"` + `donut` | ✅ |
+| M22 | Mur de références + balayage bleu | `grid` (`imgs`, `sweep`) + `cam` | ✅ |
+| M23 | Annotations à trait courbe autour d'un exemple | `card` + `callout` × 3 | ✅ |
+| M24 | Fin « commente le mot » + visuel du cadeau | `title` + `card`/`script` + `pill` | ✅ |
+
+Transitions de la famille : `tin` = `zoomblur` (le plus fréquent), `wipeup` (feuille blanche qui monte), `slideup`, `whip`, `pop`, `dip` (retour à la personne).

@@ -232,7 +232,7 @@ async function sceneCTA(t,lt,sc){themeBG(sc,lt);const T=TH(sc);const k=back(rp(l
  if(sc.icons){for(let i=0;i<5;i++){const kk=back(rp(lt,.4+i*.06,.6+i*.06));word(sc.icons,W/2+(i-2)*u*8,H*.63,u*5*kk,{w:700,col:T.acc})}}}
 
 const RUN={face:sceneFace,cutaway:sceneCut,cards:sceneCards,pip:scenePip,split:sceneSplit,end:sceneEnd,kinetic:sceneKinetic,graph:sceneGraph,bento:sceneBento,avatar:sceneAvatar,object:sceneObject,phoneui:scenePhoneUI,cta:sceneCTA};
-window.seek=async function(t){const sc=C.scenes.find(s=>t>=s.t0&&t<s.t1)||C.scenes.at(-1);const lt=t-sc.t0;x.save();x.clearRect(0,0,W,H);await (RUN[sc.type]||sceneFace)(t,lt,sc);x.restore();
+window.seek=async function(t){const sc=C.scenes.find(s=>t>=s.t0&&t<s.t1)||C.scenes.at(-1);const lt=t-sc.t0;x.save();x.clearRect(0,0,W,H);const run=()=>(RUN[sc.type]||sceneFace)(t,lt,sc);if(sc.type!='motion'&&window.MOTION&&C.dynamique!==false&&sc.type!='end')await MOTION.dynamic(t,lt,sc,run);else await run();x.restore();
  if(sc.type!='face'&&sc.type!='end'&&(sc.captions===true||(C.faceless&&sc.captions!==false&&!['cta'].includes(sc.type)&&!(sc.caption||sc.lines||sc.title||sc.big||sc.counter!=null||sc.items&&sc.type=='cards'))))captions(t,sc);
  if(sc.fx=='leak')leak(lt,.35);else if(sc.fx=='flash')flash(lt,.18);
  if(C.watermark&&sc.type!='end'){word(C.watermark,W*.86,H*.94,u*2.6,{w:700,col:'rgba(255,255,255,.7)'})}};
@@ -250,4 +250,5 @@ window.seek=async function(t){const sc=C.scenes.find(s=>t>=s.t0&&t<s.t1)||C.scen
 <script src="/__engine/effets.js"></script>
 <script src="/__engine/effets2.js"></script>
 <script src="/__engine/remake.js"></script>
+<script src="/__engine/motion.js"></script>
 </body></html>

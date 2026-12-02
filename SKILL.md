@@ -1,6 +1,6 @@
 ---
 name: studio-video-captiv
-description: Studio de montage vidéo complet (STUDIO CAPTIV) pour fabriquer des Reels, TikTok, Shorts et vidéos 16:9 face caméra ou sans visage, avec voix IA gratuite, sous-titres et motion design, en suivant le look book et ses codes (L1–L17, P1–P17, A1–A10, B1–B20, E1–E15, X1–X31, O1–O21, SS). À utiliser dès qu'on demande une vidéo, un montage, une animation, un code du look book (« mets du P03 »), un plan de vidéo ou un guide des références.
+description: Studio de montage vidéo complet (STUDIO CAPTIV) pour fabriquer des Reels, TikTok, Shorts et vidéos 16:9 face caméra ou sans visage, avec voix IA gratuite, sous-titres et motion design, en suivant le look book et ses codes (L1–L17, P1–P17, A1–A10, B1–B20, E1–E15, X1–X31, O1–O21, M1–M24, SS). À utiliser dès qu'on demande une vidéo, un montage, une animation, un code du look book (« mets du P03 »), un plan de vidéo ou un guide des références.
 ---
 
 # Studio vidéo CAPTIV
@@ -23,7 +23,7 @@ Ce skill contient tout le studio : le moteur de rendu (`scripts/`), le look book
 Pour un freelance, le plan et le guide servent à faire valider le client avant la fabrication.
 
 ## 2. Les codes du look book
-Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des 132 looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
+Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des 156 looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
 
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :
@@ -36,6 +36,8 @@ Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au prem
 
 ## 4. Fabriquer
 **Vidéo d'inspiration** (« je veux ce style de montage pour ma vidéo ») : suis `references/remake.md`. Par défaut, on **s'inspire** : on tire la recette de style (rythme, typo, effets signature) avec reanimate (`outils/reanimate/`), puis la scène `remake` (`scripts/remake.js`) la rejoue sur les mots de l'utilisateur, à ses couleurs (`palette.py` → `colors`), avec des effets choisis pour sa niche et ses propres images. La copie fidèle des animations reste possible s'il la demande. On vérifie toujours côte à côte avec l'inspiration.
+
+**Vidéo d'animation à recréer** (explainer, pub en motion design, vidéo sans visage, style « toile blanche » 16:9, Reel « titre en haut, animation au centre, personne en bas ») : scène `motion` (`scripts/motion.js`, codes M1–M24, réglages `references/motion.md`), méthode de décomposition dans `references/remake.md` section 7. Avant un Reel éducatif rythmé, lis `references/lecons-motion.md` : un changement visible toutes les 0,5 à 1 s, un seul accent de couleur, retour à la personne sur les phrases de transition.
 
 La chaîne complète, ses contrôles et les règles de pro (coupe, son, plans qui changent à chaque phrase, bruitages, musique, formats, pièges) : `references/montage-pro.md`. Lis-le avant ta première vidéo de la session.
 
@@ -50,11 +52,11 @@ La chaîne complète, ses contrôles et les règles de pro (coupe, son, plans qu
    **Wolof** : `python3 <studio>/scripts/tts.py voix.txt --lang wo --words`, puis `prepare.py work/voix_ia.wav --audio-only` **sans** `--words` : Whisper ne connaît pas le wolof, on garde le `work/words.json` estimé par `tts.py`. Sous-titres en wolof : texte du script tel quel, orthographe donnée par l'utilisateur.
 2. **Vidéo face caméra** : `python3 <studio>/scripts/prepare.py video.mp4 --words [--masks]` → images, voix, mots minutés, masques.
 3. **Sous-titres** : affiche le texte du script, pas la transcription (qui écorche les noms de marque) ; recale les mots du script sur les temps de `words.json`.
-4. **config.json** : scènes calées sur les mots, un changement visible toutes les 1,5 à 3 s. Réglages : `references/config.md` (face caméra et sans visage), `references/lookbook.md` (format court), `references/premium.md` (premium et scènes produit), `references/editorial.md` (style éditorial crème sans visage, scène `ed`), `references/effets.md` (effets derrière la personne X1–X16 et objets illustrés O1–O6, scène `fx`, avec `prepare.py --masks`). Les couleurs viennent toujours de la marque de la personne : `python3 <studio>/scripts/palette.py logo.png` donne le bloc de couleurs à mettre dans le config. Exemples : `scripts/example-config.json`, `scripts/example-sans-visage.json`, `references/exemple-premium-16x9.json`.
+4. **config.json** : scènes calées sur les mots, **un changement visible toutes les 0,5 à 1 s, par défaut pour toute vidéo** (règle tirée de l'étude des Reels éducatifs, `references/lecons-motion.md`) : une scène, un objet qui arrive, une clé de caméra. Le moteur aide tout seul (mouvement automatique, `"dynamique"` dans `references/config.md`) : léger zoom continu sur chaque scène, recadrage serré/large toutes les 0,95 s, transition automatique entre deux scènes. Mets `"dynamique": false` seulement si l'utilisateur demande un style calme (formation longue, luxe). **Avant chaque rendu** : `python3 <studio>/scripts/rythme.py config.json` (✗ = trou trop long : ajoute un calque, une clé `cam` ou coupe la scène ; `--cible calme` pour un style calme demandé). Réglages : `references/config.md` (face caméra et sans visage), `references/lookbook.md` (format court), `references/premium.md` (premium et scènes produit), `references/editorial.md` (style éditorial crème sans visage, scène `ed`), `references/motion.md` (motion design explicatif 9:16 et 16:9, scène `motion`, codes M), `references/effets.md` (effets derrière la personne X1–X16 et objets illustrés O1–O6, scène `fx`, avec `prepare.py --masks`). Les couleurs viennent toujours de la marque de la personne : `python3 <studio>/scripts/palette.py logo.png` donne le bloc de couleurs à mettre dans le config. Exemples : `scripts/example-config.json`, `scripts/example-sans-visage.json`, `references/exemple-premium-16x9.json`.
 5. **Contrôle** : `node <studio>/scripts/render.mjs --config config.json --stills 1,5,12 --out apercu` ; regarde chaque image (texte lisible, rien hors cadre, visage dégagé).
-6. **Son final** : `python3 <studio>/scripts/audio.py work/voix.wav --out son.wav` (-14 LUFS, crête -1 dBTP ; `--cible youtube` pour du 16:9 long). Bruitages : `python3 <studio>/scripts/sfx.py son.wav bruitages.json --out son.wav`. Musique seulement si demandée : `--musique fond.mp3` (20 dB sous la voix).
+6. **Son final** : `python3 <studio>/scripts/audio.py work/voix.wav --out son.wav` (-14 LUFS, crête -1 dBTP ; `--cible youtube` pour du 16:9 long). Bruitages : `python3 <studio>/scripts/sfx.py son.wav bruitages.json --out son.wav` ; avec des scènes `motion`, `python3 <studio>/scripts/motion_sfx.py config.json` écrit d'abord la feuille de sons (`feuille_sons.md`, à montrer) et `bruitages.json`. Musique seulement si demandée : `--musique fond.mp3` (20 dB sous la voix).
 7. **Rendu** : `node <studio>/scripts/render.mjs --config config.json --out video.mp4 --audio son.wav`.
-8. **Contrôle qualité** : `python3 <studio>/scripts/qa.py video.mp4 --format 9:16 --script script.txt` (`--lang wo` pour une voix en wolof). Corrige chaque ✗ et relance avant d'envoyer : l'utilisateur ne doit juger que le goût, jamais un défaut mesurable. Puis envoie la vidéo.
+8. **Contrôle qualité** : `python3 <studio>/scripts/qa.py video.mp4 --format 9:16 --script script.txt` (`--lang wo` pour une voix en wolof). Il mesure aussi le rythme réel de la vidéo (`--rythme addictif` par défaut, `dynamique`, `calme` ou `non`). Corrige chaque ✗ et relance avant d'envoyer : l'utilisateur ne doit juger que le goût, jamais un défaut mesurable. Puis envoie la vidéo.
 
 ## 5. Selon la cible
 - Créateur ou influenceur : `references/cible-createurs.md`.

@@ -34,6 +34,9 @@ Une vidéo longue finie peut repartir à l'étape 1 pour en tirer des extraits 9
 **Vidéo explicative face caméra : changer de plan à chaque phrase**
 Faire tourner les mises en page sur des coupes franches, une par phrase environ : *serré* (visage en gros plan, zoom 1,15), *large* (cadre d'origine), *écran partagé* (visage + carte ou image), *plein écran* (graphisme seul, voix qui continue), *carte* (texte sur fond de marque). Jamais deux fois la même mise en page d'affilée. Pour le visage, choisir l'image la plus nette, yeux ouverts, bouche fermée.
 
+**Reel éducatif « addictif » (scène `motion`)**
+Un nouvel élément ou une nouvelle scène toutes les 0,5 à 1 s ; environ 30 % de personne, 70 % d'animation ; retour à la personne sur chaque phrase de transition ; un seul accent de couleur sur l'objet que l'œil doit suivre. Détails : `lecons-motion.md`.
+
 **Bruitages**
 - Le son de l'objet réel sur un événement visible : un clic quand un doigt touche, un « pop » quand une carte arrive, un « whoosh » sur un passage, une caisse sur un prix.
 - Le visage et les sous-titres restent silencieux : pas de bruitage pour chaque mot.

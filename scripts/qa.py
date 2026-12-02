@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--for
 ap.add_argument('--cible', default='reseaux', choices=CIBLES); ap.add_argument('--script')
 ap.add_argument('--lang', default='fr', help='langue de la voix (fr, en… ; wo = wolof : contrôle voix/script sauté)')
 ap.add_argument('--fige', type=float, default=4.0, help='durée max sans aucun mouvement (s)')
+ap.add_argument('--rythme', default='addictif', choices=['addictif', 'dynamique', 'calme', 'non'], help='rythme visé : un changement visible toutes les ≤ 1,2 s (addictif), 1,8 s (dynamique), 3 s (calme)')
 a = ap.parse_args()
 res = []
 def ok(c, txt): res.append(c); print(('✓ ' if c else '✗ ') + txt)
@@ -40,6 +41,22 @@ blacks = [(float(s), float(e)) for s, e in blacks if not (float(s) < 0.05 or flo
 ok(not blacks, "aucune image noire au milieu" + ('' if not blacks else ' : ' + ', '.join(f'{s:.1f}–{e:.1f} s' for s, e in blacks)))
 fz = re.findall(r'freeze_start: ([\d.]+)', r2)
 ok(not fz, f"rien de figé plus de {a.fige:g} s" + ('' if not fz else ' : à ' + ', '.join(f'{float(x):.1f} s' for x in fz)))
+
+# rythme : changements visibles (coupe, objet qui arrive, transition), pas les gestes de la personne
+if a.rythme != 'non':
+    import numpy as np
+    rw, rh = 72, max(8, round(72 * H / W / 8) * 8)
+    raw = subprocess.run([FF, '-v', 'error', '-i', a.video, '-vf', f'fps=10,scale={rw}:{rh},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8)[: (len(raw) // (rw * rh)) * rw * rh].reshape(-1, rh, rw).astype(np.float32)
+    dd = np.abs(np.diff(fr, axis=0)).reshape(-1, rh // 8, 8, rw // 8, 8).mean(axis=(2, 4))
+    frac = (dd > 12).mean(axis=(1, 2)); evs, last = [], -9
+    for i, xv in enumerate(frac):
+        tt = (i + 1) / 10; loc = np.median(frac[max(0, i - 10): i + 11])
+        if xv > .04 and xv > 2 * loc and tt - last >= .25: evs.append(tt); last = tt
+    moy = dur / max(1, len(evs)); cible = {'addictif': 1.2, 'dynamique': 1.8, 'calme': 3.0}[a.rythme]
+    gaps = np.diff([0] + evs + [dur]); gi = int(np.argmax(gaps)); g0 = ([0] + evs)[gi]
+    ok(moy <= cible, f"rythme {a.rythme} : un changement visible toutes les {moy:.2f} s (cible ≤ {cible} s)" + ('' if moy <= cible else ' : ajoute des objets qui arrivent, des recadrages, coupe les scènes longues (rythme.py config.json)'))
+    ok(gaps.max() <= cible * 3.3, f"plus long moment sans changement : {gaps.max():.1f} s (à {g0:.1f} s)")
 
 if not has_a: ok(False, "aucune piste son")
 else:

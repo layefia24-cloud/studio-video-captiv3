@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Feuille de sons (cue sheet) tirée d'un config.json : chaque événement visible -> un bruitage.
+
+  python3 motion_sfx.py config.json --out bruitages.json [--feuille feuille_sons.md]
+  python3 sfx.py son.wav bruitages.json --out son.wav
+
+Lit les scènes "motion" (transitions tin, calques) et pose :
+  whoosh  sur une transition (zoomblur, whip, wipeup, slideup)
+  pop     quand une carte, une icône, un badge, une pilule, un avatar ou un disque arrive
+  clic    quand un trait relie deux nœuds ou pointe une annotation, quand un prompt s'envoie
+  tic     quand un compteur, une courbe ou un anneau se remplit
+  ding    sur la dernière étape d'une liste ou d'un pipeline
+La feuille .md (temps, ce qu'on voit, son) se montre à l'utilisateur avant d'ajouter les sons.
+Règle : au plus un son toutes les 0,12 s ; rien pour le visage ni pour chaque mot des sous-titres.
+"""
+import argparse, json
+
+POP = {'card', 'icon', 'pill', 'image', 'orbit', 'clock', 'prompt', 'script', 'chart', 'word', 'grid'}
+TRANS = {'zoomblur': 'whoosh', 'whip': 'whoosh', 'wipeup': 'whoosh', 'slideup': 'whoosh', 'pop': 'pop', 'flash': 'whoosh'}
+
+
+def cues(cfg):
+    out = []
+    for sc in cfg.get('scenes', []):
+        t0 = sc.get('t0', 0)
+        if sc.get('tin') in TRANS:
+            out.append((t0, TRANS[sc['tin']], f"transition {sc['tin']}", -6))
+        for L in sc.get('layers', []):
+            k, at = L.get('kind'), t0 + L.get('at', 0)
+            if k in POP:
+                out.append((at, 'pop', f"{k} arrive", -4))
+            elif k == 'funnel':
+                for i, it in enumerate(L.get('items', ['', '', ''])):
+                    out.append((at + i * L.get('stagger', .35) + .2, 'pop', f"disque « {it} »", -4))
+            elif k == 'badges':
+                n = len(L.get('items') or range(L.get('n', 5)))
+                for i in range(n):
+                    out.append((at + .1 + i * L.get('stagger', .12), 'pop', f"badge {i + 1}", -6))
+            elif k == 'flow':
+                nodes = L.get('nodes', [])
+                for i, nd in enumerate(nodes):
+                    ta = at + nd.get('at', i * L.get('step', .5))
+                    out.append((ta, 'ding' if i == len(nodes) - 1 and i else ('clic' if i else 'pop'), f"nœud {nd.get('label') or nd.get('icon', '')}", -4))
+            elif k == 'crowd':
+                out.append((at, 'whoosh', 'la foule apparaît', -10))
+                if L.get('q') is not None:
+                    out.append((at + L['q'], 'pop', 'point d’interrogation', -3))
+            elif k in ('counter', 'donut'):
+                out.append((at + .1, 'tic', f"{k} qui monte", -8))
+            elif k == 'callout':
+                out.append((at + .1, 'clic', f"annotation « {L.get('text', '')} »", -8))
+            elif k == 'title':
+                out.append((at, 'whoosh', 'titre', -14))
+        if sc.get('title'):
+            out.append((t0 + .05, 'whoosh', 'titre cinématique', -14))
+    out.sort()
+    res, last = [], -1
+    for t, s, quoi, db in out:
+        if t - last >= .12:
+            res.append((round(t, 2), s, quoi, db)); last = t
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('config')
+    ap.add_argument('--out', default='bruitages.json')
+    ap.add_argument('--feuille', default='feuille_sons.md')
+    a = ap.parse_args()
+    c = cues(json.load(open(a.config, encoding='utf-8')))
+    json.dump([[t, s, db] for t, s, _, db in c], open(a.out, 'w'), indent=0)
+    with open(a.feuille, 'w', encoding='utf-8') as f:
+        f.write('| Temps | Ce qu’on voit | Son |\n|---|---|---|\n')
+        for t, s, quoi, _ in c:
+            f.write(f'| {t:.2f} s | {quoi} | {s} |\n')
+    print(f'{len(c)} sons -> {a.out} ; feuille -> {a.feuille}')
+
+
+if __name__ == '__main__':
+    main()

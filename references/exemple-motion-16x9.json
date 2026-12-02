@@ -1,0 +1,250 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "brand": {
+  "font": "Inter"
+ },
+ "motion": {
+  "bg": "canvas",
+  "colors": {
+   "accent": "#e3262d"
+  }
+ },
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 2,
+   "type": "motion",
+   "code": "M19",
+   "layers": [
+    {
+     "kind": "typeline",
+     "text": "Son montage rend le spectateur [accro] jusqu'à la [fin]",
+     "x": 0.3,
+     "y": 0.5,
+     "size": 3.6,
+     "maxw": 0.42,
+     "wps": 6
+    }
+   ],
+   "cam": [
+    [
+     0,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     0.95,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     1.06,
+     0.5,
+     0.48
+    ]
+   ]
+  },
+  {
+   "t0": 2,
+   "t1": 4,
+   "type": "motion",
+   "code": "M20",
+   "layers": [
+    {
+     "kind": "badges",
+     "lines": true,
+     "y": 0.55,
+     "s": 6,
+     "labels": [
+      "Cadre",
+      "Texte",
+      "Couleurs",
+      "Fond",
+      "Formes"
+     ]
+    }
+   ],
+   "tin": "zoomblur",
+   "cam": [
+    [
+     0,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     0.95,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     1.06,
+     0.5,
+     0.48
+    ]
+   ]
+  },
+  {
+   "t0": 4,
+   "t1": 6,
+   "type": "motion",
+   "code": "M21",
+   "aroll": {
+    "mode": "right"
+   },
+   "layers": [
+    {
+     "kind": "donut",
+     "segments": [
+      [
+       28,
+       "A-roll"
+      ],
+      [
+       72,
+       "Plein écran"
+      ]
+     ],
+     "x": 0.2,
+     "y": 0.45,
+     "r": 13,
+     "dur": 0.5,
+     "pause": 0.1
+    }
+   ],
+   "tin": "pop",
+   "cam": [
+    [
+     0,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     0.95,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     1.06,
+     0.5,
+     0.48
+    ]
+   ]
+  },
+  {
+   "t0": 6,
+   "t1": 8,
+   "type": "motion",
+   "code": "M22",
+   "layers": [
+    {
+     "kind": "grid",
+     "n": 18,
+     "cols": 9,
+     "w": 0.8,
+     "y": 0.45,
+     "sweep": 0.9
+    }
+   ],
+   "cam": [
+    [
+     0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     1.04,
+     0.5,
+     0.48
+    ],
+    [
+     2,
+     1.08,
+     0.5,
+     0.47
+    ]
+   ],
+   "tin": "slideup"
+  },
+  {
+   "t0": 8,
+   "t1": 10,
+   "type": "motion",
+   "code": "M23",
+   "layers": [
+    {
+     "kind": "card",
+     "w": 0.13,
+     "y": 0.5,
+     "fill": "#0c0c0e"
+    },
+    {
+     "kind": "callout",
+     "text": "Titre cinématique",
+     "x": 0.6,
+     "y": 0.24,
+     "to": [
+      0.565,
+      0.3
+     ],
+     "at": 0.2
+    },
+    {
+     "kind": "callout",
+     "text": "Animations",
+     "x": 0.38,
+     "y": 0.5,
+     "to": [
+      0.435,
+      0.5
+     ],
+     "at": 0.4
+    },
+    {
+     "kind": "callout",
+     "text": "Personne en bas",
+     "x": 0.6,
+     "y": 0.76,
+     "to": [
+      0.565,
+      0.7
+     ],
+     "at": 0.6
+    }
+   ],
+   "tin": "whip",
+   "cam": [
+    [
+     0,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     0.95,
+     1,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     1.06,
+     0.5,
+     0.48
+    ]
+   ]
+  }
+ ]
+}

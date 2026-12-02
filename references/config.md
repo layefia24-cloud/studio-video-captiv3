@@ -25,11 +25,19 @@ Tous les chemins sont relatifs au dossier du projet (là où tu lances `render.m
 - `width/height` : 1080×1920 (9:16). Pour 4:5 : 1080×1350 ; carré : 1080×1080.
 - Polices fournies : Poppins (400, 500, 700, italiques) et Fraunces (600, italique). Ajoute les tiennes dans `fonts`.
 
+## Mouvement automatique (racine du config)
+Par défaut, **toutes les vidéos bougent** comme les Reels éducatifs étudiés (`lecons-motion.md`) : un changement visible toutes les 0,5 à 1 s.
+- **Zoom continu** : chaque scène avance doucement (3,5 % sur sa durée). Réglable par scène : `"push": 0.06` (plus fort) ou `"push": 0` (fixe).
+- **Recadrage serré/large** : sur toutes les scènes sauf la carte de fin (`end`) et les scènes `motion` (qui ont leurs calques ; pour elles, seulement avec `aroll` `full` ou `right`), coupe franche 1 ↔ 1,08 toutes les 0,95 s dès que la scène dure 1,15 s ou plus. Désactivé sur une scène par `"punch": false` ou si elle a déjà un `"z"`.
+- **Transitions automatiques** quand une scène n'a pas de `tin` : zoom flou de la personne vers une animation, fondu au noir pour revenir à la personne, sinon alternance zoom flou / glissé vers le haut / pop / filé.
+- `"dynamique": false` à la racine coupe tout cela (style calme, formation longue, luxe).
+Vérifie avant le rendu : `python3 <studio>/scripts/rythme.py config.json`.
+
 ## Champs communs à toutes les scènes
 | champ | rôle |
 |---|---|
 | `t0`, `t1` | début et fin en secondes (temps de la vidéo finale) |
-| `type` | `face`, `cutaway`, `cards`, `pip`, `split`, `end` |
+| `type` | `face`, `cutaway`, `cards`, `pip`, `split`, `end` (+ `motion` : voir `motion.md`, `remake` : voir `remake.md`) |
 | `fx` | `"leak"` (lumière orange) ou `"flash"` (éclair blanc) au début de la scène |
 | `srcOffset` | décale l'image source : image = t + srcOffset (par défaut `source.offset`) |
 | `captions` | `false` pour couper les sous-titres sur cette scène ; `true` pour les afficher sur une scène `cards`/`cutaway` |
