@@ -166,6 +166,18 @@ def phrase_ok(x, p):
     parle = (rms > max(0.02, 0.25 * float(np.percentile(rms, 95)))).sum() * 0.05
     return parle >= lettres / 45 / max(a.speed, 0.5)
 
+def rogner(x, marge=0.06):
+    # Chaque phrase sort avec son propre silence au début et à la fin (souvent 0,1 à 0,25 s) :
+    # on le retire, en gardant une petite marge pour ne pas couper les finales douces (s, f, ch),
+    # afin que l'écart entre deux phrases soit seulement --pause.
+    f = max(1, int(sr * 0.01)); n = len(x) // f
+    if n == 0: return x
+    rms = np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1))
+    voix = np.nonzero(rms > max(0.005, 0.03 * float(rms.max())))[0]
+    if not len(voix): return x
+    m_ = int(sr * marge)
+    return x[max(0, voix[0] * f - m_): min(len(x), (voix[-1] + 1) * f + m_)]
+
 segs, t = [], 0.0
 for i, p in enumerate(parts):
     if i == 0 and first is not None:
@@ -184,7 +196,7 @@ for i, p in enumerate(parts):
             print('  phrase mal lue, nouvel essai', flush=True)
             torch.manual_seed(a.seed + 100 + essai); np.random.seed(a.seed + 100 + essai)
             s = m.generate(text=p, voice_clone_prompt=prompt, **o)[0]
-    s = np.asarray(s, dtype=np.float32)
+    s = rogner(np.asarray(s, dtype=np.float32))
     segs.append((p, t, t + len(s) / sr)); t += len(s) / sr + a.pause
     out += [s, np.zeros(int(sr * a.pause), dtype=np.float32)]
 
