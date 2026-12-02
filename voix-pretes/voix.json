@@ -62,8 +62,8 @@
   "lang": "fr",
   "speed": 1.0
  },
- "femme_fr_accent_senegal_marque": {
-  "description": "Femme, français avec un accent sénégalais (wolof) marqué",
+ "femme_fr_accent_senegal_marque_2": {
+  "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué",
   "genre": "femme",
   "langue": "français",
   "accent": "sénégalais marqué",
@@ -71,12 +71,12 @@
   "lang": "wo",
   "speed": 1.0
  },
- "femme_fr_accent_senegal_marque_2": {
-  "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué",
+ "femme_fr_accent_senegal_marque_2_energique": {
+  "description": "Femme, voix plus grave, français avec un accent sénégalais (wolof) marqué, ton plus énergique et rythmé",
   "genre": "femme",
   "langue": "français",
   "accent": "sénégalais marqué",
-  "style": "naturel",
+  "style": "énergique",
   "lang": "wo",
   "speed": 1.0
  },
@@ -125,12 +125,30 @@
   "lang": "fr",
   "speed": 1.0
  },
+ "homme_fr_accent_senegal_leger_energique": {
+  "description": "Homme, voix très grave, français avec un léger accent sénégalais, ton plus énergique et rythmé",
+  "genre": "homme",
+  "langue": "français",
+  "accent": "sénégalais léger",
+  "style": "énergique",
+  "lang": "fr",
+  "speed": 1.0
+ },
  "homme_fr_accent_senegal_marque": {
   "description": "Homme, voix très grave, français avec un accent sénégalais marqué",
   "genre": "homme",
   "langue": "français",
   "accent": "sénégalais marqué",
   "style": "naturel",
+  "lang": "wo",
+  "speed": 1.0
+ },
+ "homme_fr_accent_senegal_marque_energique": {
+  "description": "Homme, voix très grave, français avec un accent sénégalais marqué, ton plus énergique et rythmé",
+  "genre": "homme",
+  "langue": "français",
+  "accent": "sénégalais marqué",
+  "style": "énergique",
   "lang": "wo",
   "speed": 1.0
  },
