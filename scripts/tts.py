@@ -52,7 +52,7 @@ ap.add_argument('--voix', help='nom d\'une voix prête (voir --liste-voix) ou vo
 ap.add_argument('--liste-voix', action='store_true', help='liste les voix prêtes du kit')
 ap.add_argument('--garder-voix', help='enregistre la voix utilisée dans ce fichier .pt')
 ap.add_argument('--speed', type=float, default=None, help='> 1 plus rapide, < 1 plus lent')
-ap.add_argument('--pause', type=float, default=0.25, help='silence entre les phrases (s)')
+ap.add_argument('--pause', type=float, default=0.15, help='silence entre les phrases (s)')
 ap.add_argument('--steps', type=int, default=32, help='étapes de calcul (16 = deux fois plus rapide, un peu moins net)')
 ap.add_argument('--seed', type=int, default=0, help='change la voix choisie automatiquement')
 ap.add_argument('--words', action='store_true', help='écrit aussi words.json (temps des mots estimés) à côté de --out')
@@ -175,8 +175,14 @@ def rogner(x, marge=0.06):
     rms = np.sqrt((x[:n * f].reshape(n, f) ** 2).mean(1))
     voix = np.nonzero(rms > max(0.005, 0.03 * float(rms.max())))[0]
     if not len(voix): return x
+    # Fin : certaines voix (surtout décontractées) finissent la phrase par un souffle ou une traîne
+    # de 0,3 à 0,6 s ; on coupe après la dernière syllabe nette (30 % du niveau de la voix) + 0,1 s, en fondu.
+    nette = np.nonzero(rms > 0.3 * float(np.percentile(rms, 95)))[0]
     m_ = int(sr * marge)
-    return x[max(0, voix[0] * f - m_): min(len(x), (voix[-1] + 1) * f + m_)]
+    fin = min((voix[-1] + 1) * f + m_, (nette[-1] + 1) * f + int(sr * 0.1)) if len(nette) else (voix[-1] + 1) * f + m_
+    y = x[max(0, voix[0] * f - m_): min(len(x), fin)].copy()
+    k = min(len(y), int(sr * 0.03)); y[len(y) - k:] *= np.linspace(1, 0, k, dtype=np.float32)
+    return y
 
 segs, t = [], 0.0
 for i, p in enumerate(parts):
