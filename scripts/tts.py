@@ -182,6 +182,20 @@ def rogner(x, marge=0.06):
     fin = min((voix[-1] + 1) * f + m_, (nette[-1] + 1) * f + int(sr * 0.1)) if len(nette) else (voix[-1] + 1) * f + m_
     # Début : même chose pour l'inspiration avant la phrase (on garde 0,1 s avant la première syllabe nette).
     debut = max(voix[0] * f - m_, nette[0] * f - int(sr * 0.1)) if len(nette) else voix[0] * f - m_
+    # Hauteur de la voix : un gloussement (bien plus aigu que la voix) ou un souffle (non voisé) en fin
+    # de phrase est assez fort pour passer le seuil d'énergie ; on coupe 0,15 s après la dernière
+    # syllabe voisée à hauteur normale (assez pour une consonne finale : s, k, t), et 0,15 s avant la première.
+    try:
+        import librosa
+        h = 512; y16 = librosa.resample(x, orig_sr=sr, target_sr=16000)
+        f0, v, _ = librosa.pyin(y16, fmin=60, fmax=700, sr=16000, hop_length=h)
+        med = float(np.nanmedian(f0[v])) if v.any() else 0
+        ok = np.nonzero(v & (f0 > med / 1.6) & (f0 < med * 1.6))[0] if med else []
+        if len(ok):
+            fin = min(fin, int(((ok[-1] + 1) * h / 16000 + 0.15) * sr))
+            debut = max(debut, int((ok[0] * h / 16000 - 0.15) * sr))
+    except Exception:
+        pass
     y = x[max(0, debut): min(len(x), fin)].copy()
     k = min(len(y), int(sr * 0.03)); y[len(y) - k:] *= np.linspace(1, 0, k, dtype=np.float32)
     return y
