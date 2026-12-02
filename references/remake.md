@@ -94,3 +94,16 @@ Limites honnêtes à dire à l'utilisateur :
 - un mot « derrière les mains » seulement (pas derrière tout le corps) demande un détourage des mains : on le met devant ;
 - les rendus 3D (molécule, hologramme, objets brillants) sont des équivalents dessinés, pas les mêmes modèles 3D ;
 - la musique et les bruitages de l'inspiration ne sont pas copiés : ajoute les siens avec `sfx.py`.
+
+## 7. Recréer n'importe quelle vidéo d'animation (motion design, sans visage, 9:16 ou 16:9)
+Pour une inspiration **entièrement animée** (explainer, pub produit, vidéo éducative sans visage, montage « toile blanche » 16:9), la scène `remake` ne suffit pas : on reconstruit avec la scène **`motion`** (`references/motion.md`), qui sait faire 20 calques et 9 transitions dans tous les formats.
+
+1. **Planches** : `frames.ts --fps 10` (`--fps 25` sur les passages rapides : hooks, transitions), `sheet.ts filmstrip`. Commence par une planche toutes les 2 s sur toute la vidéo (`--fps 0.5`) pour la vue d'ensemble, puis zoome sur chaque type de scène.
+2. **Tableau de décomposition** (`style.md`), une ligne par **type de scène** retrouvé plusieurs fois : *type | design (fond, couleurs, formes, police, place) | animation (entrée, sortie, durée, décalage) | quand et pourquoi*. Mesure aussi le rythme (un changement toutes les combien de secondes ?) et la part personne / animation.
+3. **Traduction** : chaque type → un `kind` de `motion` (tableau de `motion.md`) ; chaque transition → un `tin`. Ce qui n'existe pas : `image` avec un visuel fourni, ou le code du look book le plus proche (dis-le).
+4. **Plan ligne par ligne** : pour chaque phrase du script, le type de scène choisi et pourquoi (`guide.py` montre les aperçus A/B/C).
+5. **Config** : une scène `motion` par idée, des calques calés sur `words.json` (`at` = début du mot qui déclenche l'objet), couleurs de l'utilisateur (`colors`).
+6. **Contrôle** : `render.mjs --stills`, puis rendu, puis `frames.ts` sur le rendu et `sheet.ts compare` contre l'inspiration. Vérifie le rythme (même nombre de changements par seconde), le cadre (mêmes zones), les entrées et sorties.
+7. **Son** : `motion_sfx.py config.json` → feuille de sons, puis `sfx.py`.
+
+Les leçons tirées d'une analyse complète (5 règles de design, 17 types de scènes, méthode) sont dans `references/lecons-motion.md` : elles servent de modèle pour décomposer n'importe quel autre style.

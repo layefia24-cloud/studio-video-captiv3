@@ -29,7 +29,7 @@ Tous les chemins sont relatifs au dossier du projet (là où tu lances `render.m
 | champ | rôle |
 |---|---|
 | `t0`, `t1` | début et fin en secondes (temps de la vidéo finale) |
-| `type` | `face`, `cutaway`, `cards`, `pip`, `split`, `end` |
+| `type` | `face`, `cutaway`, `cards`, `pip`, `split`, `end` (+ `motion` : voir `motion.md`, `remake` : voir `remake.md`) |
 | `fx` | `"leak"` (lumière orange) ou `"flash"` (éclair blanc) au début de la scène |
 | `srcOffset` | décale l'image source : image = t + srcOffset (par défaut `source.offset`) |
 | `captions` | `false` pour couper les sous-titres sur cette scène ; `true` pour les afficher sur une scène `cards`/`cutaway` |
