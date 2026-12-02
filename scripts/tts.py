@@ -52,7 +52,7 @@ ap.add_argument('--voix', help='nom d\'une voix prête (voir --liste-voix) ou vo
 ap.add_argument('--liste-voix', action='store_true', help='liste les voix prêtes du kit')
 ap.add_argument('--garder-voix', help='enregistre la voix utilisée dans ce fichier .pt')
 ap.add_argument('--speed', type=float, default=None, help='> 1 plus rapide, < 1 plus lent')
-ap.add_argument('--pause', type=float, default=0.15, help='silence entre les phrases (s)')
+ap.add_argument('--pause', type=float, default=None, help='silence entre les phrases (s) ; par défaut celui de la voix prête, sinon 0,15')
 ap.add_argument('--steps', type=int, default=32, help='étapes de calcul (16 = deux fois plus rapide, un peu moins net)')
 ap.add_argument('--seed', type=int, default=0, help='change la voix choisie automatiquement')
 ap.add_argument('--words', action='store_true', help='écrit aussi words.json (temps des mots estimés) à côté de --out')
@@ -75,8 +75,10 @@ if a.voix and not os.path.exists(a.voix):
     TEXTE_FR = CAT[nom]['langue'] == 'français'
     if a.lang is None: a.lang = CAT[nom]['lang']
     if a.speed is None: a.speed = CAT[nom]['speed']
+    if a.pause is None: a.pause = CAT[nom].get('pause')
     print(f"Voix prête : {nom} — {CAT[nom]['description']}", flush=True)
 a.lang = a.lang or 'fr'; a.speed = a.speed or 1.0
+if a.pause is None: a.pause = 0.15
 if 'TEXTE_FR' not in dir(): TEXTE_FR = a.lang == 'fr'
 if a.ref and not a.ref_text:
     sys.exit("--ref demande --ref-text (le texte exact dit dans l'extrait)")
