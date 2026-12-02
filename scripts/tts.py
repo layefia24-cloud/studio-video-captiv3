@@ -180,7 +180,9 @@ def rogner(x, marge=0.06):
     nette = np.nonzero(rms > 0.3 * float(np.percentile(rms, 95)))[0]
     m_ = int(sr * marge)
     fin = min((voix[-1] + 1) * f + m_, (nette[-1] + 1) * f + int(sr * 0.1)) if len(nette) else (voix[-1] + 1) * f + m_
-    y = x[max(0, voix[0] * f - m_): min(len(x), fin)].copy()
+    # Début : même chose pour l'inspiration avant la phrase (on garde 0,1 s avant la première syllabe nette).
+    debut = max(voix[0] * f - m_, nette[0] * f - int(sr * 0.1)) if len(nette) else voix[0] * f - m_
+    y = x[max(0, debut): min(len(x), fin)].copy()
     k = min(len(y), int(sr * 0.03)); y[len(y) - k:] *= np.linspace(1, 0, k, dtype=np.float32)
     return y
 
