@@ -16,7 +16,8 @@
 - [ ] Si musique : 20 dB sous la voix, fondu de fin de 2 s.
 
 ## Contrôle automatique
-- [ ] `qa.py` : tous les ✓ (format, yuv420p + bt709, images noires ou figées, silences, volume, voix conforme au script).
+- [ ] `rythme.py config.json` passé avant le rendu : un changement visible toutes les 0,5 à 1 s, aucun trou de plus de 1 s (sauf style calme demandé).
+- [ ] `qa.py` : tous les ✓ (rythme mesuré sur la vidéo, format, yuv420p + bt709, images noires ou figées, silences, volume, voix conforme au script).
 - [ ] Démo d'écran : aucun e-mail, numéro ou nom de client visible.
 
 ## Contenu

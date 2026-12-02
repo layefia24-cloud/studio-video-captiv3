@@ -113,7 +113,7 @@ async function aroll(t,sc){const A=Object.assign({mode:(H>W&&C.source&&C.source.
  const f=await frame(t,sc);
  if(A.mode=='bottom'){const y0=H*(A.y??.7),h=H-y0;x.save();x.beginPath();x.rect(0,y0,W,h);x.clip();if(f)cover(f,0,y0,W,h,A.fy??.25,A.z||1);else placeholder(0,y0,W,h);x.restore();
   const g=x.createLinearGradient(0,y0-1,0,y0+m*(A.fade??7));const bc=(sc.bg||'dark')=='black'?'#000':DARK?P.dark:P.paper;g.addColorStop(0,bc);g.addColorStop(1,rgba(bc,0));x.fillStyle=g;x.fillRect(0,y0-1,W,m*(A.fade??7)+1);return}
- if(A.mode=='full'||A.mode=='right'){x.save();const z=A.z||1;if(A.mode=='right')x.translate(W*(A.shift??.17),0);x.translate(W/2,H*.4);x.scale(z,z);x.translate(-W/2,-H*.4);if(f)cover(f,0,0,W,H,A.fy??.4);else placeholder(0,0,W,H);x.restore();
+ if(A.mode=='full'||A.mode=='right'){x.save();const z=punchZ(t-sc.t0,sc.t1-sc.t0,A.z);if(A.mode=='right')x.translate(W*(A.shift??.17),0);x.translate(W/2,H*.4);x.scale(z,z);x.translate(-W/2,-H*.4);if(f)cover(f,0,0,W,H,A.fy??.4);else placeholder(0,0,W,H);x.restore();
   if(A.mode=='right'){const g=x.createLinearGradient(0,0,W*.62,0);g.addColorStop(0,'rgba(4,4,6,.97)');g.addColorStop(.6,'rgba(4,4,6,.75)');g.addColorStop(1,'rgba(4,4,6,0)');x.fillStyle=g;x.fillRect(0,0,W*.65,H)}
   if(A.dim){x.fillStyle=`rgba(0,0,0,${A.dim})`;x.fillRect(0,0,W,H)}
   if(A.blur){/* fond flou derrière une carte */}
@@ -317,7 +317,7 @@ function sub(t,sc){const s=sc.sub??(C.motion&&C.motion.sub);if(s===false||!WORDS
 const KIND={title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
 
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
-function camAt(sc,lt){const K=sc.cam;if(!K||!K.length)return [1,.5,.5];if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}
+function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}
 
 async function drawScene(t,lt,sc){const A=typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{});const full=A.mode=='full'||A.mode=='right';palette(sc,full);SC.t=t;SC.sc=sc;const [z,cx,cy]=camAt(sc,lt);const cam=()=>{x.translate(W/2,H/2);x.scale(z,z);x.translate(-W*cx,-H*cy)};
  if(full)await aroll(t,sc);else drawBg(sc,cam);
@@ -332,12 +332,19 @@ async function drawScene(t,lt,sc){const A=typeof sc.aroll=='string'?{mode:sc.aro
    zoomblur | whip | wipeup | slideup | dip | pop | flash | cut */
 let OFF=null;
 async function offscreen(fn){if(!OFF){OFF=document.createElement('canvas');OFF.width=W;OFF.height=H}const main=x,q=OFF.getContext('2d');q.setTransform(1,0,0,1,0,0);q.filter='none';q.globalAlpha=1;q.clearRect(0,0,W,H);x=q;try{await fn()}finally{x=main}return OFF}
-async function sceneMotion(t,lt,sc,inner){m=Math.min(W,H)/100;const tin=inner?null:sc.tin,D=sc.tinD||(tin=='wipeup'?.5:tin=='dip'?.4:.32),k=tin&&tin!='cut'?rp(lt,0,D):1;
- if(k>=1){await drawScene(t,lt,sc);const D2=sc.toutD||.25,o=(!inner&&sc.tout)?rp(lt,sc.t1-sc.t0-D2,sc.t1-sc.t0):0;if(o>0){if(sc.tout=='dip'){x.fillStyle=`rgba(0,0,0,${eo(o)})`;x.fillRect(0,0,W,H)}if(sc.tout=='flash'){x.fillStyle=`rgba(255,255,255,${o})`;x.fillRect(0,0,W,H)}}return}
+/* rythme par défaut : chaque scène entre par une transition et la caméra n'est jamais figée */
+const DYN=()=>C.dynamique!==false;
+const PUNCH=.95;const punchZ=(lt,dur,z)=>DYN()&&dur>=1.15&&!z?(Math.floor(lt/PUNCH)%2?1.08:1):(z||1);
+function autoTin(sc){if(sc.tin)return sc.tin;if(!DYN())return null;const i=C.scenes.indexOf(sc);if(i<=0)return null;const p=C.scenes[i-1];
+ const A=a=>typeof a=='string'?a:(a&&a.mode)||'';const pf=A(p.aroll)=='full'||A(p.aroll)=='right'||p.type=='face',cf=A(sc.aroll)=='full'||A(sc.aroll)=='right'||sc.type=='face';
+ if(pf&&!cf)return 'zoomblur';if(!pf&&cf)return 'dip';return ['zoomblur','slideup','pop','whip'][i%4]}
+/* dessine la scène sc avec sa transition d'entrée (tin) par-dessus la scène précédente */
+async function withTransition(t,lt,sc,tin,draw){const D=sc.tinD||(tin=='wipeup'?.5:tin=='dip'?.3:.3),k=tin&&tin!='cut'?rp(lt,0,D):1;
+ if(k>=1){await draw();return}
  const idx=C.scenes.indexOf(sc),prev=C.scenes[idx-1],e=inout(k);
- const cur=await offscreen(()=>drawScene(t,lt,sc));let pcv=null;
- if(prev&&['zoomblur','whip','wipeup','slideup','pop','fade'].includes(tin)){if(!sceneMotion.P){sceneMotion.P=document.createElement('canvas');sceneMotion.P.width=W;sceneMotion.P.height=H}
-  const main=x;x=sceneMotion.P.getContext('2d');x.setTransform(1,0,0,1,0,0);x.filter='none';x.globalAlpha=1;x.clearRect(0,0,W,H);const plt=t-prev.t0;try{if(prev.type=='motion')await sceneMotion(t,plt,prev,true);else await (RUN[prev.type]||(async()=>{}))(t,plt,prev)}finally{x=main}pcv=sceneMotion.P}
+ const cur=await offscreen(draw);let pcv=null;
+ if(prev&&['zoomblur','whip','wipeup','slideup','pop','fade'].includes(tin)){if(!withTransition.P){withTransition.P=document.createElement('canvas');withTransition.P.width=W;withTransition.P.height=H}
+  const main=x;x=withTransition.P.getContext('2d');x.setTransform(1,0,0,1,0,0);x.filter='none';x.globalAlpha=1;x.clearRect(0,0,W,H);const plt=t-prev.t0;try{if(prev.type=='motion')await sceneMotion(t,plt,prev,true);else await (RUN[prev.type]||(typeof sceneFace=='function'?sceneFace:async()=>{}))(t,plt,prev)}finally{x=main}pcv=withTransition.P}
  x.fillStyle='#000';x.fillRect(0,0,W,H);
  const put=(cv,s,dx,dy,bl,a)=>{if(!cv||a<=0)return;x.save();x.globalAlpha=a;x.translate(W/2+dx,H/2+dy);x.scale(s,s);x.translate(-W/2,-H/2);if(bl>.3)x.filter=`blur(${bl.toFixed(1)}px)`;x.drawImage(cv,0,0);x.restore()};
  if(tin=='zoomblur'){put(pcv,1+.3*e,0,0,e*m*2.4,1);put(cur,1.25-.25*e,0,0,(1-e)*m*2.4,cl(k*2.2))}
@@ -348,6 +355,13 @@ async function sceneMotion(t,lt,sc,inner){m=Math.min(W,H)/100;const tin=inner?nu
  else if(tin=='dip'){put(cur,1,0,0,0,eo(k))}
  else if(tin=='flash'){put(cur,1,0,0,0,1);x.fillStyle=`rgba(255,255,255,${1-eo(k)})`;x.fillRect(0,0,W,H)}
  else put(cur,1,0,0,0,1)}
+async function sceneMotion(t,lt,sc,inner){m=Math.min(W,H)/100;const tin=inner?null:autoTin(sc);
+ await withTransition(t,lt,sc,tin,()=>drawScene(t,lt,sc));
+ const D2=sc.toutD||.25,o=(!inner&&sc.tout)?rp(lt,sc.t1-sc.t0-D2,sc.t1-sc.t0):0;if(o>0){if(sc.tout=='dip'){x.fillStyle=`rgba(0,0,0,${eo(o)})`;x.fillRect(0,0,W,H)}if(sc.tout=='flash'){x.fillStyle=`rgba(255,255,255,${o})`;x.fillRect(0,0,W,H)}}}
+/* pour les autres scènes du moteur (face, short, premium…) : transition + léger zoom continu */
+async function dynamic(t,lt,sc,run){m=Math.min(W,H)/100;const tin=autoTin(sc),dur=sc.t1-sc.t0,push=sc.push??(DYN()?.035:0);
+ const draw=async()=>{x.save();if(push){const z=(1+push*inout(rp(lt,0,dur)))*(sc.punch!==false&&!sc.z?punchZ(lt,dur):1);x.translate(W/2,H*.42);x.scale(z,z);x.translate(-W/2,-H*.42)}await run();x.restore()};
+ await withTransition(t,lt,sc,tin,draw)}
 RUN.motion=sceneMotion;
-window.MOTION={KIND,ICON:Object.keys(ICON)};
+window.MOTION={KIND,ICON:Object.keys(ICON),dynamic};
 })();

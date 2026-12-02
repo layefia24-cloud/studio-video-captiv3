@@ -35,6 +35,10 @@ En 16:9 (« toile blanche ») : fond `canvas` quadrillé, phrases qui s'écriven
 | `tout` | sortie : `dip` (vers le noir) ou `flash` ; `toutD` |
 | `sub` | sous-titre minimal : `false` pour le couper, ou `{"max":2,"y":0.655,"size":4.2,"pill":false}` |
 | `srcOffset` | comme partout : image source = t + srcOffset |
+| `push` | zoom continu de la scène quand il n'y a pas de `cam` (0,03 par défaut, 0 = fixe) |
+| `punch` | `false` coupe le recadrage serré/large automatique de la personne plein écran |
+
+Sans `tin`, la transition est choisie automatiquement (voir « Mouvement automatique » dans `config.md`) ; `"dynamique": false` à la racine coupe tout le mouvement automatique.
 
 Transitions vues dans la vidéo étudiée : `zoomblur` (zoom flou d'une scène à l'autre, le plus fréquent), `wipeup` (une feuille blanche monte et recouvre la personne : passage au thème clair), `slideup` (le contenu glisse vers le haut en flou), `whip` (filé horizontal), `dip` (fondu au noir pour revenir à la personne), `pop`.
 
