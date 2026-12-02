@@ -287,6 +287,15 @@
     "lang": "fr",
     "speed": 0.95
   },
+  "homme_fr_decontracte_jeune_tres_grave": {
+    "description": "Homme jeune, voix très grave (25-30 ans), ton décontracté, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "décontracté",
+    "lang": "fr",
+    "speed": 1.0
+  },
   "homme_fr_energique_adulte_tres_grave": {
     "description": "Homme adulte, voix très grave, ton énergique, vivant et naturel",
     "genre": "homme",
@@ -307,6 +316,42 @@
   },
   "homme_fr_energique_jeune_grave": {
     "description": "Homme jeune, voix grave, ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_jeune_grave_2": {
+    "description": "Homme jeune, voix grave (25-30 ans), ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_jeune_grave_3": {
+    "description": "Homme jeune, voix grave (25-30 ans), ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_jeune_tres_grave": {
+    "description": "Homme jeune, voix très grave (25-30 ans), ton énergique, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "énergique",
+    "lang": "fr",
+    "speed": 1.1
+  },
+  "homme_fr_energique_jeune_tres_grave_2": {
+    "description": "Homme jeune, voix très grave (25-30 ans), ton énergique, vivant et naturel",
     "genre": "homme",
     "langue": "français",
     "accent": "aucun",
@@ -385,6 +430,24 @@
     "style": "publicitaire",
     "lang": "fr",
     "speed": 1.1
+  },
+  "homme_fr_pub_jeune_tres_grave_2": {
+    "description": "Homme jeune, voix très grave (25-30 ans), ton publicitaire, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.08
+  },
+  "homme_fr_pub_jeune_tres_grave_3": {
+    "description": "Homme jeune, voix très grave (25-30 ans), ton publicitaire, vivant et naturel",
+    "genre": "homme",
+    "langue": "français",
+    "accent": "aucun",
+    "style": "publicitaire",
+    "lang": "fr",
+    "speed": 1.08
   },
   "homme_wo_adulte_tres_grave": {
     "description": "Homme adulte, voix très grave, qui parle wolof",
