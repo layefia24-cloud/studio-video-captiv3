@@ -73,6 +73,7 @@ if a.voix and not os.path.exists(a.voix):
         sys.exit(f'voix inconnue : {a.voix}  (voir  tts.py --liste-voix)')
     a.voix = os.path.join(PRETES, nom + '.pt')
     TEXTE_FR = CAT[nom]['langue'] == 'français'
+    HOMME = CAT[nom].get('genre') == 'homme'
     if a.lang is None: a.lang = CAT[nom]['lang']
     if a.speed is None: a.speed = CAT[nom]['speed']
     if a.pause is None: a.pause = CAT[nom].get('pause')
@@ -80,6 +81,8 @@ if a.voix and not os.path.exists(a.voix):
 a.lang = a.lang or 'fr'; a.speed = a.speed or 1.0
 if a.pause is None: a.pause = 0.15
 if 'TEXTE_FR' not in dir(): TEXTE_FR = a.lang == 'fr'
+# Voix d'homme ou de femme : sert à choisir l'écriture phonétique (« plusse » / « pluce »). Fichier .pt inconnu : homme.
+if 'HOMME' not in dir(): HOMME = bool(a.voix) or bool(re.search(r'\bmale\b', a.instruct))
 if a.ref and not a.ref_text:
     sys.exit("--ref demande --ref-text (le texte exact dit dans l'extrait)")
 
@@ -87,6 +90,65 @@ txt = open(a.texte, encoding='utf-8').read().strip() if os.path.exists(a.texte) 
 parts = [p.strip() for p in re.split(r'(?<=[.!?…])\s+|\n+', txt) if p.strip()]
 if not parts:
     sys.exit('texte vide')
+
+# Prononciation : seul le texte envoyé à la voix change, les sous-titres (words.json) gardent l'orthographe.
+# « plus » : le moteur dit toujours « plu ». Quand le « s » s'entend (davantage, en plus, de plus, plus de…),
+# on l'écrit « pluce » (voix de femme) ou « plusse » (voix d'homme), les écritures retenues à l'écoute.
+# Autres mots mal dits : voix-pretes/prononciation.json  {"mot": "écriture"} ou {"mot": {"femme": "…", "homme": "…"}}.
+PRON = {}
+_pf = os.path.join(PRETES, 'prononciation.json')
+if os.path.exists(_pf):
+    PRON = {k: v for k, v in json.load(open(_pf, encoding='utf-8')).items() if not k.startswith('_')}
+_APO = "'’"
+_NEG_APRES = {'jamais', 'rien', 'personne', 'aucun', 'aucune', 'guère'}
+_S_APRES = {'de', 'des', 'du', 'que', "d'", "qu'"}
+_PRONOMS = {'il', 'elle', 'ils', 'elles', 'je', "j'", 'tu', 'on', 'nous', 'vous', "c'", 'ce', 'ça', 'cela',
+            'le', 'la', 'les', "l'", 'un', 'une', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses',
+            'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'et', 'mais', 'si', 'tout', 'toute', 'tous'}
+
+def _casse(modele, mot):
+    if modele.isupper() and len(modele) > 1: return mot.upper()
+    if modele[:1].isupper(): return mot[:1].upper() + mot[1:]
+    return mot
+
+def _plus_s(av, ap):
+    # av : mots avant « plus » dans la proposition ; ap : mots après (minuscules, apostrophe gardée).
+    for j in range(len(av) - 1, -1, -1):            # « ne … plus » / « n'… plus » : négation, pas de s
+        if av[j] in ('pas', 'jamais', 'rien', 'point'): break
+        if av[j] in ('ne', "n'"): return False
+    prec = av[-1] if av else ''
+    if prec == 'non': return False                  # « non plus »
+    if not ap: return True                          # fin de proposition : « j'en veux plus », « en plus »
+    suiv = ap[0]
+    if suiv in _NEG_APRES: return False             # « plus jamais », « plus rien »
+    if suiv in _S_APRES or suiv[:1].isdigit(): return True
+    if prec in ('en', 'de') and suiv in _PRONOMS: return True   # « et en plus il… »
+    return False                                    # « plus grand », « plus tard », « plus important »
+
+def prononcer(p, homme):
+    if not TEXTE_FR: return p
+    ecrit = 'plusse' if homme else 'pluce'
+    morceaux = re.split(r'([,;:.!?…—–()"«»\n]+)', p)
+    for k in range(0, len(morceaux), 2):
+        prop = morceaux[k]
+        mots = [(m.start(), m.end(), m.group().lower().replace('’', "'"))
+                for m in re.finditer(r"[\w]+[" + _APO + r"]?", prop)]
+        rep = []
+        for i, (d, f, w) in enumerate(mots):
+            if w == 'plus' and _plus_s([x[2] for x in mots[:i]], [x[2] for x in mots[i + 1:]]):
+                rep.append((d, f, _casse(prop[d:f], ecrit)))
+        for d, f, r in reversed(rep):
+            prop = prop[:d] + r + prop[f:]
+        morceaux[k] = prop
+    p = ''.join(morceaux)
+    for mot, v in PRON.items():
+        if isinstance(v, dict): v = v.get('homme' if homme else 'femme') or next(iter(v.values()))
+        p = re.sub(r'(?<!\w)' + re.escape(mot) + r'(?!\w)', lambda m: _casse(m.group(), v), p, flags=re.I)
+    return p
+
+a_dire = [prononcer(p, HOMME) for p in parts]
+for p, q in zip(parts, a_dire):
+    if p != q: print('prononcé :', q, flush=True)
 
 try:
     import numpy as np, soundfile as sf, torch
@@ -138,7 +200,7 @@ if a.catalogue:
         print('Échantillon', nom, '…', flush=True)
         for essai in range(3):
             torch.manual_seed(seed + 10 * essai); np.random.seed(seed + 10 * essai)
-            s = np.asarray(m.generate(text=ech, instruct=ins, **opts)[0], dtype=np.float32)
+            s = np.asarray(m.generate(text=prononcer(ech, bool(re.search(r'\bmale\b', ins))), instruct=ins, **opts)[0], dtype=np.float32)
             if voisee(s) >= 0.4: break
             print('  voix chuchotée, nouvel essai', flush=True)
         sf.write(os.path.join(d, nom + '.wav'), np.asarray(s, dtype=np.float32), sr)
@@ -154,8 +216,8 @@ elif a.ref:
     prompt = m.create_voice_clone_prompt(ref_audio=a.ref, ref_text=a.ref_text)
 else:
     print(f'[1/{len(parts)}]', parts[0], flush=True)
-    first = m.generate(text=parts[0], instruct=a.instruct, **opts)[0]
-    prompt = m.create_voice_clone_prompt(ref_audio=(torch.from_numpy(first), sr), ref_text=parts[0])
+    first = m.generate(text=a_dire[0], instruct=a.instruct, **opts)[0]
+    prompt = m.create_voice_clone_prompt(ref_audio=(torch.from_numpy(first), sr), ref_text=a_dire[0])
 if a.garder_voix:
     prompt.save(a.garder_voix); print('Voix enregistrée :', a.garder_voix)
 
@@ -203,23 +265,23 @@ def rogner(x, marge=0.06):
     return y
 
 segs, t = [], 0.0
-for i, p in enumerate(parts):
+for i, (p, q) in enumerate(zip(parts, a_dire)):
     if i == 0 and first is not None:
         s = first
     else:
         print(f'[{i + 1}/{len(parts)}]', p, flush=True)
-        s = m.generate(text=p, voice_clone_prompt=prompt, **opts)[0]
+        s = m.generate(text=q, voice_clone_prompt=prompt, **opts)[0]
         # Contrôle : une phrase avalée (trop courte ou presque muette) est refaite avec un autre tirage,
         # puis, pour un texte français lu avec un accent marqué, avec l'accent léger (langue fr).
         for essai in range(3):
-            if phrase_ok(np.asarray(s, dtype=np.float32), p): break
+            if phrase_ok(np.asarray(s, dtype=np.float32), q): break
             o = dict(opts)
             if essai == 2:
                 if not (TEXTE_FR and a.lang != 'fr'): break
                 o['language'] = 'fr'
             print('  phrase mal lue, nouvel essai', flush=True)
             torch.manual_seed(a.seed + 100 + essai); np.random.seed(a.seed + 100 + essai)
-            s = m.generate(text=p, voice_clone_prompt=prompt, **o)[0]
+            s = m.generate(text=q, voice_clone_prompt=prompt, **o)[0]
     s = rogner(np.asarray(s, dtype=np.float32))
     segs.append((p, t, t + len(s) / sr)); t += len(s) / sr + a.pause
     out += [s, np.zeros(int(sr * a.pause), dtype=np.float32)]
