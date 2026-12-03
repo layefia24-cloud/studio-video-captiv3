@@ -59,6 +59,13 @@ def events(cfg):
                 if k == 'flow':
                     for i, nd in enumerate(o.get('nodes', [])[1:], 1):
                         ev.append((t0 + (o.get('at') or 0) + nd.get('at', i * o.get('step', .5)), 'nœud'))
+                if k == 'perso':
+                    for g in o.get('gestes', []) + o.get('poses', []):
+                        if 0 < (o.get('at') or 0) + g[0] < t1 - t0: ev.append((t0 + (o.get('at') or 0) + g[0], 'geste du personnage'))
+                if k == 'carousel':
+                    st = o.get('step', .9); kk = 1
+                    while (o.get('at') or 0) + kk * st < t1 - t0:
+                        ev.append((t0 + (o.get('at') or 0) + kk * st, 'carrousel')); kk += 1
                 if k == 'price':
                     for d in (.55, .95, 1.5):
                         ev.append((t0 + (o.get('at') or 0) + d, 'prix'))
