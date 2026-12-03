@@ -347,7 +347,51 @@ async function carousel(L,lt){const v=life(lt,L);if(!v)return;const cs=L.clips||
   shadow(4,.45);rr(-w/2-m*.9,-h/2-m*.9,w+m*1.8,h+m*1.8,r+m*.9);x.fillStyle='#0a0a0b';x.fill();x.shadowColor='transparent';x.lineWidth=m*.18;x.strokeStyle='#3a3a40';x.stroke();
   x.save();rr(-w/2,-h/2,w,h,r);x.clip();if(im)cover(im,-w/2,-h/2,w,h,.35);if(ad>.25){x.fillStyle=`rgba(0,0,0,${.5*Math.min(1,ad)})`;x.fillRect(-w/2,-h/2,w,h)}x.restore();x.restore()}}
 
-const KIND={price,carousel,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
+/* ---------- personnage détouré qui bouge (images de scripts/perso.py) ----------
+   {kind:"perso", clip:"perso/montre", x:.5, y:1.02, h:.6, in:"rise",
+    poses:[[t,"perso/assise",{x,y,h}],…],          // change de pose (petit rebond à chaque changement)
+    gestes:[[t,"saut"],[t,"punch",.08],[t,"penche",-1],[t,"tremble"],[t,"zoom",1.18],[t,"glisse",.3],[t,"flip"]],
+    vivant:true (respiration + balancement), ombre:true, disque:{col:"#ffffff",r:.36} (cercle derrière le buste)}
+   y = bas du personnage (1 = bas de l'écran ; >1 le coupe sous le cadre), h = sa hauteur en fraction de l'écran. */
+const PMETA={};
+async function pmeta(d){if(PMETA[d]!==undefined)return PMETA[d];PMETA[d]=null;try{const r=await fetch('/'+d.replace(/\/$/,'')+'/clip.json');if(r.ok)PMETA[d]=await r.json()}catch(e){}return PMETA[d]}
+const GD={saut:.42,punch:.3,penche:.6,tremble:.4,flip:.32,zoom:.4,glisse:.45};
+async function perso(L,lt){const v=life(lt,L);if(!v)return;const t=v.t;
+ let cur={clip:L.clip,x:L.x??.5,y:L.y??1.02,h:L.h||.6,t0:0},prev=null;
+ for(const p of (L.poses||[])){if(t>=p[0]){prev=cur;cur=Object.assign({},cur,{clip:p[1],t0:p[0]},p[2]||{})}}
+ const meta=await pmeta(cur.clip)||{n:1,w:1,h:2};const n=meta.n||1,tl=t-cur.t0;
+ let i=Math.floor(tl*30*(L.speed||1));if(n>1){const per=2*n-2;i%=per;if(i>=n)i=per-i}
+ const im=await load(`${cur.clip.replace(/\/$/,'')}/${pad(i+1)}.${meta.ext||'webp'}`);if(!im)return;
+ // position de base (avec glisse), zoom et sens persistants
+ let X=W*cur.x,zoom=1,flip=L.flip?-1:1,dx=0,dy=0,rot=0,sx=1,sy=1;
+ for(const g of (L.gestes||[])){const ts=g[0],ty=g[1],d=GD[ty]||.4,p=cl((t-ts)/d);if(t<ts)continue;
+  if(ty=='glisse'){const nx=W*g[2];X=X+(nx-X)*eo(p);if(p<1)rot+=Math.sin(p*Math.PI)*(nx>X?3:-3)*Math.PI/180;continue}
+  if(ty=='zoom'){zoom=zoom+((g[2]||1.15)-zoom)*eo(p);continue}
+  if(ty=='flip'){const was=flip;flip=-flip;if(p<1)sx*=Math.abs(Math.cos(p*Math.PI))*(p<.5?was/flip:1)+.02;continue}
+  if(p>=1)continue;const sn=Math.sin(p*Math.PI);
+  if(ty=='saut'){dy-=sn*m*(g[2]||5);const q=Math.sin(p*Math.PI*2)*.06;sy*=1+q;sx*=1-q*.6}
+  else if(ty=='punch'){const k=1+sn*(g[2]||.07);sx*=k;sy*=k}
+  else if(ty=='penche'){rot+=(g[2]||1)*5*sn*Math.PI/180}
+  else if(ty=='tremble'){const w=Math.sin(p*Math.PI*10)*(1-p);dx+=w*m*1.6;rot+=w*1.6*Math.PI/180}}
+ // changement de pose : rebond
+ if(cur.t0>0&&tl<.32){const p=tl/.32;const s=.84+.16*back(p);sx*=s;sy*=s}
+ // vivant : respiration + léger balancement
+ if(L.vivant!==false){sy*=1+.011*Math.sin(t*2.4);rot+=.7*Math.sin(t*1.25)*Math.PI/180}
+ // entrée / sortie
+ const e=eo(v.kin),b=back(v.kin),md=L.in||'rise';let a=1-v.kout;
+ if(md=='rise')dy+=(1-e)*H*.3;else if(md=='pop'){const s=.2+.8*b;sx*=s;sy*=s}else if(md=='left')dx-=(1-e)*W*.7;else if(md=='right')dx+=(1-e)*W*.7;
+ else if(md=='drop'){dy-=(1-e)*H*.45;if(v.kin>=1&&t-(L.din??.32)<.25){const q=Math.sin(cl((t-(L.din??.32))/.25)*Math.PI)*.07;sy*=1-q;sx*=1+q*.7}}
+ else if(md=='fade')a*=e;
+ if(v.kout>0){const s=1-.5*eo(v.kout);sx*=s;sy*=s}
+ const Y=H*cur.y,hh=H*cur.h*zoom,ww=hh*(meta.w||1)/(meta.h||2);
+ x.save();x.globalAlpha*=a;
+ if(L.disque){const D=L.disque,R=W*(D.r||.36)*zoom*(.3+.7*b),cy=Y-hh*(D.y??.62);x.beginPath();x.arc(X+dx*.5,cy+dy*.3,R,0,TAU);x.fillStyle=D.col||'#ffffff';x.shadowColor='rgba(0,0,0,.08)';x.shadowBlur=m*4;x.fill();x.shadowColor='transparent'}
+ if(L.ombre!==false&&meta.pieds){const g=x.createRadialGradient(X,Y,0,X,Y,ww*.42);g.addColorStop(0,'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(X,Y);x.scale(1,.12);x.translate(-X,-Y);x.fillStyle=g;x.fillRect(X-ww,Y-ww,ww*2,ww*2);x.restore()}
+ x.translate(X+dx,Y+dy);x.rotate(rot);x.scale(sx*flip,sy);
+ if(L.ombre!==false){x.shadowColor=DARK?'rgba(0,0,0,.55)':'rgba(40,30,20,.28)';x.shadowBlur=m*3;x.shadowOffsetY=m*1}
+ x.drawImage(im,-ww/2,-hh,ww,hh);x.restore()}
+
+const KIND={price,carousel,perso,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
 
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
 function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}
