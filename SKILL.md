@@ -39,6 +39,8 @@ Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au prem
 
 **Rendu premium à ombres** (« interface en haut, personne en bas », cartes blanches qui flottent sur un fond papier, sous-titre en pastille noire) : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`, modèle `references/exemple-ombres-9x16.json`). Plein écran de cartes 2 s maximum, puis retour à la personne. Règles de goût des ombres et des animations : skills d'Emil Kowalski dans `outils/emil-skills/`.
 
+**Publicité rythmée à partir de vidéos de démonstration** (« monte une pub avec ces vidéos », prix de lancement, bouton) : même scène `ombres` en plein écran, avec des extraits qui jouent (`clip`, `wall`), le visuel du produit (`image`), le prix barré (`price`) et le bouton (`cta`). Extraits coupés et accélérés par `scripts/clips.py`. Un plan nouveau toutes les 1 à 1,5 s, coupes franches. Mode d'emploi : section 6 de `references/ombres.md`, modèle `references/exemple-pub-9x16.json`.
+
 **Vidéo d'animation à recréer** (explainer, pub en motion design, vidéo sans visage, style « toile blanche » 16:9, Reel « titre en haut, animation au centre, personne en bas ») : scène `motion` (`scripts/motion.js`, codes M1–M24, réglages `references/motion.md`), méthode de décomposition dans `references/remake.md` section 7. Avant un Reel éducatif rythmé, lis `references/lecons-motion.md` : un changement visible toutes les 0,5 à 1 s, un seul accent de couleur, retour à la personne sur les phrases de transition.
 
 La chaîne complète, ses contrôles et les règles de pro (coupe, son, plans qui changent à chaque phrase, bruitages, musique, formats, pièges) : `references/montage-pro.md`. Lis-le avant ta première vidéo de la session.

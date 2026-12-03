@@ -38,6 +38,7 @@ const IC={check:'M5 12.5l4.5 4.5L19 7.5',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14
  send:'M4 11.5L20 4l-7.5 16-2.2-6.3z',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5',film:'M4 4.5h16v15H4zM8 4.5v15M16 4.5v15M4 9h4M4 15h4M16 9h4M16 15h4',
  bolt:'M13 2.5L5 13.5h6l-1 8 8-11h-6z',cap:'M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.5v4.5c3.3 2.6 7.7 2.6 11 0v-4.5',msg:'M4 5h16v11H9l-5 4z',cam:'M3.5 7.5h11v9h-11zM14.5 10.5l6-3v9l-6-3z',
  chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',euro:'M17.5 6.5A7 7 0 1 0 17.5 17.5M4 10h9M4 14h9',
+ arrow:'M5 12h14M13 6l6 6-6 6',down:'M12 5v14M6 13l6 6 6-6',tag:'M3.5 12.5V4h8.5l8.5 8.5-8 8zM8 8.5h.01',lock:'M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',gift:'M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13M12 7.5S10.5 3.5 8 3.8 7.5 7.5 12 7.5zM12 7.5s1.5-4 4-3.7.5 3.7-4 3.7z',
  sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'};
 const PATH={};
 function icon(n,X,Y,s,col,o={}){if(!IC[n])return;PATH[n]=PATH[n]||new Path2D(IC[n]);x.save();x.translate(X-s/2,Y-s/2);x.scale(s/24,s/24);x.lineWidth=o.lw||2.1;x.lineCap='round';x.lineJoin='round';
@@ -156,7 +157,56 @@ KIND.course=(L,lt,sc)=>{const w=(L.w||820)*k,les=L.lessons||[],h=(L.h||(190+les.
 KIND.pill=(L,lt,sc)=>{pill(L.text||'',L._x,L._y,{bg:L.bg||P.blue,col:L.col,icon:L.icon,size:L.size||30})};
 // Grand chiffre qui compte, avec une légende.
 KIND.big=(L,lt,sc)=>{const at=(L.countAt??(L.at||0)),e=out4(rp(lt,at,at+(L.dur||.8))),v=L.to!=null?Math.round((L.from||0)+(L.to-(L.from||0))*e):L.text;
- text(String(v)+(L.suffix||''),L._x,L._y,L.size||240,{w:900,al:'center',col:L.col||P.ink,ls:-(L.size||240)*.05});if(L.label)text(L.label,L._x,L._y+(L.size||240)*.62*k,L.lsize||40,{w:600,al:'center',col:P.mute})};
+ text((typeof v=='number'&&Math.abs(v)>=1000?v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '):String(v))+(L.suffix||''),L._x,L._y,L.size||240,{w:900,al:'center',col:L.col||P.ink,ls:-(L.size||240)*.05});if(L.label)text(L.label,L._x,L._y+(L.size||240)*.62*k,L.lsize||40,{w:600,al:'center',col:P.mute})};
+/* ---------- extraits vidéo, images, prix, bouton (pubs) ----------
+   Les extraits sont des dossiers d'images 0001.jpg… écrits par scripts/clips.py (déjà coupés et accélérés).
+   Le moteur dessine les cartes sans attendre : prep() charge avant le dessin l'image utile de chaque extrait. */
+const META={};
+async function clipMeta(src){if(META[src]!==undefined)return META[src];META[src]=null;try{const r=await fetch('/'+src.replace(/\/$/,'')+'/clip.json');if(r.ok)META[src]=await r.json()}catch(e){}return META[src]}
+async function clipFrame(src,lt,o={}){const m=await clipMeta(src),n=o.n||(m&&m.n)||1;let i=Math.floor(Math.max(0,lt-(o.at||0)+(o.skip||0))*30*(o.speed||1));
+ i=o.loop===false?Math.min(i,n-1):i%n;return load(src.replace(/\/$/,'')+'/'+String(i+1).padStart(4,'0')+'.jpg')}
+async function prep(L,lt){if(L.kind=='clip')L._im=await clipFrame(L.src,lt,L);
+ else if(L.kind=='wall')L._ims=await Promise.all((L.srcs||[]).map((s,j)=>/\.(jpe?g|png|webp)$/i.test(s)?load(s):clipFrame(s,lt,{at:L.at,skip:(L.skip||0)+j*.37,speed:L.speed})));
+ else if(L.kind=='image')L._im=await load(L.src)}
+function screen(im,X,Y,w,h,r){x.save();rr(X,Y,w,h,r);x.clip();if(im)cover(im,X,Y,w,h,.5);else{x.fillStyle='#222';x.fillRect(X,Y,w,h)}x.restore()}
+// Extrait vidéo : dans un téléphone (vertical, par défaut), dans une fiche (horizontal) ou en plein écran (fill:true).
+KIND.clip=(L,lt,sc)=>{const im=L._im;
+ if(L.fill){const Z=L._Z;cover(im,Z.x0,Z.y0,Z.w,Z.h,L.fy??.5,L.z||1);return}
+ const ar=L.ratio||(im?im.width/im.height:9/16),phone=L.phone??ar<1,w=(L.w||(phone?440:900))*k;
+ x.save();if(L.tilt){x.translate(L._x,L._y);x.rotate(L.tilt*Math.PI/180);x.translate(-L._x,-L._y)}
+ if(phone){const b=13*k,h=(w-2*b)/ar+2*b,X=L._x-w/2,Y=L._y-h/2;card(X,Y,w,h,{r:64,fill:'#0c0d0f',dark:true,lift:1.4});screen(im,X+b,Y+b,w-2*b,h-2*b,52*k);
+  x.fillStyle='#0c0d0f';rr(L._x-w*.14,Y+b+12*k,w*.28,30*k,15*k);x.fill()}
+ else{const h=w/ar,X=L._x-w/2,Y=L._y-h/2;card(X,Y,w,h,{r:30,lift:1.3});screen(im,X+8*k,Y+8*k,w-16*k,h-16*k,24*k)}
+ if(L.label){pill(L.label,L._x,L._y+((phone?(w/ar):w/ar)/2+50*k),{bg:L.labelBg||P.ink,size:L.labelSize||28,icon:L.labelIcon})}
+ x.restore()};
+// Mosaïque d'extraits (« toutes ces vidéos ») : les vignettes arrivent l'une après l'autre.
+KIND.wall=(L,lt,sc)=>{const ims=L._ims||[],n=ims.length,cols=L.cols||3,rows=Math.ceil(n/cols),gap=(L.gap||18)*k,w=(L.w||980)*k,tw_=(w-gap*(cols-1))/cols,th=tw_/(L.ratio||9/16);
+ const X0=L._x-w/2,Y0=L._y-(rows*th+(rows-1)*gap)/2,at=L.at||0;
+ ims.forEach((im,j)=>{const e=out4(rp(lt,at+j*(L.step??.06),at+j*(L.step??.06)+.35));if(e<=0)return;const X=X0+(j%cols)*(tw_+gap),Y=Y0+Math.floor(j/cols)*(th+gap);
+  x.save();x.globalAlpha*=e;const s=.9+.1*e;x.translate(X+tw_/2,Y+th/2+(1-e)*30*k);x.scale(s,s);x.translate(-(X+tw_/2),-(Y+th/2));
+  card(X,Y,tw_,th,{r:20,lift:.8});screen(im,X+5*k,Y+5*k,tw_-10*k,th-10*k,16*k);
+  if(L.hi===j){const hk=out4(rp(lt,L.hiAt??at+1,(L.hiAt??at+1)+.3));x.lineWidth=5*k;x.strokeStyle=rgba(P.blue,hk);rr(X-3*k,Y-3*k,tw_+6*k,th+6*k,22*k);x.stroke()}x.restore()})};
+// Image (visuel du produit, capture) avec ombre douce.
+KIND.image=(L,lt,sc)=>{const im=L._im;if(!im)return;const w=(L.w||820)*k,h=w*im.height/im.width,X=L._x-w/2,Y=L._y-h/2+(L.float?Math.sin(lt*1.6)*6*k:0);
+ if(L.card!==false)card(X,Y,w,h,{r:L.r??28,lift:1.5});screen(im,X,Y,w,h,(L.r??28)*k)};
+// Prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise.
+KIND.price=(L,lt,sc)=>{const w=(L.w||840)*k,h=(L.h||470)*k,X=L._x-w/2,Y=L._y-h/2,at=L.at||0;card(X,Y,w,h,{r:40,lift:1.4,ring:L.ring!=null?out4(rp(lt,L.ring,L.ring+.3)):0});
+ pill(L.tag||'PRIX DE LANCEMENT',L._x,Y+70*k,{bg:P.blue,size:28,icon:'tag'});
+ const oy=Y+170*k,old=L.old||'12 000 F',ow=tw(old,64,700);text(old,L._x,oy,64,{w:700,al:'center',col:P.mute});
+ const se=out4(rp(lt,L.strikeAt??at+.45,(L.strikeAt??at+.45)+.35));if(se>0){x.save();x.strokeStyle=P.red;x.lineWidth=7*k;x.lineCap='round';x.beginPath();x.moveTo(L._x-ow/2-10*k,oy+14*k);x.lineTo(L._x-ow/2-10*k+(ow+20*k)*se,oy-10*k);x.stroke();x.restore()}
+ const na=L.newAt??at+.8,ne=back(rp(lt,na,na+.45));if(ne>0){x.save();x.globalAlpha*=cl(ne*2);x.translate(L._x,Y+300*k);x.scale(.6+.4*ne,.6+.4*ne);text(L.now||'5 000 FCFA',0,0,L.size||132,{w:900,al:'center',col:P.ink,ls:-(L.size||132)*.04});x.restore()}
+ if(L.note)text(L.note,L._x,Y+h-56*k,30,{w:600,al:'center',col:P.mute,a:cl(rp(lt,na+.2,na+.5))});
+ if(L.badge){const be=back(rp(lt,na+.25,na+.6));if(be>0){const R=78*k,bx=X+w-40*k,by=Y+20*k;x.save();x.translate(bx,by);x.rotate(.18);x.scale(be,be);x.beginPath();x.arc(0,0,R,0,TAU);x.fillStyle=P.gold;x.shadowColor='rgba(17,20,28,.25)';x.shadowBlur=18*k;x.shadowOffsetY=6*k;x.fill();x.restore();
+  x.save();x.translate(bx,by);x.rotate(.18);x.scale(be,be);text(L.badge,0,2*k,46,{w:900,al:'center',col:P.ink});x.restore()}}};
+// Bouton d'appel à l'action : il respire, puis un doigt le touche (tapAt).
+KIND.cta=(L,lt,sc)=>{const S=L.size||40,pad=48*k,txt=L.text||'Rejoins STUDIO CAPTIV',w=tw(txt,S,800)+pad*2+70*k,h=S*2.6*k,X=L._x-w/2,Y=L._y-h/2;
+ const tp=L.tapAt!=null?rp(lt,L.tapAt,L.tapAt+.5):0,press=tp>0&&tp<1?1-.05*Math.sin(tp*Math.PI):1,br=1+.025*Math.sin(lt*5.5)*(tp>0?0:1),s=press*br;
+ x.save();x.translate(L._x,L._y);x.scale(s,s);x.translate(-L._x,-L._y);rr(X,Y,w,h,h/2);x.fillStyle=L.bg||P.blue;x.shadowColor=rgba(L.bg||P.blue,.45);x.shadowBlur=34*k;x.shadowOffsetY=12*k;x.fill();x.shadowColor='transparent';
+ text(txt,X+pad,L._y+2*k,S,{w:800,col:'#fff'});x.beginPath();x.arc(X+w-pad-22*k,L._y,26*k,0,TAU);x.fillStyle='#fff';x.fill();icon(L.icon||'arrow',X+w-pad-22*k,L._y,30*k,L.bg||P.blue,{lw:3});x.restore();
+ if(tp>0&&tp<1){x.save();x.strokeStyle=rgba(L.bg||P.blue,.6*(1-tp));x.lineWidth=6*k;x.beginPath();x.arc(L._x+w*.18,L._y,(30+120*tp)*k,0,TAU);x.stroke();x.restore()}};
+// Marque en haut de l'écran (réglage "ombres":{"brand":{"a":"STUDIO","b":"CAPTIV"}}).
+function brand(sc,dark){const B=C.ombres&&C.ombres.brand;if(!B||sc.brand===false)return;const S=B.size||34,Y=H*(B.y??.045),a=B.a||'',b=B.b||'',gp=S*.32*k,wa=tw(a,S,800,SANS,0)+gp,wb=tw(b,S,800,SANS,0),ic=S*1.1*k,tot=ic+10*k+wa+wb,X=W/2-tot/2;
+ x.save();if(dark){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12*k}icon('play',X+ic/2,Y,ic,P.blue,{lw:2.6});text(a,X+ic+10*k,Y,S,{w:800,col:dark?'#fff':P.ink,ls:0});text(b,X+ic+10*k+wa,Y,S,{w:800,col:P.blue,ls:0});x.restore()}
 // Curseur de souris : path = [[t, x, y, clic?], …] en fractions de la zone.
 function cursor(sc,lt,Z){const p=sc.cursor;if(!p||!p.length)return;let i=0;while(i<p.length-1&&lt>=p[i+1][0])i++;const a=p[i],b=p[Math.min(i+1,p.length-1)],e=out4(rp(lt,a[0],b[0]>a[0]?b[0]:a[0]+1));
  const X=Z.x0+(a[1]+(b[1]-a[1])*e)*Z.w,Y=Z.y0+(a[2]+(b[2]-a[2])*e)*Z.h;if(lt<p[0][0])return;const clk=p.find(q=>q[3]&&lt>=q[0]&&lt<q[0]+.35);
@@ -195,8 +245,9 @@ async function sceneOmbres(t,lt,sc){k=W/1080;P=O();let lay=sc.layout||'split';co
  // caméra douce sur la zone des cartes (poussée lente), et zoom propre au plein écran
  const zz=(sc.zoom||(lay=='full'?1.18:lay=='split'?((C.ombres&&C.ombres.zoom)||1.15):1))*(1+(sc.push??.025)*cl(lt/Math.max(.1,sc.t1-sc.t0)));const cx=Z.x0+Z.w/2,cy=Z.y0+Z.h*(sc.cy??.5);
  x.save();if(lay!='face'){x.beginPath();x.rect(Z.x0,Z.y0,Z.w,Z.h);x.clip()}x.translate(cx,cy);x.scale(zz,zz);x.translate(-cx,-cy);
- for(const L of sc.cards||[]){const fn=KIND[L.kind];if(!fn)continue;L._x=Z.x0+(L.x??.5)*Z.w;L._y=Z.y0+(L.y??.5)*Z.h;appear(lt,L,sc,()=>fn(L,lt,sc))}
- cursor(sc,lt,Z);x.restore();
+ for(const L of sc.cards||[])if(L.kind=='clip'||L.kind=='wall'||L.kind=='image')await prep(L,lt);
+ for(const L of sc.cards||[]){const fn=KIND[L.kind];if(!fn)continue;L._x=Z.x0+(L.x??.5)*Z.w;L._y=Z.y0+(L.y??.5)*Z.h;L._Z=Z;appear(lt,L,sc,()=>fn(L,lt,sc))}
+ cursor(sc,lt,Z);x.restore();brand(sc,lay=='face'||(sc.cards||[]).some(L=>L.fill));
  const sy=sc.subY!=null?H*sc.subY:lay=='split'?H*split:lay=='full'?H*.82:H*.7;subtitle(t,sc,sy)}
 
 RUN.ombres=sceneOmbres;

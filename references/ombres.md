@@ -62,7 +62,13 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `pill` | pastille colorée avec icône | `text`, `icon`, `bg`, `size` |
 | `big` | grand chiffre qui compte, avec légende | `to`, `from`, `suffix`, `label`, `size` |
 
-Icônes : `check x plus heart share bookmark clock store doc play spark send user film bolt cap msg cam chart bell euro sun`.
+| `clip` | extrait vidéo qui joue : dans un téléphone (extrait vertical), dans une fiche (horizontal) ou en plein écran (`fill:true`) | `src` (dossier écrit par `clips.py`), `w`, `tilt`, `skip` (s sautées au début), `loop`, `label`, `labelIcon`, `labelBg`, `labelSize` |
+| `wall` | mosaïque d'extraits qui jouent, vignettes qui arrivent l'une après l'autre (« toutes ces vidéos ») | `srcs`, `cols`, `w`, `ratio`, `step`, `hi` (vignette entourée), `hiAt` |
+| `image` | visuel (produit, capture) avec ombre douce | `src`, `w`, `r`, `float`, `card` |
+| `price` | prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise | `old`, `now`, `tag`, `badge`, `note`, `strikeAt`, `newAt`, `size` |
+| `cta` | bouton d'appel à l'action qui respire, puis un doigt le touche | `text`, `tapAt`, `size`, `bg`, `icon` |
+
+Icônes : `check x plus heart share bookmark clock store doc play spark send user film bolt cap msg cam chart bell euro sun arrow down tag lock gift`.
 
 ## 4. Les règles de goût appliquées (à respecter si tu ajoutes une carte)
 - **Ombres en couches**, jamais une bordure franche : contact (1 px), proche (4 px), moyenne (12 px), ambiante (28 px), opacités de 6 à 8 %, plus un contour à 7 % et un filet clair en haut (la lumière qui accroche le bord).
@@ -76,3 +82,12 @@ Icônes : `check x plus heart share bookmark clock store doc play spark send use
 
 ## 5. Vérifier
 `node <studio>/scripts/render.mjs --config config.json --stills 1,5,9 --out apercu` : une image par scène, puis la vidéo complète avec `--audio`. Contrôle que le sous-titre ne cache pas une carte (sinon `subY`), que rien ne déborde du cadre (sinon `zoom` ou `w`), et que la personne reste cadrée sur le visage (`person.fy`).
+
+## 6. Pub sans visage : extraits vidéo, prix, bouton
+Pour une publicité montée à partir de vidéos de démonstration (pas de personne face caméra) : toutes les scènes en `layout: "full"`, un plan nouveau toutes les 1 à 1,5 s.
+1. **Extraits** : `python3 <studio>/scripts/clips.py demo.mp4 --de 3 --a 9 --vitesse 1.6 --out clips/ecom` coupe le meilleur passage, l'accélère (1,3 à 2 fois) et l'écrit en images. `--l 1080` pour un extrait montré en plein écran, 540 suffit dans un téléphone. Plusieurs d'un coup : `clips.py liste.json`.
+2. **Rythme** : alterne plein écran d'un extrait (`clip` + `fill:true`, zoom 1, avec une pastille), téléphone seul ou en paire inclinée, mosaïque (`wall`), gros titre, carte (notification, jauge, étapes). Jamais deux fois la même mise en page d'affilée. Choisis le moment de l'extrait avec `skip` : regarde une image par seconde de l'extrait avant.
+3. **Coupes franches** : mets `"hold": true` sur chaque scène et `"din": 0.3` sur les cartes ; un fondu de sortie à chaque coupe laisse un écran vide sur les scènes courtes.
+4. **Fin** : visuel du produit (`image`), `price`, puis `cta` ; `"sub": false` sur cette scène, et 1,5 s de plus que la voix pour laisser lire le prix.
+5. **Marque** en haut de chaque image : `"ombres":{"brand":{"a":"STUDIO","b":"CAPTIV"}}` (`"brand": false` sur une scène pour la cacher).
+6. **Voix d'une ancienne vidéo** déjà mixée avec sa musique : sépare la voix (`pip install demucs`, puis `python -m demucs --two-stems=vocals -o sep voix.wav`), transcris `vocals.wav` avec `prepare.py --audio-only --words`, et remets la musique d'origine (`no_vocals.wav`) en fond avec `audio.py --musique … --musique-db -16`.
