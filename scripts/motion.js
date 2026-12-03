@@ -347,6 +347,33 @@ async function carousel(L,lt){const v=life(lt,L);if(!v)return;const cs=L.clips||
   shadow(4,.45);rr(-w/2-m*.9,-h/2-m*.9,w+m*1.8,h+m*1.8,r+m*.9);x.fillStyle='#0a0a0b';x.fill();x.shadowColor='transparent';x.lineWidth=m*.18;x.strokeStyle='#3a3a40';x.stroke();
   x.save();rr(-w/2,-h/2,w,h,r);x.clip();if(im)cover(im,-w/2,-h/2,w,h,.35);if(ad>.25){x.fillStyle=`rgba(0,0,0,${.5*Math.min(1,ad)})`;x.fillRect(-w/2,-h/2,w,h)}x.restore();x.restore()}}
 
+/* ---------- détourage : photo -> fond retiré (damier) -> nouveaux fonds (démo d'appli photo, e-commerce) ----------
+   {kind:"detour", photo:"img/photo.jpg", cut:"img/cut.png" (même cadrage, fond transparent : rembg / perso.py),
+    x:.5, y:.45, w:.8, ratio:1, scan:[.6,1.6] (le trait qui retire le fond, en s depuis at),
+    fonds:[[2.2,"img/blanc.jpg","Blanc"],[3,"#fde2e8","Pastel"],…], avant:"Avant", apres:"Après", col:"#4f32fb"} */
+async function detour(L,lt){const v=life(lt,L);if(!v)return;const t=v.t,X=W*(L.x??.5),Y=H*(L.y??.45),w=W*(L.w||.8),h=w*(L.ratio||1),X0=X-w/2,Y0=Y-h/2,r=m*(L.r??3),col=L.col||P.accent;
+ const [ph,cu]=await Promise.all([load(L.photo),load(L.cut)]);const sc0=(L.scan||[.6,1.6])[0],sc1=(L.scan||[.6,1.6])[1],p=cl((t-sc0)/(sc1-sc0)),pe=inout(p);
+ const F=(L.fonds||[]).filter(f=>t>=f[0]);const cur=F.at(-1),prv=F.at(-2),k=cur?eo(cl((t-cur[0])/.38)):0;
+ const imgs=await Promise.all([cur,prv].map(f=>f&&f[1][0]!='#'?load(f[1]):null));
+ const fond=(f,im)=>{if(!f){const q=m*2.6;for(let yy=0;yy<h/q;yy++)for(let xx=0;xx<w/q;xx++){x.fillStyle=(xx+yy)%2?'#e9e9ec':'#ffffff';x.fillRect(X0+xx*q,Y0+yy*q,q+1,q+1)}return}
+  if(f[1][0]=='#'){x.fillStyle=f[1];x.fillRect(X0,Y0,w,h)}else if(im)cover(im,X0,Y0,w,h,.5)};
+ fx(L,v,X,Y,()=>{
+  x.save();shadow(5,.28);rr(X0,Y0,w,h,r);x.fillStyle='#fff';x.fill();x.shadowColor='transparent';rr(X0,Y0,w,h,r);x.clip();
+  // fond : précédent puis nouveau qui s'ouvre en cercle depuis le centre
+  fond(prv||(cur?null:null),imgs[1]);if(cur){x.save();x.beginPath();x.arc(X,Y,Math.hypot(w,h)*.55*k,0,TAU);x.clip();fond(cur,imgs[0]);x.restore()}
+  // produit détouré (petit rebond à chaque nouveau fond)
+  if(cu){const b=cur?1+.05*Math.sin(Math.PI*k):1;x.save();x.translate(X,Y);x.scale(b,b);x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=m*3;x.shadowOffsetY=m*1.2;cover(cu,-w/2,-h/2,w,h,.5);x.restore()}
+  // photo d'origine sous le trait (le trait descend et retire le fond)
+  if(p<1&&ph){const ly=Y0+h*pe;x.save();x.beginPath();x.rect(X0,ly,w,h);x.clip();cover(ph,X0,Y0,w,h,.5);x.restore();
+   if(p>0){x.save();x.shadowColor=col;x.shadowBlur=m*3;x.fillStyle=col;x.fillRect(X0,ly-m*.35,w,m*.7);x.restore();
+    for(let i=0;i<14;i++){const hx=hash(i+Math.floor(t*12)*7),hy=hash(i*3+1);x.beginPath();x.arc(X0+hx*w,ly-m*(.5+hy*2.5),m*(.25+hy*.35),0,TAU);x.fillStyle=rgba('#ffffff',.9);x.fill()}}}
+  x.restore();
+  // étiquettes Avant / Après, puis nom du fond
+  const tag=(s,a,c,ink)=>{if(!s||a<=0)return;const S=m*3;x.save();x.globalAlpha*=a;x.font=fnt(800,S);const tw=x.measureText(s).width;rr(X0+m*2.4,Y0+m*2.4,tw+S*1.2,S*1.9,S*.95);x.fillStyle=c;x.fill();x.restore();txt(s,X0+m*2.4+(tw+S*1.2)/2,Y0+m*2.4+S*.95,S,{w:800,col:ink,a})};
+  if(p<=0)tag(L.avant===undefined?'Avant':L.avant,1,'rgba(20,20,24,.78)','#fff');else if(!cur)tag(L.apres===undefined?'Après':L.apres,eo(cl((t-sc1)/.25)),col,'#fff');
+  if(cur&&cur[2]){const S=m*3.4,a=k*(1-cl((t-cur[0]-1.6)/.3));if(a>0){x.save();x.globalAlpha*=a;x.font=fnt(800,S);const tw=x.measureText(cur[2]).width,pw=tw+S*1.4,py=Y0+h-m*3-S;rr(X-pw/2,py-S*.95+(1-k)*m*2,pw,S*1.9,S*.95);x.fillStyle='rgba(255,255,255,.92)';x.fill();x.restore();txt(cur[2],X,py+(1-k)*m*2,S,{w:800,col:'#141416',a})}}
+ },'pop')}
+
 /* ---------- personnage détouré qui bouge (images de scripts/perso.py) ----------
    {kind:"perso", clip:"perso/montre", x:.5, y:1.02, h:.6, in:"rise",
     poses:[[t,"perso/assise",{x,y,h}],…],          // change de pose (petit rebond à chaque changement)
@@ -391,7 +418,7 @@ async function perso(L,lt){const v=life(lt,L);if(!v)return;const t=v.t;
  if(L.ombre!==false){x.shadowColor=DARK?'rgba(0,0,0,.55)':'rgba(40,30,20,.28)';x.shadowBlur=m*3;x.shadowOffsetY=m*1}
  x.drawImage(im,-ww/2,-hh,ww,hh);x.restore()}
 
-const KIND={price,carousel,perso,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
+const KIND={price,carousel,perso,detour,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
 
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
 function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}

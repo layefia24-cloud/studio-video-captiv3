@@ -49,6 +49,11 @@ def cues(cfg):
                 out.append((at + .1, 'tic', f"{k} qui monte", -8))
             elif k == 'callout':
                 out.append((at + .1, 'clic', f"annotation « {L.get('text', '')} »", -8))
+            elif k == 'detour':
+                sc0 = (L.get('scan') or [.6, 1.6])[0]
+                if sc0 >= 0: out.append((at + sc0, 'whoosh', 'le fond est retiré', -7)); out.append((at + sc0 + 1.0, 'ding', 'produit détouré', -6))
+                for f in L.get('fonds', []):
+                    out.append((at + f[0], 'pop', f"nouveau fond {f[2] if len(f) > 2 else ''}", -5))
             elif k == 'perso':
                 out.append((at, 'whoosh', 'le personnage entre', -9))
                 SON = {'saut': ('pop', -5), 'punch': ('clic', -5), 'tremble': ('whoosh', -11), 'glisse': ('whoosh', -11), 'flip': ('whoosh', -12), 'penche': ('clic', -12)}
