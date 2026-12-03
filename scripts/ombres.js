@@ -171,7 +171,7 @@ async function prep(L,lt){if(L.kind=='clip')L._im=await clipFrame(L.src,lt,L);
  else if(L.kind=='wall')L._ims=await Promise.all((L.srcs||[]).map((s,j)=>/\.(jpe?g|png|webp)$/i.test(s)?load(s):clipFrame(s,lt,{at:L.at,skip:(L.skip||0)+j*.37,speed:L.speed})));
  else if(L.kind=='image')L._im=await load(L.src);
  else if(L.kind=='mascot'){let src=L.src;for(const q of L.poses||[])if(lt>=q.at)src=q.src;L._im=await load(src)}}
-function screen(im,X,Y,w,h,r){x.save();rr(X,Y,w,h,r);x.clip();if(im)cover(im,X,Y,w,h,.5);else{x.fillStyle='#222';x.fillRect(X,Y,w,h)}x.restore()}
+function screen(im,X,Y,w,h,r,z=1){x.save();rr(X,Y,w,h,r);x.clip();if(im)cover(im,X,Y,w,h,.5,z);else{x.fillStyle='#222';x.fillRect(X,Y,w,h)}x.restore()}
 // Extrait vidéo : dans un téléphone (vertical, par défaut), dans une fiche (horizontal) ou en plein écran (fill:true).
 // Fond animé derrière des cartes : fill:true, blur:18, dim:.55 (flou + voile sombre ; titres en blanc avec col:'#fff').
 KIND.clip=(L,lt,sc)=>{const im=L._im;
@@ -189,7 +189,7 @@ KIND.wall=(L,lt,sc)=>{const ims=L._ims||[],n=ims.length,cols=L.cols||3,rows=Math
  const X0=L._x-w/2,Y0=L._y-(rows*th+(rows-1)*gap)/2,at=L.at||0;
  ims.forEach((im,j)=>{const e=out4(rp(lt,at+j*(L.step??.06),at+j*(L.step??.06)+.35));if(e<=0)return;const X=X0+(j%cols)*(tw_+gap),Y=Y0+Math.floor(j/cols)*(th+gap);
   x.save();x.globalAlpha*=e;const s=.9+.1*e;x.translate(X+tw_/2,Y+th/2+(1-e)*30*k);x.scale(s,s);x.translate(-(X+tw_/2),-(Y+th/2));
-  card(X,Y,tw_,th,{r:20,lift:.8});screen(im,X+5*k,Y+5*k,tw_-10*k,th-10*k,16*k);
+  card(X,Y,tw_,th,{r:20,lift:.8});screen(im,X+5*k,Y+5*k,tw_-10*k,th-10*k,16*k,L.kb?1+L.kb*Math.max(0,lt-at):1);
   if(L.hi===j){const hk=out4(rp(lt,L.hiAt??at+1,(L.hiAt??at+1)+.3));x.lineWidth=5*k;x.strokeStyle=rgba(P.blue,hk);rr(X-3*k,Y-3*k,tw_+6*k,th+6*k,22*k);x.stroke()}x.restore()})};
 // Image (visuel du produit, capture) avec ombre douce.
 KIND.image=(L,lt,sc)=>{const im=L._im;if(!im)return;const w=(L.w||820)*k,h=w*im.height/im.width,X=L._x-w/2,Y=L._y-h/2+(L.float?Math.sin(lt*1.6)*6*k:0);

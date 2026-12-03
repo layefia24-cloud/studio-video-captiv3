@@ -65,7 +65,7 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `big` | grand chiffre qui compte, avec légende | `to`, `from`, `suffix`, `label`, `size` |
 
 | `clip` | extrait vidéo qui joue : dans un téléphone (extrait vertical), dans une fiche (horizontal) ou en plein écran (`fill:true`) ; en fond animé derrière des cartes avec `blur` (22) et `dim` (0,5) | `src` (dossier écrit par `clips.py`), `w`, `tilt`, `skip` (s sautées au début), `speed`, `loop`, `blur`, `dim`, `label`, `labelIcon`, `labelBg`, `labelSize` |
-| `wall` | mosaïque d'extraits qui jouent, vignettes qui arrivent l'une après l'autre (« toutes ces vidéos ») | `srcs`, `cols`, `w`, `ratio`, `step`, `hi` (vignette entourée), `hiAt` |
+| `wall` | mosaïque d'extraits qui jouent, vignettes qui arrivent l'une après l'autre (« toutes ces vidéos ») | `srcs` (extraits ou images), `cols`, `w`, `ratio`, `step`, `hi` (vignette entourée), `hiAt`, `kb` (zoom très lent des images, ex. 0,015 par seconde : « vidéos ennuyeuses ») |
 | `image` | visuel (produit, capture) avec ombre douce | `src`, `w`, `r`, `float`, `card` |
 | `price` | prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise | `old`, `now`, `tag`, `badge`, `note`, `strikeAt`, `newAt`, `size` |
 | `cta` | bouton d'appel à l'action qui respire, puis un doigt le touche | `text`, `tapAt`, `size`, `bg`, `icon` |
@@ -105,4 +105,5 @@ Pour une publicité montée à partir de vidéos de démonstration (pas de perso
 1. Détourer la planche d'autocollants : `python3 scripts/decoupe_autocollant.py planche.jpg sourire reflechit pouce …` (un PNG transparent par pose).
 2. Une pose = une émotion du script : réfléchit (question), perplexe / haussement (problème), sourire / confiant (solution), clin d'œil pouce (appel à l'action), bras croisés (autorité).
 3. La mascotte ne reste jamais seule plus de 2 s : elle réagit à côté d'une carte (`x` 0,25 ou 0,75, `w` 420 à 560) ; une bulle `say` de 2 à 5 mots reprend le mot clé.
-4. Rythme type « liste » : `chapter` (le numéro éclate) → la carte qui illustre → `stamp` ou coche → chapitre suivant ; un passage `bg:dark` avec `network` pour présenter le produit, puis retour au papier pour le prix.
+4. Accroche « avant / après » : d'abord un mur de vidéos ennuyeuses (images fixes ternes, plan fixe, texte seul, barre de lecture presque vide, « 12 vues », `kb` 0,015), puis plus tard le mur des vidéos rythmées comme solution.
+5. Rythme type « liste » : `chapter` (le numéro éclate) → la carte qui illustre → `stamp` ou coche → chapitre suivant ; un passage `bg:dark` avec `network` pour présenter le produit, puis retour au papier pour le prix.
