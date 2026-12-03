@@ -163,7 +163,7 @@ KIND.big=(L,lt,sc)=>{const at=(L.countAt??(L.at||0)),e=out4(rp(lt,at,at+(L.dur||
    Le moteur dessine les cartes sans attendre : prep() charge avant le dessin l'image utile de chaque extrait. */
 const META={};
 async function clipMeta(src){if(META[src]!==undefined)return META[src];META[src]=null;try{const r=await fetch('/'+src.replace(/\/$/,'')+'/clip.json');if(r.ok)META[src]=await r.json()}catch(e){}return META[src]}
-async function clipFrame(src,lt,o={}){const m=await clipMeta(src),n=o.n||(m&&m.n)||1;let i=Math.floor(Math.max(0,lt-(o.at||0)+(o.skip||0))*30*(o.speed||1));
+async function clipFrame(src,lt,o={}){const m=await clipMeta(src),n=o.n||(m&&m.n)||1;const sp=o.speed||(C.ombres&&C.ombres.clipSpeed)||1;let i=Math.floor(((o.skip||0)+Math.max(0,lt-(o.at||0))*sp)*30);
  i=o.loop===false?Math.min(i,n-1):i%n;return load(src.replace(/\/$/,'')+'/'+String(i+1).padStart(4,'0')+'.jpg')}
 async function prep(L,lt){if(L.kind=='clip')L._im=await clipFrame(L.src,lt,L);
  else if(L.kind=='wall')L._ims=await Promise.all((L.srcs||[]).map((s,j)=>/\.(jpe?g|png|webp)$/i.test(s)?load(s):clipFrame(s,lt,{at:L.at,skip:(L.skip||0)+j*.37,speed:L.speed})));

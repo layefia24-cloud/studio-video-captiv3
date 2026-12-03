@@ -62,7 +62,7 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `pill` | pastille colorée avec icône | `text`, `icon`, `bg`, `size` |
 | `big` | grand chiffre qui compte, avec légende | `to`, `from`, `suffix`, `label`, `size` |
 
-| `clip` | extrait vidéo qui joue : dans un téléphone (extrait vertical), dans une fiche (horizontal) ou en plein écran (`fill:true`) | `src` (dossier écrit par `clips.py`), `w`, `tilt`, `skip` (s sautées au début), `loop`, `label`, `labelIcon`, `labelBg`, `labelSize` |
+| `clip` | extrait vidéo qui joue : dans un téléphone (extrait vertical), dans une fiche (horizontal) ou en plein écran (`fill:true`) ; en fond animé derrière des cartes avec `blur` (22) et `dim` (0,5) | `src` (dossier écrit par `clips.py`), `w`, `tilt`, `skip` (s sautées au début), `speed`, `loop`, `blur`, `dim`, `label`, `labelIcon`, `labelBg`, `labelSize` |
 | `wall` | mosaïque d'extraits qui jouent, vignettes qui arrivent l'une après l'autre (« toutes ces vidéos ») | `srcs`, `cols`, `w`, `ratio`, `step`, `hi` (vignette entourée), `hiAt` |
 | `image` | visuel (produit, capture) avec ombre douce | `src`, `w`, `r`, `float`, `card` |
 | `price` | prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise | `old`, `now`, `tag`, `badge`, `note`, `strikeAt`, `newAt`, `size` |
@@ -86,6 +86,7 @@ Icônes : `check x plus heart share bookmark clock store doc play spark send use
 ## 6. Pub sans visage : extraits vidéo, prix, bouton
 Pour une publicité montée à partir de vidéos de démonstration (pas de personne face caméra) : toutes les scènes en `layout: "full"`, un plan nouveau toutes les 1 à 1,5 s.
 1. **Extraits** : `python3 <studio>/scripts/clips.py demo.mp4 --de 3 --a 9 --vitesse 1.6 --out clips/ecom` coupe le meilleur passage, l'accélère (1,3 à 2 fois) et l'écrit en images. `--l 1080` pour un extrait montré en plein écran, 540 suffit dans un téléphone. Plusieurs d'un coup : `clips.py liste.json`.
+   **Vitesse** : `"ombres":{"clipSpeed":1.7}` accélère encore tous les extraits au rendu (en plus de `--vitesse`), `speed` sur une carte pour un extrait à part ; `skip` reste en secondes de l'extrait. Vérifie qu'un extrait ne finit pas avant son plan (`skip + durée du plan × vitesse` ≤ durée de l'extrait), sinon il reboucle : `"loop": false` le fige sur sa dernière image.
 2. **Rythme** : alterne plein écran d'un extrait (`clip` + `fill:true`, zoom 1, avec une pastille), téléphone seul ou en paire inclinée, mosaïque (`wall`), gros titre, carte (notification, jauge, étapes). Jamais deux fois la même mise en page d'affilée. Choisis le moment de l'extrait avec `skip` : regarde une image par seconde de l'extrait avant.
 3. **Coupes franches** : mets `"hold": true` sur chaque scène et `"din": 0.3` sur les cartes ; un fondu de sortie à chaque coupe laisse un écran vide sur les scènes courtes.
 4. **Fin** : visuel du produit (`image`), `price`, puis `cta` ; `"sub": false` sur cette scène, et 1,5 s de plus que la voix pour laisser lire le prix.
