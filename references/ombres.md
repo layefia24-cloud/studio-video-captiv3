@@ -4,7 +4,7 @@ Moteur : `scripts/ombres.js` (chargé par `engine.html`). Règles de goût : ski
 
 Le look : un fond papier clair à grain fin ; des cartes d'interface blanches qui flottent grâce à des ombres en plusieurs couches très transparentes ; la personne dans le bas de l'écran ; le sous-titre en pastille noire, police mono en capitales, mots clés en bleu, posé sur la jointure entre les deux. C'est le style des Reels « tech » qui expliquent un outil ou une offre.
 
-Modèle complet : `exemple-ombres-9x16.json` (vidéo face caméra de 44 s, 13 scènes).
+Modèle complet : `exemple-ombres-9x16.json` (vidéo face caméra de 44 s, 17 scènes : 4 plans visage, 4 plein écran de cartes, le reste en écran partagé).
 
 ## 1. Les trois mises en page
 | `layout` | Ce qu'on voit | Quand |
@@ -13,7 +13,11 @@ Modèle complet : `exemple-ombres-9x16.json` (vidéo face caméra de 44 s, 13 sc
 | `full` | cartes en plein écran, la personne disparaît | **2 s maximum**, pour une idée forte (hook, chiffre, démonstration), puis retour à `split` |
 | `face` | personne en plein écran, cartes éventuelles par-dessus | une phrase d'émotion ; évite si la vidéo source a déjà des sous-titres incrustés en bas |
 
-Règle de rythme : jamais plus de 2 s en plein écran d'affilée. Au retour en `split`, le panneau de la personne remonte tout seul en 0,3 s (`slide` pour changer).
+**Règle du kit : une vidéo face caméra commence toujours sur le visage.** Si la première scène n'est pas `face`, le moteur montre d'abord la personne en plein écran pendant 1,5 s (`"ombres":{"faceFirst":1.5}`, `0` pour couper), puis démarre la scène ; les temps de ses cartes partent de la fin de ce plan. Mieux : écris toi-même une première scène `face` sur la première phrase.
+
+Alterne : visage plein écran sur les phrases d'émotion, de question ou d'aveu (début, « tu veux… mais… », révélation, fin), cartes pour les faits et les chiffres.
+
+Règle de rythme : jamais plus de 2 s en plein écran de cartes d'affilée. Au retour en `split`, le panneau de la personne remonte tout seul en 0,3 s (`slide` pour changer).
 
 ## 2. Réglages de la scène
 ```json
@@ -27,12 +31,13 @@ Règle de rythme : jamais plus de 2 s en plein écran d'affilée. Au retour en `
 | `zoom` | taille des cartes (1,15 en `split`, 1,18 en `full`) ; `push` = poussée lente pendant la scène (0,025) |
 | `cursor` | souris : `[[temps, x, y, clic?], …]` ; un clic fait une onde bleue |
 | `person` | cadrage de la personne : `fy` (0,2 = garde le haut du cadre), `z` (zoom), `push` |
+| `face` | cadrage en plein écran (`layout: face`) : `z`, `cy`, `push`. **Source avec des sous-titres déjà incrustés en bas** : `{"z":1.35,"cy":0}` zoome en gardant le haut et sort la bande du bas du cadre (0 à 74 % de la hauteur) |
 | `sub`, `subY`, `subSize`, `hl` | sous-titre : `false` pour le couper, hauteur, taille, mots clés en bleu en plus de ceux du réglage global |
 | `hold` | `true` : les cartes ne sortent pas en fondu à la fin (enchaînement avec la même carte) |
 
 Réglages communs à la racine du config :
 ```json
-"ombres":{"split":0.6,"maxWords":3,"zoom":1.15,"person":{"fy":0.2,"push":0.03},
+"ombres":{"split":0.6,"maxWords":3,"zoom":1.15,"faceFirst":1.5,"person":{"fy":0.2,"push":0.03},"face":{"z":1,"cy":0.4},
   "hl":["offres","vendre","formation"],"colors":{"blue":"#2f7bf6","paper":"#efeeea"}}
 ```
 Mets `"dynamique": false` à la racine : la scène gère elle-même son mouvement.

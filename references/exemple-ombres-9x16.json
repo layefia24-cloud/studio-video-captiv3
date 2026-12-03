@@ -43,12 +43,23 @@
    "abonner",
    "partager",
    "enregistrer"
-  ]
+  ],
+  "face": {
+   "z": 1.35,
+   "cy": 0,
+   "push": 0.05
+  }
  },
  "scenes": [
   {
    "t0": 0,
-   "t1": 2.0,
+   "t1": 1.8,
+   "type": "ombres",
+   "layout": "face"
+  },
+  {
+   "t0": 1.8,
+   "t1": 3.6,
    "type": "ombres",
    "layout": "full",
    "zoom": 1.1,
@@ -95,7 +106,7 @@
    ]
   },
   {
-   "t0": 2.0,
+   "t0": 3.6,
    "t1": 5.58,
    "type": "ombres",
    "cards": [
@@ -105,7 +116,7 @@
      "icon": "sun",
      "bg": "#f5b301",
      "y": 0.22,
-     "at": 1.75,
+     "at": 0.15,
      "size": 32
     },
     {
@@ -115,13 +126,19 @@
      "text": "Offre vidéo · client du quartier",
      "icon": "bell",
      "y": 0.55,
-     "at": 0.25,
-     "ring": 2.7
+     "at": 0,
+     "ring": 1.1
     }
    ]
   },
   {
    "t0": 5.58,
+   "t1": 7.0,
+   "type": "ombres",
+   "layout": "face"
+  },
+  {
+   "t0": 7.0,
    "t1": 9.4,
    "type": "ombres",
    "cards": [
@@ -133,13 +150,13 @@
       {
        "from": "them",
        "text": "Vous proposez quoi exactement ?",
-       "at": 0.15
+       "at": 0.05
       },
       {
        "from": "me",
        "text": "Euh… bonne question",
-       "at": 1.1,
-       "typeUntil": 2.7
+       "at": 0,
+       "typeUntil": 1.28
       }
      ],
      "w": 820
@@ -333,27 +350,33 @@
   },
   {
    "t0": 26.58,
+   "t1": 28.2,
+   "type": "ombres",
+   "layout": "face"
+  },
+  {
+   "t0": 28.2,
    "t1": 31.58,
    "type": "ombres",
    "cards": [
     {
      "kind": "toggle",
      "y": 0.4,
-     "at": 0.1,
+     "at": 0,
      "items": [
       {
        "label": "Personne réelle",
        "icon": "user",
        "from": true,
        "on": false,
-       "flip": 1.66
+       "flip": 0.04
       },
       {
        "label": "Générée par IA",
        "icon": "spark",
        "from": false,
        "on": true,
-       "flip": 2.44,
+       "flip": 0.82,
        "col": "#2f7bf6"
       }
      ]
@@ -364,7 +387,7 @@
      "icon": "spark",
      "bg": "#111214",
      "y": 0.76,
-     "at": 3.2,
+     "at": 1.58,
      "size": 32
     }
    ]
@@ -432,7 +455,7 @@
   },
   {
    "t0": 37.6,
-   "t1": 43.74,
+   "t1": 42.3,
    "type": "ombres",
    "cards": [
     {
@@ -477,6 +500,12 @@
      ]
     }
    ]
+  },
+  {
+   "t0": 42.3,
+   "t1": 43.74,
+   "type": "ombres",
+   "layout": "face"
   }
  ]
 }

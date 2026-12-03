@@ -109,7 +109,10 @@ function drawBg(sc,cam){const bg=sc.bg||(C.motion&&C.motion.bg)||'dark';
 /* ---------- A-roll (la personne) ---------- */
 async function frame(t,sc){if(!C.source||!C.source.frames)return null;const {f}=await faceAt(t,sc);return f}
 function placeholder(X,Y,w,h){const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'#2b2a2e');g.addColorStop(1,'#151418');x.fillStyle=g;x.fillRect(X,Y,w,h);const S=Math.min(w,h)*.7;person(X+w/2,Y+h-S*.4,S,'rgba(255,255,255,.07)');txt('A-ROLL',X+w/2,Y+h*.5,Math.min(w,h)*.07,{w:700,col:'rgba(255,255,255,.22)',ls:Math.min(w,h)*.01})}
-async function aroll(t,sc){const A=Object.assign({mode:(H>W&&C.source&&C.source.frames)?'bottom':'none'},typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{}));if(A.mode=='none')return;
+// Règle du kit : une vidéo face caméra commence TOUJOURS sur le visage. Pendant les faceFirst premières secondes
+// de la première scène (1,5 s par défaut, "motion":{"faceFirst":0} pour couper), la personne est en plein écran.
+function faceFirst(sc,lt){if(!C.source||!C.source.frames||C.scenes.indexOf(sc)!==0)return false;const ff=(C.motion&&C.motion.faceFirst)??1.5;const m0=typeof sc.aroll=='string'?sc.aroll:(sc.aroll&&sc.aroll.mode)||'';return lt<ff&&m0!='full'&&m0!='right'&&m0!='none'}
+async function aroll(t,sc){const A=Object.assign({mode:(H>W&&C.source&&C.source.frames)?'bottom':'none'},typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{}));if(faceFirst(sc,t-sc.t0))A.mode='full';if(A.mode=='none')return;
  const f=await frame(t,sc);
  if(A.mode=='bottom'){const y0=H*(A.y??.7),h=H-y0;x.save();x.beginPath();x.rect(0,y0,W,h);x.clip();if(f)cover(f,0,y0,W,h,A.fy??.25,A.z||1);else placeholder(0,y0,W,h);x.restore();
   const g=x.createLinearGradient(0,y0-1,0,y0+m*(A.fade??7));const bc=(sc.bg||'dark')=='black'?'#000':DARK?P.dark:P.paper;g.addColorStop(0,bc);g.addColorStop(1,rgba(bc,0));x.fillStyle=g;x.fillRect(0,y0-1,W,m*(A.fade??7)+1);return}
@@ -319,7 +322,7 @@ const KIND={title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,coun
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
 function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}
 
-async function drawScene(t,lt,sc){const A=typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{});const full=A.mode=='full'||A.mode=='right';palette(sc,full);SC.t=t;SC.sc=sc;const [z,cx,cy]=camAt(sc,lt);const cam=()=>{x.translate(W/2,H/2);x.scale(z,z);x.translate(-W*cx,-H*cy)};
+async function drawScene(t,lt,sc){const A=typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{});const full=A.mode=='full'||A.mode=='right'||faceFirst(sc,lt);palette(sc,full);SC.t=t;SC.sc=sc;const [z,cx,cy]=camAt(sc,lt);const cam=()=>{x.translate(W/2,H/2);x.scale(z,z);x.translate(-W*cx,-H*cy)};
  if(full)await aroll(t,sc);else drawBg(sc,cam);
  x.save();cam();
  if(sc.title)await title(Object.assign({at:0},typeof sc.title=='string'?{main:sc.title}:sc.title),lt);

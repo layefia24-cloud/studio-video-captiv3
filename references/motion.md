@@ -36,6 +36,7 @@ En 16:9 (« toile blanche ») : fond `canvas` quadrillé, phrases qui s'écriven
 | `sub` | sous-titre minimal : `false` pour le couper, ou `{"max":2,"y":0.655,"size":4.2,"pill":false}` |
 | `srcOffset` | comme partout : image source = t + srcOffset |
 | `push` | zoom continu de la scène quand il n'y a pas de `cam` (0,03 par défaut, 0 = fixe) |
+| `faceFirst` | réglage commun (`"motion":{"faceFirst":1.5}`) : une vidéo face caméra commence toujours sur le visage ; la première scène montre la personne en plein écran pendant ce temps si son `aroll` n'est pas déjà `full` (`0` pour couper) |
 | `punch` | `false` coupe le recadrage serré/large automatique de la personne plein écran |
 
 Sans `tin`, la transition est choisie automatiquement (voir « Mouvement automatique » dans `config.md`) ; `"dynamique": false` à la racine coupe tout le mouvement automatique.

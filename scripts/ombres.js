@@ -176,14 +176,21 @@ function subtitle(t,sc,Y){if(sc.sub===false||!WORDS.length)return;const g=groups
  let cx=W/2-tot/2;ws.forEach((w,i)=>{if(w.on)text(w.s,cx,Y+2*k,S,{w:800,fam:MONO,ls:0,col:w.b?(C.ombres&&C.ombres.subHl||'#4b9bff'):'#ffffff'});cx+=wd[i]+sp})}
 
 /* ---------- la personne ---------- */
-async function person(t,sc,y0,y1,slide){const s=C.source;if(!s||!s.frames)return;const {f}=await faceAt(t,sc);const h=y1-y0,dy=slide*h;
- const A=Object.assign({fy:.2,z:1,push:.03},(C.ombres&&C.ombres.person)||{},sc.person||{});const z=(A.z||1)*(1+(A.push||0)*cl((t-sc.t0)/Math.max(.1,sc.t1-sc.t0)));
+async function person(t,sc,y0,y1,slide,plein){const s=C.source;if(!s||!s.frames)return;const {f}=await faceAt(t,sc);const h=y1-y0,dy=slide*h;
+ // plein écran : réglages "face" (z, cy) ; si la source a des sous-titres incrustés en bas, un zoom ancré en haut
+ // les sort du cadre : {"z":1.35,"cy":0} garde 0 → 74 % de la hauteur de la source.
+ const A=plein?Object.assign({fy:.4,z:1,cy:.4,push:.05},(C.ombres&&C.ombres.face)||{},sc.face||{}):Object.assign({fy:.2,z:1,push:.03},(C.ombres&&C.ombres.person)||{},sc.person||{});const z=(A.z||1)*(1+(A.push||0)*cl((t-sc.t0)/Math.max(.1,sc.t1-sc.t0)));
  x.save();x.beginPath();x.rect(0,y0+dy,W,h);x.clip();if(f){x.translate(W/2,y0+dy+h*(A.cy??.4));x.scale(z,z);x.translate(-W/2,-(y0+dy+h*(A.cy??.4)));cover(f,0,y0+dy,W,h,A.fy,1)}else{x.fillStyle='#777';x.fillRect(0,y0+dy,W,h)}x.restore()}
 
-async function sceneOmbres(t,lt,sc){k=W/1080;P=O();const lay=sc.layout||'split',split=sc.split??(C.ombres&&C.ombres.split)??.6;
- const i=C.scenes.indexOf(sc),prev=i>0?C.scenes[i-1]:null;
+async function sceneOmbres(t,lt,sc){k=W/1080;P=O();let lay=sc.layout||'split';const split=sc.split??(C.ombres&&C.ombres.split)??.6;
+ const i=C.scenes.indexOf(sc);let prev=i>0?C.scenes[i-1]:null;
+ // Règle du kit : une vidéo face caméra commence TOUJOURS sur le visage. Si la première scène n'est pas "face",
+ // ses faceFirst premières secondes (1,5 s par défaut ; 0 pour couper) montrent la personne en plein écran,
+ // puis la scène démarre (les temps de ses cartes partent de la fin de ce plan).
+ const ff=i==0&&lay!='face'&&C.source&&C.source.frames?((C.ombres&&C.ombres.faceFirst)??1.5):0;
+ if(ff>0){if(lt<ff){lay='face';sc={...sc,cards:[],cursor:null}}else{lt-=ff;prev={type:'ombres',layout:'face'}}}
  const Z=lay=='split'?{x0:0,y0:0,w:W,h:H*split}:{x0:0,y0:0,w:W,h:H};
- if(lay=='face'){await person(t,sc,0,H,0)}else paper(0,lay=='split'?H*split:H);
+ if(lay=='face'){await person(t,sc,0,H,0,true)}else paper(0,lay=='split'?H*split:H);
  if(lay=='split'){const sl=prev&&prev.type=='ombres'&&(prev.layout||'split')!='split'?1-out4(rp(lt,0,sc.slide??.3)):0;if(sl>0)paper(H*split,H);await person(t,sc,H*split,H,sl)}
  // caméra douce sur la zone des cartes (poussée lente), et zoom propre au plein écran
  const zz=(sc.zoom||(lay=='full'?1.18:lay=='split'?((C.ombres&&C.ombres.zoom)||1.15):1))*(1+(sc.push??.025)*cl(lt/Math.max(.1,sc.t1-sc.t0)));const cx=Z.x0+Z.w/2,cy=Z.y0+Z.h*(sc.cy??.5);

@@ -17,7 +17,7 @@ Ce skill contient tout le studio : le moteur de rendu (`scripts/`), le look book
    - il produit `apercus/guide.html` (page autonome : aperçus, choix A/B/C, bouton « Copier mes choix »), `apercus/planche_<séquence>.jpg` et `apercus/scene_<id>.jpg` ;
    - si tu sais faire un document éditable avec images, mets-y une planche par séquence sous son tableau de choix (liste déroulante « Mon choix ») ; sinon envoie `guide.html` (ou les planches) et demande la réponse sous la forme « 1.1 : A, 1.2 : C… ».
    Pour une option Stageshow sans aperçu possible, montre l'équivalent du moteur et écris « aperçu approché ».
-5. **Fabrication** quand l'utilisateur dit « Allez-y » : voix, sous-titres, scènes choisies. Contrôle des images fixes avant le rendu complet.
+5. **Fabrication** quand l'utilisateur dit « Allez-y » : voix, sous-titres, scènes choisies. Contrôle des images fixes avant le rendu complet. **Une vidéo face caméra commence toujours sur le visage de la personne en plein écran** (première phrase), puis alterne visage plein écran et scènes animées ; les scènes `motion` et `ombres` le font d'elles-mêmes pendant 1,5 s si la première scène ne le prévoit pas.
 6. **Retouches en une phrase** (« pour la scène 6, mets du P03 », « mets cette image au hook ») : ne refais que ce qui change.
 
 Pour un freelance, le plan et le guide servent à faire valider le client avant la fabrication.
