@@ -98,7 +98,8 @@ Règles tenues pour les pubs : extraits accélérés ×2,2 ou plus, jamais deux 
 3. Un geste sur chaque mot fort : `saut` sur le verbe clé, `punch` sur le chiffre ou le nom, `tremble` sur « attention », `penche` pour relancer une phrase longue. Avec la respiration automatique, le personnage ne reste jamais figé.
 4. Le personnage en bas (pieds ou taille coupés par le cadre), l'illustration en haut, le sous-titre en pilule par-dessus la jupe ou les jambes, jamais sur le visage.
 5. Fond clair : une couleur `#hex` claire par scène (crème, sable, sauge) en alternance ; le cercle `disque` blanc derrière le buste le détache du fond.
-6. Les infos de compte d'une personne (pseudo, abonnés) se floutent sur l'image avant de l'utiliser (PIL `GaussianBlur` sur la zone).
+6. Couleur de la tenue : `python3 scripts/teinte.py perso/pose perso2/pose` (voile vert en vieux rose par défaut) ; à faire aussi sur les extraits où le personnage apparaît, pour qu'il ait la même tenue partout.
+7. Les infos de compte d'une personne (pseudo, abonnés) se floutent sur l'image avant de l'utiliser (PIL `GaussianBlur` sur la zone).
 
 ## 6. Limites honnêtes
 - Les objets 3D réalistes (cerveau, machine à sous, chevaux) ne sont pas dessinés par le moteur : `image` avec un PNG fourni, ou une icône `glow` à la place (dis-le).
