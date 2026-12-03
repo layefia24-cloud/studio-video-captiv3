@@ -157,7 +157,7 @@ KIND.course=(L,lt,sc)=>{const w=(L.w||820)*k,les=L.lessons||[],h=(L.h||(190+les.
 KIND.pill=(L,lt,sc)=>{pill(L.text||'',L._x,L._y,{bg:L.bg||P.blue,col:L.col,icon:L.icon,size:L.size||30})};
 // Grand chiffre qui compte, avec une légende.
 KIND.big=(L,lt,sc)=>{const at=(L.countAt??(L.at||0)),e=out4(rp(lt,at,at+(L.dur||.8))),v=L.to!=null?Math.round((L.from||0)+(L.to-(L.from||0))*e):L.text;
- text((typeof v=='number'&&Math.abs(v)>=1000?v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '):String(v))+(L.suffix||''),L._x,L._y,L.size||240,{w:900,al:'center',col:L.col||P.ink,ls:-(L.size||240)*.05});if(L.label)text(L.label,L._x,L._y+(L.size||240)*.62*k,L.lsize||40,{w:600,al:'center',col:P.mute})};
+ text((typeof v=='number'&&Math.abs(v)>=1000?v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '):String(v))+(L.suffix||''),L._x,L._y,L.size||240,{w:900,al:'center',col:L.col||P.ink,ls:-(L.size||240)*.05});if(L.label)text(L.label,L._x,L._y+(L.size||240)*.62*k,L.lsize||40,{w:600,al:'center',col:L.lcol||P.mute})};
 /* ---------- extraits vidéo, images, prix, bouton (pubs) ----------
    Les extraits sont des dossiers d'images 0001.jpg… écrits par scripts/clips.py (déjà coupés et accélérés).
    Le moteur dessine les cartes sans attendre : prep() charge avant le dessin l'image utile de chaque extrait. */
@@ -170,8 +170,10 @@ async function prep(L,lt){if(L.kind=='clip')L._im=await clipFrame(L.src,lt,L);
  else if(L.kind=='image')L._im=await load(L.src)}
 function screen(im,X,Y,w,h,r){x.save();rr(X,Y,w,h,r);x.clip();if(im)cover(im,X,Y,w,h,.5);else{x.fillStyle='#222';x.fillRect(X,Y,w,h)}x.restore()}
 // Extrait vidéo : dans un téléphone (vertical, par défaut), dans une fiche (horizontal) ou en plein écran (fill:true).
+// Fond animé derrière des cartes : fill:true, blur:18, dim:.55 (flou + voile sombre ; titres en blanc avec col:'#fff').
 KIND.clip=(L,lt,sc)=>{const im=L._im;
- if(L.fill){const Z=L._Z;cover(im,Z.x0,Z.y0,Z.w,Z.h,L.fy??.5,L.z||1);return}
+ if(L.fill){const Z=L._Z;x.save();if(L.blur){x.filter=`blur(${(L.blur*k).toFixed(1)}px)`;x.translate(Z.x0+Z.w/2,Z.y0+Z.h/2);x.scale(1.08,1.08);x.translate(-(Z.x0+Z.w/2),-(Z.y0+Z.h/2))}cover(im,Z.x0,Z.y0,Z.w,Z.h,L.fy??.5,L.z||1);x.restore();
+  if(L.dim){x.save();const g=x.createLinearGradient(0,Z.y0,0,Z.y0+Z.h);g.addColorStop(0,`rgba(8,10,20,${L.dim*.85})`);g.addColorStop(.5,`rgba(8,10,20,${L.dim})`);g.addColorStop(1,`rgba(8,10,20,${Math.min(1,L.dim*1.15)})`);x.fillStyle=g;x.fillRect(Z.x0,Z.y0,Z.w,Z.h);x.restore()}return}
  const ar=L.ratio||(im?im.width/im.height:9/16),phone=L.phone??ar<1,w=(L.w||(phone?440:900))*k;
  x.save();if(L.tilt){x.translate(L._x,L._y);x.rotate(L.tilt*Math.PI/180);x.translate(-L._x,-L._y)}
  if(phone){const b=13*k,h=(w-2*b)/ar+2*b,X=L._x-w/2,Y=L._y-h/2;card(X,Y,w,h,{r:64,fill:'#0c0d0f',dark:true,lift:1.4});screen(im,X+b,Y+b,w-2*b,h-2*b,52*k);
