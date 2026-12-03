@@ -255,12 +255,12 @@ KIND.ease=(L,lt,sc)=>{const w=(L.w||860)*k,gr=L.graph!==false,h=(L.h||(gr?600:30
  const N=14;for(let i=0;i<=N;i++){const ui=i/N;if(ui>u+1e-6)break;x.beginPath();x.arc(px(f(ui)),ty,9*k,0,TAU);x.fillStyle=rgba(col,.38);x.fill()}
  for(let j=4;j>=1;j--){const uj=Math.max(0,u-.025*j);x.beginPath();x.arc(px(f(uj)),ty,30*k*(1-j*.08),0,TAU);x.fillStyle=rgba(col,.10*(5-j)/4);x.fill()}
  x.beginPath();x.arc(px(f(u)),ty,30*k,0,TAU);x.fillStyle=col;x.shadowColor=rgba(col,.6);x.shadowBlur=30*k;x.fill();x.restore();
- if(!gr)return;const gx0=X+80*k,gx1=X+w-80*k,gy0=Y+290*k,gy1=Y+h-70*k;
+ if(gr){const gx0=X+80*k,gx1=X+w-80*k,gy0=Y+290*k,gy1=Y+h-70*k;
  x.save();x.strokeStyle=dk?'rgba(255,255,255,.18)':'rgba(17,20,28,.14)';x.lineWidth=2*k;x.beginPath();x.moveTo(gx0,gy0);x.lineTo(gx0,gy1);x.lineTo(gx1,gy1);x.stroke();
  text('position',gx0+14*k,gy0+6*k,24,{w:600,col:mute});text('temps',gx1,gy1+34*k,24,{w:600,col:mute,al:'right'});
  x.beginPath();for(let i=0;i<=60;i++){const v=i/60,X2=gx0+(gx1-gx0)*v,Y2=gy1-(gy1-gy0)*f(v);i?x.lineTo(X2,Y2):x.moveTo(X2,Y2)}x.strokeStyle=rgba(col,.25);x.lineWidth=6*k;x.lineCap='round';x.stroke();
  x.beginPath();for(let i=0;i<=60*u;i++){const v=i/60,X2=gx0+(gx1-gx0)*v,Y2=gy1-(gy1-gy0)*f(v);i?x.lineTo(X2,Y2):x.moveTo(X2,Y2)}x.strokeStyle=col;x.stroke();
- x.beginPath();x.arc(gx0+(gx1-gx0)*u,gy1-(gy1-gy0)*f(u),12*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=5*k;x.strokeStyle=col;x.stroke();x.restore();
+ x.beginPath();x.arc(gx0+(gx1-gx0)*u,gy1-(gy1-gy0)*f(u),12*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=5*k;x.strokeStyle=col;x.stroke();x.restore()}
  if(L.note){const ne=back(rp(lt,L.noteAt??at+1,(L.noteAt??at+1)+.3));if(ne>0){x.save();x.translate(L._x,Y+h+50*k);x.scale(ne,ne);pill(L.note,0,0,{bg:L.noteBg||ink,col:dk?P.ink:'#fff',size:32});x.restore()}}};
 // Tampon : mot dans un cadre penché qui s'écrase (FAUX, VRAI, STOP…).
 KIND.stamp=(L,lt,sc)=>{const at=L.at||0,e=out4(rp(lt,at,at+.2));if(e<=0)return;const S=L.size||120,col=L.col||P.red,tw_=tw(L.text||'FAUX',S,900)+70*k,th=S*1.4*k,sh=lt-at<.45?Math.sin((lt-at)*60)*(1-(lt-at)/.45)*6*k:0;
