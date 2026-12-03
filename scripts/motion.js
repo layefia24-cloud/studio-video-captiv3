@@ -104,7 +104,7 @@ function drawBg(sc,cam){const bg=sc.bg||(C.motion&&C.motion.bg)||'dark';
  x.restore();
  if(bg=='light'){const g=x.createRadialGradient(W/2,H*.42,0,W/2,H*.42,Math.min(W,H)*.55);g.addColorStop(0,P.paper);g.addColorStop(1,rgba(P.paper,0));x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle='rgba(0,0,0,.035)';for(let yy=0;yy<H;yy+=m*1.1)for(let xx=(yy/m/1.1)%2?m*.55:0;xx<W;xx+=m*1.1){const d=Math.hypot(xx-W/2,yy-H*.42)/Math.max(W,H);if(d>.32)x.fillRect(xx,yy,m*.18,m*.18)}}
- if(bg=='dark'||bg[0]=='#'){const g=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.2,W/2,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.72)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
+ if(bg=='dark'||bg[0]=='#'){const g=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.2,W/2,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${DARK?.72:.1})`);x.fillStyle=g;x.fillRect(0,0,W,H)}}
 
 /* ---------- A-roll (la personne) ---------- */
 /* image d'un clip vidéo (dossier d'images 0001.jpg… à 30 i/s) : "clip":"clips/demo1" ou {dir,n,speed,from,loop} */
