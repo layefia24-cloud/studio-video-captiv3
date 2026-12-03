@@ -262,6 +262,31 @@ KIND.ease=(L,lt,sc)=>{const w=(L.w||860)*k,gr=L.graph!==false,h=(L.h||(gr?600:30
  x.beginPath();for(let i=0;i<=60*u;i++){const v=i/60,X2=gx0+(gx1-gx0)*v,Y2=gy1-(gy1-gy0)*f(v);i?x.lineTo(X2,Y2):x.moveTo(X2,Y2)}x.strokeStyle=col;x.stroke();
  x.beginPath();x.arc(gx0+(gx1-gx0)*u,gy1-(gy1-gy0)*f(u),12*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=5*k;x.strokeStyle=col;x.stroke();x.restore()}
  if(L.note){const ne=back(rp(lt,L.noteAt??at+1,(L.noteAt??at+1)+.3));if(ne>0){x.save();x.translate(L._x,Y+h+50*k);x.scale(ne,ne);pill(L.note,0,0,{bg:L.noteBg||ink,col:dk?P.ink:'#fff',size:32});x.restore()}}};
+// Effets posés sur une vidéo (x, y = centre de la zone, en fractions de l'écran ; w, h en px 1080) :
+// swipe  : traits filés qui traversent la zone (geste trop rapide, étalage)  — n, period, col, angle
+// orbit  : point lumineux qui tourne en petites boucles avec sa traînée (massage circulaire) — r, loops, r2, rev, trail, col, ring:{at,dur}
+// shine  : reflet diagonal qui balaie une carte arrondie — w, h, r, period, a
+// sparkle: éclats qui scintillent dans la zone — w, h, n, col, size
+const rnd=s=>{const v=Math.sin(s*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+KIND.swipe=(L,lt,sc)=>{const w=(L.w||400)*k,h=(L.h||300)*k,X=L._x-w/2,Y=L._y-h/2,n=L.n||5,per=L.period||.42,t=lt-(L.at||0),col=L.col||'#ffffff';
+ x.save();x.translate(L._x,L._y);x.rotate((L.angle||0)*Math.PI/180);x.translate(-L._x,-L._y);
+ for(let i=0;i<n;i++){const ph=((t/per)+rnd(i)*.9+i/n)%1;if(ph<0)continue;const yy=Y+h*(i+.5)/n+(rnd(i+9)-.5)*h*.12,len=w*(.35+.25*rnd(i+3)),hx=X-w*.25+ph*w*1.5,a=Math.sin(Math.PI*ph);
+  const g=x.createLinearGradient(hx-len,0,hx,0);g.addColorStop(0,rgba(col,0));g.addColorStop(1,rgba(col,.95*a));x.strokeStyle=g;x.lineWidth=(L.lw||9)*k*(.7+.6*rnd(i+5));x.lineCap='round';
+  x.beginPath();x.moveTo(hx-len,yy);x.lineTo(hx,yy);x.stroke()}x.restore()};
+KIND.orbit=(L,lt,sc)=>{const R=(L.r||110)*k,r2=(L.r2||26)*k,lo=L.loops||5,rev=L.rev||.8,col=L.col||'#ffffff',t=lt-(L.at||0),tr=L.trail||.9;if(t<0)return;
+ const P_=u=>{const a=u*TAU*rev-Math.PI/2,b=a*lo;return [L._x+R*Math.cos(a)+r2*Math.cos(b),L._y+R*Math.sin(a)+r2*Math.sin(b)]};
+ x.save();x.lineCap='round';x.lineJoin='round';const N=40;for(let i=0;i<N;i++){const u0=t-tr*(1-i/N),u1=t-tr*(1-(i+1)/N);if(u1<0)continue;const a=P_(Math.max(0,u0)),b=P_(u1);
+  x.strokeStyle=rgba(col,.85*(i+1)/N);x.lineWidth=(L.lw||10)*k*(.35+.65*(i+1)/N);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+ const q=P_(t);x.beginPath();x.arc(q[0],q[1],(L.dot||20)*k,0,TAU);x.fillStyle=col;x.shadowColor=rgba(L.glow||col,.9);x.shadowBlur=30*k;x.fill();x.restore();
+ if(L.ring){const e=out4(rp(lt,L.ring.at??(L.at||0),(L.ring.at??(L.at||0))+(L.ring.dur||1.5))),RR=R+r2+(L.ring.gap||34)*k;x.save();x.lineCap='round';x.lineWidth=(L.ring.lw||12)*k;
+  x.strokeStyle=rgba(L.ring.col||col,.25);x.beginPath();x.arc(L._x,L._y,RR,0,TAU);x.stroke();x.strokeStyle=L.ring.col||col;x.beginPath();x.arc(L._x,L._y,RR,-Math.PI/2,-Math.PI/2+TAU*e);x.stroke();x.restore()}};
+KIND.shine=(L,lt,sc)=>{const w=(L.w||600)*k,h=(L.h||600)*k,X=L._x-w/2,Y=L._y-h/2,per=L.period||1.8,ph=((lt-(L.at||0))%per)/per,bw=w*.35,cx=X-bw+ph*(w+bw*2);
+ x.save();rr(X,Y,w,h,(L.r||30)*k);x.clip();x.translate(cx,Y+h/2);x.rotate(.35);const g=x.createLinearGradient(-bw/2,0,bw/2,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(255,255,255,${L.a??.38})`);g.addColorStop(1,'rgba(255,255,255,0)');
+ x.fillStyle=g;x.globalCompositeOperation='screen';x.fillRect(-bw/2,-h*1.5,bw,h*3);x.restore()};
+KIND.sparkle=(L,lt,sc)=>{const w=(L.w||700)*k,h=(L.h||700)*k,n=L.n||12,col=L.col||'#fff6d8',t=lt-(L.at||0);if(t<0)return;
+ for(let i=0;i<n;i++){const per=.9+rnd(i)*1.2,ph=((t+rnd(i+7)*per)/per)%1,s=Math.sin(Math.PI*ph),X=L._x+(rnd(i+1)-.5)*w,Y=L._y+(rnd(i+2)-.5)*h,S=(L.size||22)*k*(.5+rnd(i+4))*s;if(S<.5)continue;
+  x.save();x.translate(X,Y);x.rotate(t*1.5+i);x.fillStyle=col;x.shadowColor=rgba(col,.9);x.shadowBlur=14*k;x.beginPath();
+  for(let j=0;j<8;j++){const a=j*Math.PI/4,rr_=j%2?S*.28:S;x.lineTo(Math.cos(a)*rr_,Math.sin(a)*rr_)}x.closePath();x.fill();x.restore()}};
 // Tampon : mot dans un cadre penché qui s'écrase (FAUX, VRAI, STOP…).
 KIND.stamp=(L,lt,sc)=>{const at=L.at||0,e=out4(rp(lt,at,at+.2));if(e<=0)return;const S=L.size||120,col=L.col||P.red,tw_=tw(L.text||'FAUX',S,900)+70*k,th=S*1.4*k,sh=lt-at<.45?Math.sin((lt-at)*60)*(1-(lt-at)/.45)*6*k:0;
  x.save();x.globalAlpha*=e;x.translate(L._x+sh,L._y);x.rotate((L.rot??-8)*Math.PI/180);const s=1.9-.9*e;x.scale(s,s);x.lineWidth=10*k;x.strokeStyle=col;rr(-tw_/2,-th/2,tw_,th,18*k);if(L.fill){x.fillStyle=col;x.fill()}x.stroke();

@@ -73,6 +73,10 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `chapter` | gros numéro de chapitre dans un cercle qui éclate, avec une onde | `n`, `r`, `col`, `label`, `lsize` |
 | `curve` | courbe de spectateurs qui se trace, puis se transforme (chute → remontée) | `mode` (`drop`, `rise`, `flat`, `hold`), `to`, `toAt`, `drawAt`, `dur`, `mark:{text,at,u}`, `title`, `col`, `col2` |
 | `ease` | easing expliqué : une balle traverse la piste en boucle et laisse des points espacés dans le temps (leur écart montre la vitesse), courbe position/temps dessous | `mode` (`linear`, `easeout`, `easeinout`), `label`, `col`, `dark`, `dur`, `pause`, `runAt`, `graph:false` (piste seule), `note`, `noteAt`, `noteBg` |
+| `swipe` | traits rapides qui traversent une zone (geste d'étalage trop vite) | `w`, `h`, `n`, `period`, `col`, `angle`, `lw`, `out` |
+| `orbit` | point lumineux qui tourne en petits cercles (massage) avec traînée, plus un anneau de progression optionnel | `r`, `r2`, `loops`, `rev`, `trail`, `col`, `glow`, `dot`, `lw`, `ring:{at,dur,col,gap,lw}` |
+| `shine` | reflet diagonal qui balaie une carte ou un produit (coins arrondis) | `w`, `h`, `r`, `period`, `a` |
+| `sparkle` | étoiles à 4 branches qui scintillent autour d'une zone | `w`, `h`, `n`, `col`, `size` |
 | `stamp` | tampon penché qui s'écrase (FAUX, VRAI, STOP) | `text`, `size`, `rot`, `col`, `fill` |
 | `network` | réseau néon : la marque au centre, des nœuds qui se relient puis s'allument (à mettre sur `"bg":"dark"`) | `items:[{label,icon,at,on,off,col}]`, `r`, `rx`, `cr`, `nr`, `center` (par défaut la marque du config), `a0` |
 
