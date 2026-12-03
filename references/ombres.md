@@ -7,6 +7,8 @@ Le look : un fond papier clair à grain fin ; des cartes d'interface blanches qu
 Modèle complet : `exemple-ombres-9x16.json` (vidéo face caméra de 44 s, 17 scènes : 4 plans visage, 4 plein écran de cartes, le reste en écran partagé).
 
 ## 1. Les trois mises en page
+Fond : `"bg":"dark"` sur une scène = nuit bleutée avec halos de couleur et trame de points (look néon) ; `glow` = 3 couleurs des halos. Sans `bg`, fond papier (`colors.paper`).
+
 | `layout` | Ce qu'on voit | Quand |
 |---|---|---|
 | `split` (par défaut) | cartes dans le haut (de 0 à `split`, 0,6 par défaut), personne dans le bas | la plus grande partie de la vidéo |
@@ -67,6 +69,11 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `image` | visuel (produit, capture) avec ombre douce | `src`, `w`, `r`, `float`, `card` |
 | `price` | prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise | `old`, `now`, `tag`, `badge`, `note`, `strikeAt`, `newAt`, `size` |
 | `cta` | bouton d'appel à l'action qui respire, puis un doigt le touche | `text`, `tapAt`, `size`, `bg`, `icon` |
+| `mascot` | mascotte détourée (PNG) : arrive avec un rebond, respire, change de pose, bulle de parole | `src`, `w`, `poses:[{at,src}]`, `say` (texte ou lignes, `*mot*` en couleur), `sayAt`, `sayOut`, `sayX`, `sayY`, `tail`, `flip`, `bob` |
+| `chapter` | gros numéro de chapitre dans un cercle qui éclate, avec une onde | `n`, `r`, `col`, `label`, `lsize` |
+| `curve` | courbe de spectateurs qui se trace, puis se transforme (chute → remontée) | `mode` (`drop`, `rise`, `flat`, `hold`), `to`, `toAt`, `drawAt`, `dur`, `mark:{text,at,u}`, `title`, `col`, `col2` |
+| `stamp` | tampon penché qui s'écrase (FAUX, VRAI, STOP) | `text`, `size`, `rot`, `col`, `fill` |
+| `network` | réseau néon : la marque au centre, des nœuds qui se relient puis s'allument (à mettre sur `"bg":"dark"`) | `items:[{label,icon,at,on,off,col}]`, `r`, `rx`, `cr`, `nr`, `center`, `a0` |
 
 Icônes : `check x plus heart share bookmark clock store doc play spark send user film bolt cap msg cam chart bell euro sun arrow down tag lock gift`.
 
@@ -92,3 +99,10 @@ Pour une publicité montée à partir de vidéos de démonstration (pas de perso
 4. **Fin** : visuel du produit (`image`), `price`, puis `cta` ; `"sub": false` sur cette scène, et 1,5 s de plus que la voix pour laisser lire le prix.
 5. **Marque** en haut de chaque image : `"ombres":{"brand":{"a":"STUDIO","b":"CAPTIV"}}` (`"brand": false` sur une scène pour la cacher).
 6. **Voix d'une ancienne vidéo** déjà mixée avec sa musique : sépare la voix (`pip install demucs`, puis `python -m demucs --two-stems=vocals -o sep voix.wav`), transcris `vocals.wav` avec `prepare.py --audio-only --words`, et remets la musique d'origine (`no_vocals.wav`) en fond avec `audio.py --musique … --musique-db -16`.
+
+
+## 7. Vidéo avec mascotte (sans visage)
+1. Détourer la planche d'autocollants : `python3 scripts/decoupe_autocollant.py planche.jpg sourire reflechit pouce …` (un PNG transparent par pose).
+2. Une pose = une émotion du script : réfléchit (question), perplexe / haussement (problème), sourire / confiant (solution), clin d'œil pouce (appel à l'action), bras croisés (autorité).
+3. La mascotte ne reste jamais seule plus de 2 s : elle réagit à côté d'une carte (`x` 0,25 ou 0,75, `w` 420 à 560) ; une bulle `say` de 2 à 5 mots reprend le mot clé.
+4. Rythme type « liste » : `chapter` (le numéro éclate) → la carte qui illustre → `stamp` ou coche → chapitre suivant ; un passage `bg:dark` avec `network` pour présenter le produit, puis retour au papier pour le prix.
