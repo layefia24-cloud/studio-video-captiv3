@@ -69,6 +69,7 @@ Champs communs : `at`, `out`, `x`, `y`, `in` (`pop`, `grow`, `rise`, `drop`, `le
 | `grid` | mur de cartes qui apparaît en vague, balayage bleu | `imgs`, `clips` (vidéos qui jouent) ou `n`, `cols`, `w`, `ratio`, `sweep`, `stagger` | M22 |
 | `carousel` | 5 vidéos ou plus qui défilent en boucle, 3 visibles (une au centre en grand, deux sur les côtés, inclinées et assombries) | `clips`, `step` (secondes par cran), `w`, `gap`, `y`, `tilt` | M22 |
 | `perso` | personnage détouré (mascotte 3D, avatar, vraie personne) qui joue ses propres mouvements et en ajoute : entrée, respiration, sauts, gestes calés sur les mots, changement de pose, cercle derrière le buste, ombre au sol | `clip` (dossier de `perso.py`), `x`, `y` (bas du personnage), `h` (hauteur), `in` (`rise`, `pop`, `drop`, `left`, `right`, `fade`, `none`), `gestes` [[t,`saut`/`punch`/`penche`/`tremble`/`zoom`/`glisse`/`flip`, valeur]], `poses` [[t, clip, {x,y,h}]], `vivant`, `ombre`, `disque` {`col`,`r`,`y`} | — |
+| `appli` | tutoriel d'appli : un téléphone avec les écrans **recréés** (pas une capture), qui glissent d'un écran à l'autre, et un anneau violet qui pulse là où il faut appuyer (avec une bulle « Appuie ici »), puis l'appui et une onde | `ecrans` [{`at`, `tr` slide/up/fade/none, `fond`, `scroll`, `els`}], `taps` [[t, x, y, texte]], `dp` (360 = largeur d'écran de référence), `w`, `ratio` (2.18 = Android), `depuis` + `in:"none"` pour continuer la même maquette d'une scène à l'autre, `avance` (s d'anneau avant l'appui). Éléments en dp : `rect`, `text`, `img`, `icon`, `btn`, `damier`, `scan`, `fond`, `toast` ; `fixe:true` = ne défile pas | clic à chaque tap, whoosh à chaque écran, ding sur détourage et message |
 | `detour` | démo de détourage (appli photo, e-commerce) : la photo d'origine, un trait lumineux qui descend et retire le fond (damier transparent), puis des fonds qui s'ouvrent en cercle sous le produit avec leur nom ; étiquettes Avant / Après | `photo`, `cut` (même cadrage, fond transparent : rembg `u2net` pour un objet tenu en main), `w`, `ratio`, `scan` [début, fin], `fonds` [[t, image ou `#hex`, nom]], `avant`, `apres` (`null` pour masquer), `col` | — |
 | `price` | prix de lancement : étiquette, ancien prix barré par un trait rouge qui se trace, nouveau prix qui surgit avec lueur | `label`, `old`, `now`, `cur`, `note`, `size`, `big` | — |
 | `callout` | annotation : texte qui s'écrit + trait courbe vers un point | `text`, `to` [x,y], `size` | M23 |
@@ -101,6 +102,14 @@ Règles tenues pour les pubs : extraits accélérés ×2,2 ou plus, jamais deux 
 5. Fond clair : une couleur `#hex` claire par scène (crème, sable, sauge) en alternance ; le cercle `disque` blanc derrière le buste le détache du fond.
 6. Couleur de la tenue : `python3 scripts/teinte.py perso/pose perso2/pose` (voile vert en vieux rose par défaut) ; à faire aussi sur les extraits où le personnage apparaît, pour qu'il ait la même tenue partout.
 7. Les infos de compte d'une personne (pseudo, abonnés) se floutent sur l'image avant de l'utiliser (PIL `GaussianBlur` sur la zone).
+
+## 5 ter. Tutoriel d'appli « où cliquer » (méthode testée)
+
+1. Prendre des captures de l'appli (enregistrement d'écran) et **recréer** chaque écran en éléments `appli` (coordonnées en dp = pixels de la capture / 2 pour un écran de 720 px). Les vignettes réelles (photos d'accueil) peuvent être recadrées depuis la capture.
+2. Une scène par étape, titre « Étape N » + action (« Appuie sur *Exporter* »), sous-titres coupés (`sub:false`) : le titre et la bulle du tap suffisent.
+3. La même maquette passe de scène en scène : `depuis` = début de la scène − début du téléphone, `in:"none"`, `tin:"cut"`. Les écrans et les taps sont écrits sur l'horloge du téléphone.
+4. Le tap tombe sur le mot de la voix (« appuie sur **Exporter** ») ; l'anneau apparaît 1,1 s avant pour que l'œil le trouve. L'écran suivant arrive 0,35 s après le tap.
+5. Si un écran n'est pas dans l'enregistrement, le recréer de façon plausible et le dire au client.
 
 ## 6. Limites honnêtes
 - Les objets 3D réalistes (cerveau, machine à sous, chevaux) ne sont pas dessinés par le moteur : `image` avec un PNG fourni, ou une icône `glow` à la place (dis-le).
