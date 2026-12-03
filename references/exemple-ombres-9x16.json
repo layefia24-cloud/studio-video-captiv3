@@ -1,0 +1,482 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 43.74,
+ "dynamique": false,
+ "source": {
+  "frames": "work/frames",
+  "fps": 30,
+  "count": 1312
+ },
+ "words": "work/words.json",
+ "ombres": {
+  "split": 0.6,
+  "maxWords": 3,
+  "person": {
+   "fy": 0.2,
+   "push": 0.03
+  },
+  "hl": [
+   "trois",
+   "offres",
+   "vendre",
+   "demain",
+   "quoi",
+   "comment",
+   "suffisent",
+   "besoins",
+   "entrée",
+   "quatre",
+   "quartier",
+   "milieu",
+   "48",
+   "heures",
+   "haut",
+   "10",
+   "script",
+   "réelle",
+   "générée",
+   "gratuitement",
+   "formation",
+   "liker",
+   "abonner",
+   "partager",
+   "enregistrer"
+  ]
+ },
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "type": "ombres",
+   "layout": "full",
+   "zoom": 1.1,
+   "cards": [
+    {
+     "kind": "headline",
+     "lines": [
+      "3 offres vidéo",
+      "*à vendre* dès demain"
+     ],
+     "size": 84,
+     "y": 0.42,
+     "at": 0
+    },
+    {
+     "kind": "pill",
+     "text": "Entrée",
+     "x": 0.25,
+     "y": 0.6,
+     "at": 0.5,
+     "bg": "#16a34a",
+     "icon": "play",
+     "size": 34
+    },
+    {
+     "kind": "pill",
+     "text": "Milieu",
+     "x": 0.5,
+     "y": 0.6,
+     "at": 0.58,
+     "icon": "film",
+     "size": 34
+    },
+    {
+     "kind": "pill",
+     "text": "Haut de gamme",
+     "x": 0.77,
+     "y": 0.6,
+     "at": 0.64,
+     "bg": "#111214",
+     "icon": "spark",
+     "size": 34
+    }
+   ]
+  },
+  {
+   "t0": 2.0,
+   "t1": 5.58,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "pill",
+     "text": "Dès demain matin",
+     "icon": "sun",
+     "bg": "#f5b301",
+     "y": 0.22,
+     "at": 1.75,
+     "size": 32
+    },
+    {
+     "kind": "notif",
+     "app": "Studio",
+     "title": "Nouvelle commande",
+     "text": "Offre vidéo · client du quartier",
+     "icon": "bell",
+     "y": 0.55,
+     "at": 0.25,
+     "ring": 2.7
+    }
+   ]
+  },
+  {
+   "t0": 5.58,
+   "t1": 9.4,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "chat",
+     "y": 0.5,
+     "h": 240,
+     "msgs": [
+      {
+       "from": "them",
+       "text": "Vous proposez quoi exactement ?",
+       "at": 0.15
+      },
+      {
+       "from": "me",
+       "text": "Euh… bonne question",
+       "at": 1.1,
+       "typeUntil": 2.7
+      }
+     ],
+     "w": 820
+    }
+   ]
+  },
+  {
+   "t0": 9.4,
+   "t1": 14.1,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "rows",
+     "y": 0.36,
+     "h": 112,
+     "gap": 18,
+     "at": 0.1,
+     "items": [
+      {
+       "title": "Entrée de gamme",
+       "sub": "4 vidéos courtes par mois",
+       "icon": "play",
+       "color": "#16a34a",
+       "done": 2.6
+      },
+      {
+       "title": "Milieu de gamme",
+       "sub": "1 vidéo de présentation",
+       "icon": "film",
+       "color": "#2f7bf6",
+       "done": 2.75
+      },
+      {
+       "title": "Haut de gamme",
+       "sub": "10 publicités, 1 script",
+       "icon": "spark",
+       "color": "#111214",
+       "done": 2.9
+      }
+     ]
+    },
+    {
+     "kind": "meter",
+     "label": "Besoins des clients couverts",
+     "to": 95,
+     "y": 0.8,
+     "at": 1.6,
+     "fillAt": 1.9,
+     "dur": 1.6,
+     "ring": 3.3
+    }
+   ]
+  },
+  {
+   "t0": 14.1,
+   "t1": 16.1,
+   "type": "ombres",
+   "layout": "full",
+   "zoom": 1.08,
+   "cards": [
+    {
+     "kind": "offer",
+     "tier": "Entrée de gamme",
+     "color": "#16a34a",
+     "title": "4 vidéos courtes",
+     "lines": [
+      "Chaque mois",
+      "Pour un commerce de quartier"
+     ],
+     "tiles": 4,
+     "y": 0.5,
+     "at": 0,
+     "tilesAt": 0.8
+    }
+   ]
+  },
+  {
+   "t0": 16.1,
+   "t1": 18.1,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "pill",
+     "text": "Commerce de quartier",
+     "icon": "store",
+     "bg": "#16a34a",
+     "y": 0.12,
+     "at": 0.75,
+     "size": 30
+    },
+    {
+     "kind": "offer",
+     "tier": "Entrée de gamme",
+     "color": "#16a34a",
+     "title": "4 vidéos courtes",
+     "lines": [
+      "Chaque mois",
+      "Pour un commerce de quartier"
+     ],
+     "tiles": 4,
+     "y": 0.6,
+     "at": 0,
+     "din": 0.01,
+     "tilesAt": -1,
+     "ring": 0.9
+    }
+   ]
+  },
+  {
+   "t0": 18.1,
+   "t1": 22.7,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "offer",
+     "tier": "Milieu de gamme",
+     "color": "#2f7bf6",
+     "title": "1 vidéo de présentation",
+     "tsize": 46,
+     "lines": [
+      "Livrée en 48 heures"
+     ],
+     "h": 280,
+     "y": 0.22,
+     "at": 0.05
+    },
+    {
+     "kind": "timer",
+     "hours": 48,
+     "label": "livraison",
+     "y": 0.66,
+     "at": 2.3,
+     "fillAt": 2.5,
+     "dur": 1.4,
+     "done": 4.05,
+     "doneText": "Livrée"
+    }
+   ]
+  },
+  {
+   "t0": 22.7,
+   "t1": 24.7,
+   "type": "ombres",
+   "layout": "full",
+   "zoom": 1.0,
+   "cards": [
+    {
+     "kind": "pill",
+     "text": "Haut de gamme",
+     "icon": "spark",
+     "bg": "#111214",
+     "y": 0.14,
+     "at": 0,
+     "size": 32
+    },
+    {
+     "kind": "fan",
+     "from": "1 script",
+     "n": 10,
+     "cols": 5,
+     "count": true,
+     "y": 0.5,
+     "h": 700,
+     "at": 0.3
+    }
+   ],
+   "subY": 0.9
+  },
+  {
+   "t0": 24.7,
+   "t1": 26.58,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "offer",
+     "tier": "Haut de gamme",
+     "color": "#111214",
+     "price": "×10",
+     "title": "10 publicités",
+     "lines": [
+      "À partir d'un seul script"
+     ],
+     "tiles": 5,
+     "h": 470,
+     "y": 0.5,
+     "at": 0,
+     "tilesAt": 0.25,
+     "ring": 1.4
+    }
+   ]
+  },
+  {
+   "t0": 26.58,
+   "t1": 31.58,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "toggle",
+     "y": 0.4,
+     "at": 0.1,
+     "items": [
+      {
+       "label": "Personne réelle",
+       "icon": "user",
+       "from": true,
+       "on": false,
+       "flip": 1.66
+      },
+      {
+       "label": "Générée par IA",
+       "icon": "spark",
+       "from": false,
+       "on": true,
+       "flip": 2.44,
+       "col": "#2f7bf6"
+      }
+     ]
+    },
+    {
+     "kind": "pill",
+     "text": "AI Video Mastery",
+     "icon": "spark",
+     "bg": "#111214",
+     "y": 0.76,
+     "at": 3.2,
+     "size": 32
+    }
+   ]
+  },
+  {
+   "t0": 31.58,
+   "t1": 35.6,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "course",
+     "title": "Formation vidéo IA",
+     "sub": "Générer des vidéos et te lancer",
+     "badge": "Gratuit",
+     "badgeAt": 0.75,
+     "lessons": [
+      "Écrire le script",
+      "Générer la vidéo IA",
+      "Lancer ton offre"
+     ],
+     "doneAt": 1.8,
+     "y": 0.5,
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "t0": 35.6,
+   "t1": 37.6,
+   "type": "ombres",
+   "layout": "full",
+   "zoom": 1.12,
+   "cursor": [
+    [
+     0.55,
+     0.66,
+     0.74
+    ],
+    [
+     1.0,
+     0.83,
+     0.505,
+     1
+    ],
+    [
+     1.9,
+     0.83,
+     0.505
+    ]
+   ],
+   "cards": [
+    {
+     "kind": "comment",
+     "text": "FORMATION",
+     "typeAt": 0.42,
+     "cps": 0.045,
+     "sendAt": 1.0,
+     "reply": "Lien envoyé",
+     "replySub": "Voici ta formation gratuite",
+     "replyAt": 1.3,
+     "y": 0.55,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "t0": 37.6,
+   "t1": 43.74,
+   "type": "ombres",
+   "cards": [
+    {
+     "kind": "headline",
+     "lines": [
+      "Et surtout,",
+      "*enregistre-la*"
+     ],
+     "size": 78,
+     "y": 0.2,
+     "at": 3.65
+    },
+    {
+     "kind": "actions",
+     "y": 0.6,
+     "at": 0.1,
+     "items": [
+      {
+       "icon": "heart",
+       "label": "Liker",
+       "at": 0.78,
+       "col": "#ef4444"
+      },
+      {
+       "icon": "plus",
+       "label": "S'abonner",
+       "at": 1.62
+      },
+      {
+       "icon": "share",
+       "label": "Partager",
+       "at": 2.24,
+       "col": "#111214"
+      },
+      {
+       "icon": "bookmark",
+       "label": "Enregistrer",
+       "at": 3.8,
+       "col": "#f5b301",
+       "ring": 3.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
