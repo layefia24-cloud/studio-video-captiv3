@@ -107,6 +107,8 @@ function drawBg(sc,cam){const bg=sc.bg||(C.motion&&C.motion.bg)||'dark';
  if(bg=='dark'||bg[0]=='#'){const g=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.2,W/2,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.72)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
 
 /* ---------- A-roll (la personne) ---------- */
+/* image d'un clip vidéo (dossier d'images 0001.jpg… à 30 i/s) : "clip":"clips/demo1" ou {dir,n,speed,from,loop} */
+const clipImg=(c,lt)=>{if(!c)return null;const d=c.dir||c,n=c.n||99999,i=Math.max(0,Math.floor(((c.from||0)+lt)*30*(c.speed||1)));return load(`${d}/${pad((c.loop===false?Math.min(i,n-1):i%n)+1)}.jpg`)};
 async function frame(t,sc){if(!C.source||!C.source.frames)return null;const {f}=await faceAt(t,sc);return f}
 function placeholder(X,Y,w,h){const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'#2b2a2e');g.addColorStop(1,'#151418');x.fillStyle=g;x.fillRect(X,Y,w,h);const S=Math.min(w,h)*.7;person(X+w/2,Y+h-S*.4,S,'rgba(255,255,255,.07)');txt('A-ROLL',X+w/2,Y+h*.5,Math.min(w,h)*.07,{w:700,col:'rgba(255,255,255,.22)',ls:Math.min(w,h)*.01})}
 async function aroll(t,sc){const A=Object.assign({mode:(H>W&&C.source&&C.source.frames)?'bottom':'none'},typeof sc.aroll=='string'?{mode:sc.aroll}:(sc.aroll||{}));if(A.mode=='none')return;
@@ -121,9 +123,9 @@ async function aroll(t,sc){const A=Object.assign({mode:(H>W&&C.source&&C.source.
 
 /* ---------- 1. titre cinématique (haut du cadre) ----------
    {kind:"title", top:"Chaque business se résume à", main:"3 choses *simples*", y, size, underline} */
-function title(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.y??(H>W?.115:.13)),S=m*(L.size||(H>W?6.2:5.4)),ts=S*(L.ts||.5);
+function title(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.y??(H>W?.115:.13)),ts=m*(L.size||(H>W?6.2:5.4))*(L.ts||.5);let S=m*(L.size||(H>W?6.2:5.4));
  const segs=String(L.main||'').split(/(\*[^*]+\*)/).filter(Boolean).flatMap(p=>p.startsWith('*')?[{s:p.slice(1,-1),it:1}]:p.split(/(\s+)/).filter(Boolean).map(s=>({s,it:0})));
- x.save();let tw=0;segs.forEach(g=>{x.font=g.it?fnt(400,S*1.16,SERIF,true):fnt(800,S);g.w=x.measureText(g.s).width;tw+=g.w});x.restore();
+ let tw=0;const meas=()=>{x.save();tw=0;segs.forEach(g=>{x.font=g.it?fnt(400,S*1.16,SERIF,true):fnt(800,S);g.w=x.measureText(g.s).width;tw+=g.w});x.restore()};meas();if(tw>W*(L.maxw||.9)){S*=W*(L.maxw||.9)/tw;meas()}
  const al=L.al||'center',x0=al=='left'?X:al=='right'?X-tw:X-tw/2;const k=v.kout,a=1-k;
  if(L.top){const e=eo(rp(v.t,0,.3));txt(L.top,al=='left'?X:al=='right'?X:X,Y-S*.95,ts,{w:600,col:P.sub,al,a:e*a,ls:0})}
  let cx=x0,wi=0;segs.forEach(g=>{if(!g.s.trim()){cx+=g.w;return}const st=.08+wi*.07;wi++;const e=eo(rp(v.t,st,st+.3));if(e<=0){cx+=g.w;return}
@@ -184,7 +186,7 @@ function crowd(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.
  const base=DARK?'#ffffff':'#3a3d44';x.save();x.globalAlpha*=a;
  if((L.mode||'ring')=='ring'){const R=m*(L.r||24),rings=L.rings||6;let k=0;for(let r=0;r<rings;r++){const rr0=R*(.32+.68*r/(rings-1)),cnt=Math.round(n*(rr0/R)/(rings*.62));for(let j=0;j<cnt;j++){k++;const ang=j/cnt*TAU+r*.37+v.t*(L.spin??.06)*(r%2?1:-1),d=r/(rings-1),kk=eo(rp(v.t,d*.45,d*.45+.3));if(kk<=0)continue;const px=X+Math.cos(ang)*rr0,py=Y+Math.sin(ang)*rr0,isR=hash(k)<red;
    x.globalAlpha=a*kk*dim*(isR?1:.42+.4*(1-d));person(px,py,S*(.82+.18*(1-d)),isR?P.accent:base)}}}
- else{const cols=L.cols||10,rows=Math.ceil(n/cols),gx=m*(L.gx||4.4),gy=m*(L.gy||5.4),x0=X-(cols-1)*gx/2,y0=Y-(rows-1)*gy/2;for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),d=(c+r)/(cols+rows),kk=eo(rp(v.t,d*.6,d*.6+.25));if(kk<=0)continue;const isR=hash(i+9)<red;x.globalAlpha=a*kk*dim*(isR?1:.85-.45*(c/cols));person(x0+c*gx,y0+r*gy,S,isR?P.accent:base)}}
+ else{const cols=L.cols||10,rows=Math.ceil(n/cols),gx=L.gx?m*L.gx:S*1.85,gy=L.gy?m*L.gy:S*2.25,x0=X-(cols-1)*gx/2,y0=Y-(rows-1)*gy/2;for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),d=(c+r)/(cols+rows),kk=eo(rp(v.t,d*.6,d*.6+.25));if(kk<=0)continue;const isR=hash(i+9)<red;x.globalAlpha=a*kk*dim*(isR?1:.85-.45*(c/cols));person(x0+c*gx,y0+r*gy,S,isR?P.accent:base)}}
  x.restore();
  if(L.center){const kk=rp(v.t,.15,.5);if(kk>0){const b=back(kk),C2=m*(L.cs||9);x.save();x.globalAlpha*=a;x.translate(X,Y);x.scale(b,b);x.translate(-X,-Y);
   const g=x.createRadialGradient(X,Y,0,X,Y,C2*1.3);g.addColorStop(0,DARK?'rgba(0,0,0,.95)':'rgba(239,239,237,.95)');g.addColorStop(1,DARK?'rgba(0,0,0,0)':'rgba(239,239,237,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,C2*1.3,0,TAU);x.fill();
@@ -208,7 +210,7 @@ async function flow(L,lt){const v=life(lt,L);if(!v)return;const N=L.nodes||[];co
 /* ---------- 8. carte / téléphone / vidéo arrondie ----------
    {kind:"card", src:"img/doc.jpg" | aroll:true, x, y, w:.42, ratio:1.78, phone:false, push:.06, tilt:0} */
 async function card(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.y??.42),w=W*(L.w||(H>W?.5:.2)),h=w*(L.ratio||1.78),r=m*(L.r??2);
- const im=L.src?await load(L.src):L.aroll?await frame(SC.t,SC.sc):null;const push=1+(L.push||0)*rp(v.t,0,(L.out??(L.at||0)+3)-(L.at||0));
+ const im=L.clip?await clipImg(L.clip,v.t):L.src?await load(L.src):L.aroll?await frame(SC.t,SC.sc):null;const push=1+(L.push||0)*rp(v.t,0,(L.out??(L.at||0)+3)-(L.at||0));
  fx(L,v,X,Y,()=>{x.translate(X,Y);if(L.tilt)x.rotate(L.tilt*Math.PI/180);x.scale(push,push);
   if(L.phone){shadow(4,.4);rr(-w/2-m*.9,-h/2-m*.9,w+m*1.8,h+m*1.8,r+m*.9);x.fillStyle='#0a0a0b';x.fill();x.shadowColor='transparent';x.lineWidth=m*.18;x.strokeStyle='#3a3a40';x.stroke()}else shadow(3.5,.35);
   rr(-w/2,-h/2,w,h,r);x.fillStyle=L.fill||(DARK?'#1c1d21':'#ffffff');x.fill();x.shadowColor='transparent';x.save();rr(-w/2,-h/2,w,h,r);x.clip();
@@ -219,7 +221,7 @@ async function card(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=
 
 /* ---------- 9. mur de cartes (références, portfolio, « toutes ses vidéos ») ----------
    {kind:"grid", imgs:[…], n:18, cols:9, w:.9, ratio:1.78, sweep:1.2} */
-async function grid(L,lt){const v=life(lt,L);if(!v)return;const imgs=await Promise.all((L.imgs||[]).map(load)),n=L.n||imgs.length||18,cols=L.cols||Math.min(n,H>W?4:9),rows=Math.ceil(n/cols),X=W*(L.x??.5),Y=H*(L.y??.45),tw=W*(L.w||.9),gap=tw*.012,cw=(tw-gap*(cols-1))/cols,ch=cw*(L.ratio||1.78),th=rows*ch+(rows-1)*gap,a=1-v.kout,st=L.stagger??.025;
+async function grid(L,lt){const v=life(lt,L);if(!v)return;const imgs=L.clips?await Promise.all(L.clips.map(c=>clipImg(c,v.t))):await Promise.all((L.imgs||[]).map(load)),n=L.n||imgs.length||18,cols=L.cols||Math.min(n,H>W?4:9),rows=Math.ceil(n/cols),X=W*(L.x??.5),Y=H*(L.y??.45),tw=W*(L.w||.9),gap=tw*.012,cw=(tw-gap*(cols-1))/cols,ch=cw*(L.ratio||1.78),th=rows*ch+(rows-1)*gap,a=1-v.kout,st=L.stagger??.025;
  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),kk=rp(v.t,i*st,i*st+.3);if(kk<=0)continue;const b=back(kk),cx=X-tw/2+c*(cw+gap)+cw/2,cy=Y-th/2+r*(ch+gap)+ch/2;
   x.save();x.globalAlpha*=a*cl(kk*3);x.translate(cx,cy);x.scale(.6+.4*b,.6+.4*b);shadow(1.4,.3);rr(-cw/2,-ch/2,cw,ch,m*.8);x.fillStyle='#141416';x.fill();x.shadowColor='transparent';x.save();x.clip();
   const im=imgs.length?imgs[i%imgs.length]:null;if(im)cover(im,-cw/2,-ch/2,cw,ch,.35);else{const g=x.createLinearGradient(0,-ch/2,0,ch/2);g.addColorStop(0,'#1d1d21');g.addColorStop(1,'#0d0d0f');x.fillStyle=g;x.fillRect(-cw/2,-ch/2,cw,ch);x.fillStyle=hash(i)<.4?P.accent:'#3a3a42';rr(-cw*.3,-ch*.2,cw*.6,ch*.22,m*.4);x.fill();x.fillStyle='#2b2b31';x.fillRect(-cw/2,ch*.22,cw,ch*.28)}
@@ -314,7 +316,22 @@ function sub(t,sc){const s=sc.sub??(C.motion&&C.motion.sub);if(s===false||!WORDS
  x.save();x.globalAlpha*=k;x.font=fnt(800,S);const tw=x.measureText(s2).width;if(!DARK&&o.pill!==false){x.fillStyle='rgba(40,40,46,.55)';rr(X-tw/2-S*.3,Y-S*.62,tw+S*.6,S*1.24,S*.25);x.fill()}x.restore();
  txt(s2,X,Y+(1-k)*S*.2,S,{w:800,col:'#fff',sh:DARK||onA,a:k,ls:-S*.03})}
 
-const KIND={title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
+
+/* ---------- prix : ancien prix barré + prix de lancement ----------
+   {kind:"price", label:"Prix de lancement", old:"12 000 F", now:"5 000", cur:"FCFA", x:.5, y:.62, size:1, at} */
+function price(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.y??.62),S=m*(L.size||1),t=v.t;
+ fx(L,v,X,Y,()=>{
+  if(L.label){const k=back(rp(t,0,.3));if(k>0){const s=S*2.5;x.save();x.font=fnt(800,s);const tw=x.measureText(L.label.toUpperCase()).width;x.restore();const pw=tw+s*1.4,ph=s*1.75,yy=Y-S*15.5;
+   x.save();x.globalAlpha*=cl(k);x.translate(X,yy);x.scale(.7+.3*k,.7+.3*k);rr(-pw/2,-ph/2,pw,ph,ph/2);x.fillStyle=L.labelCol||P.accent;x.fill();txt(L.label.toUpperCase(),0,s*.05,s,{w:800,col:'#fff',ls:s*.08});x.restore()}}
+  if(L.old){const k=eo(rp(t,.15,.45)),S2=S*5.4;x.save();x.globalAlpha*=cl(k)*(1-.35*rp(t,1.1,1.5));x.translate(X,Y-S*8.2+(1-k)*S*3);x.font=fnt(700,S2);const tw=x.measureText(L.old).width;
+   txt(L.old,0,0,S2,{w:700,col:P.sub,ls:0});const st=eo(rp(t,.55,.85));if(st>0){x.strokeStyle=L.strike||P.accent;x.lineWidth=S*.75;x.lineCap='round';x.beginPath();x.moveTo(-tw/2-S*.8,S*.9);x.lineTo(-tw/2-S*.8+(tw+S*1.6)*st,-S*.9);x.stroke()}x.restore()}
+  const k=back(rp(t,.95,1.35));if(k>0){const S3=S*(L.big||13),cs=S3*.36;x.save();x.font=fnt(800,S3);const nw=x.measureText(L.now).width;x.font=fnt(800,cs);const cw=x.measureText(L.cur||'').width;x.restore();const tot=nw+(L.cur?cw+S*1.6:0);
+   x.save();x.translate(X,Y+S*3);x.scale(k,k);const g=x.createRadialGradient(0,0,0,0,0,tot*.8);g.addColorStop(0,rgba(L.glow||P.accent,.35));g.addColorStop(1,rgba(L.glow||P.accent,0));x.fillStyle=g;x.beginPath();x.arc(0,0,tot*.8,0,7);x.fill();
+   txt(L.now,-tot/2+nw/2,0,S3,{w:800,col:L.col||P.fg,ls:-S3*.03});if(L.cur)txt(L.cur,tot/2-cw/2,S3*.22,cs,{w:800,col:L.curCol||P.accent,ls:0});x.restore()}
+  if(L.note){const k=eo(rp(t,1.5,1.8));if(k>0){x.save();x.globalAlpha*=k;txt(L.note,X,Y+S*13,S*2.4,{w:600,col:P.sub,ls:0});x.restore()}}
+ },'none')}
+
+const KIND={price,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
 
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
 function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}

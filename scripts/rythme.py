@@ -59,6 +59,9 @@ def events(cfg):
                 if k == 'flow':
                     for i, nd in enumerate(o.get('nodes', [])[1:], 1):
                         ev.append((t0 + (o.get('at') or 0) + nd.get('at', i * o.get('step', .5)), 'nœud'))
+                if k == 'price':
+                    for d in (.55, .95, 1.5):
+                        ev.append((t0 + (o.get('at') or 0) + d, 'prix'))
                 if k == 'typeline':
                     ev.append((t0 + (o.get('at') or 0) + .6, 'phrase'))
                 for kk, v in o.items():

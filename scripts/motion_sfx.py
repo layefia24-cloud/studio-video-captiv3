@@ -9,7 +9,7 @@ Lit les scènes "motion" (transitions tin, calques) et pose :
   pop     quand une carte, une icône, un badge, une pilule, un avatar ou un disque arrive
   clic    quand un trait relie deux nœuds ou pointe une annotation, quand un prompt s'envoie
   tic     quand un compteur, une courbe ou un anneau se remplit
-  ding    sur la dernière étape d'une liste ou d'un pipeline
+  ding    sur la dernière étape d'une liste ou d'un pipeline, et quand le prix de lancement apparaît
 La feuille .md (temps, ce qu'on voit, son) se montre à l'utilisateur avant d'ajouter les sons.
 Règle : au plus un son toutes les 0,12 s ; rien pour le visage ni pour chaque mot des sous-titres.
 """
@@ -49,6 +49,9 @@ def cues(cfg):
                 out.append((at + .1, 'tic', f"{k} qui monte", -8))
             elif k == 'callout':
                 out.append((at + .1, 'clic', f"annotation « {L.get('text', '')} »", -8))
+            elif k == 'price':
+                out.append((at + .55, 'clic', 'ancien prix barré', -6))
+                out.append((at + 1.0, 'ding', f"prix {L.get('now', '')} {L.get('cur', '')}", -3))
             elif k == 'title':
                 out.append((at, 'whoosh', 'titre', -14))
         if sc.get('title'):
