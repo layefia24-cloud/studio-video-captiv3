@@ -212,7 +212,8 @@ KIND.cta=(L,lt,sc)=>{const S=L.size||40,pad=48*k,txt=L.text||'Rejoins STUDIO CAP
 /* ---------- mascotte, chapitres, courbe, tampon, réseau, fond sombre ---------- */
 // Mascotte (autocollant PNG détouré) : arrive avec un petit rebond, respire, change de pose (poses:[{at,src}]),
 // bulle de parole facultative (say, sayAt, sayX, sayY). x, y = centre de l'image ; w = largeur.
-KIND.mascot=(L,lt,sc)=>{const im=L._im;if(!im)return;const at=L.at||0,e=back(rp(lt,at,at+.45));if(e<=0)return;
+// pop:false = pas de rebond (personnage coupé au bord de l'image source, collé au bord de l'écran) ; bob:0 = immobile.
+KIND.mascot=(L,lt,sc)=>{const im=L._im;if(!im)return;const at=L.at||0,e=L.pop===false?(lt>=at?1:0):back(rp(lt,at,at+.45));if(e<=0)return;
  let sw=null;for(const q of L.poses||[])if(lt>=q.at)sw=q.at;const pp=sw!=null?back(rp(lt,sw,sw+.32)):1;
  const w=(L.w||520)*k,h=w*im.height/im.width,b=L.bob??1,bob=Math.sin((lt-at)*2.4)*7*k*b,sway=Math.sin((lt-at)*1.4)*1.4*b;
  x.save();x.translate(L._x,L._y+h/2+bob);x.rotate((sway+(1-e)*-10+(sw!=null?(1-pp)*6:0))*Math.PI/180);const s=(.55+.45*e)*(sw!=null?.9+.1*pp:1);x.scale(s*(L.flip?-1:1),s);
@@ -241,6 +242,26 @@ KIND.curve=(L,lt,sc)=>{const w=(L.w||820)*k,h=(L.h||440)*k,X=L._x-w/2,Y=L._y-h/2
   x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=7*k;x.lineCap='round';x.lineJoin='round';x.stroke();
   const q=pts.at(-1);x.beginPath();x.arc(q[0],q[1],13*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=6*k;x.stroke()}
  x.restore();if(L.mark&&d>0){const u=L.mark.u??.12,mx=px+pw*u,my=py+ph*(1-f(u)),me=back(rp(lt,L.mark.at??at+.9,(L.mark.at??at+.9)+.3));if(me>0&&(!L.to||m<.5)){x.save();x.translate(mx+90*k,my-10*k);x.scale(me,me);pill(L.mark.text||'2 s',0,0,{bg:L.col||P.red,size:28,icon:L.mark.icon||'clock'});x.restore()}}};
+// Easing : une balle traverse la piste en boucle (mode linear / easeout / easeinout) et laisse une traînée de points
+// régulièrement espacés dans le temps : leur écart montre la vitesse. Sous la piste, la courbe position/temps.
+// Options : mode, label, col, dark, dur (s par trajet), pause, runAt, graph:false, w, h.
+const EASE={linear:u=>u,easeout:u=>1-Math.pow(1-u,4),easeinout:u=>u<.5?8*u**4:1-8*Math.pow(1-u,4)};
+KIND.ease=(L,lt,sc)=>{const w=(L.w||860)*k,gr=L.graph!==false,h=(L.h||(gr?600:300))*k,X=L._x-w/2,Y=L._y-h/2,at=L.at||0,dk=!!L.dark,col=L.col||P.red,f=EASE[L.mode||'linear'];
+ card(X,Y,w,h,{r:34,fill:dk?'#141826':undefined,dark:dk});const ink=dk?'#fff':P.ink,mute=dk?'rgba(255,255,255,.5)':P.mute;
+ const lab=L.label||{linear:'Linéaire',easeout:'Ease-out',easeinout:'Ease-in-out'}[L.mode||'linear'];pill(lab,X+40*k+(tw(lab,28,700)+32*k)/2,Y+58*k,{bg:col,size:28});
+ const cyc=L.dur||1.3,pz=L.pause??.55,T=lt-(L.runAt??at+.35),u=T<0?0:Math.min(1,(T%(cyc+pz))/cyc);
+ const x0=X+80*k,x1=X+w-80*k,ty=Y+(gr?190:180)*k,px=v=>x0+(x1-x0)*v;
+ x.save();x.strokeStyle=dk?'rgba(255,255,255,.14)':'rgba(17,20,28,.12)';x.lineWidth=4*k;x.setLineDash([2*k,14*k]);x.lineCap='round';x.beginPath();x.moveTo(x0,ty);x.lineTo(x1,ty);x.stroke();x.setLineDash([]);
+ const N=14;for(let i=0;i<=N;i++){const ui=i/N;if(ui>u+1e-6)break;x.beginPath();x.arc(px(f(ui)),ty,9*k,0,TAU);x.fillStyle=rgba(col,.38);x.fill()}
+ for(let j=4;j>=1;j--){const uj=Math.max(0,u-.025*j);x.beginPath();x.arc(px(f(uj)),ty,30*k*(1-j*.08),0,TAU);x.fillStyle=rgba(col,.10*(5-j)/4);x.fill()}
+ x.beginPath();x.arc(px(f(u)),ty,30*k,0,TAU);x.fillStyle=col;x.shadowColor=rgba(col,.6);x.shadowBlur=30*k;x.fill();x.restore();
+ if(gr){const gx0=X+80*k,gx1=X+w-80*k,gy0=Y+290*k,gy1=Y+h-70*k;
+ x.save();x.strokeStyle=dk?'rgba(255,255,255,.18)':'rgba(17,20,28,.14)';x.lineWidth=2*k;x.beginPath();x.moveTo(gx0,gy0);x.lineTo(gx0,gy1);x.lineTo(gx1,gy1);x.stroke();
+ text('position',gx0+14*k,gy0+6*k,24,{w:600,col:mute});text('temps',gx1,gy1+34*k,24,{w:600,col:mute,al:'right'});
+ x.beginPath();for(let i=0;i<=60;i++){const v=i/60,X2=gx0+(gx1-gx0)*v,Y2=gy1-(gy1-gy0)*f(v);i?x.lineTo(X2,Y2):x.moveTo(X2,Y2)}x.strokeStyle=rgba(col,.25);x.lineWidth=6*k;x.lineCap='round';x.stroke();
+ x.beginPath();for(let i=0;i<=60*u;i++){const v=i/60,X2=gx0+(gx1-gx0)*v,Y2=gy1-(gy1-gy0)*f(v);i?x.lineTo(X2,Y2):x.moveTo(X2,Y2)}x.strokeStyle=col;x.stroke();
+ x.beginPath();x.arc(gx0+(gx1-gx0)*u,gy1-(gy1-gy0)*f(u),12*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=5*k;x.strokeStyle=col;x.stroke();x.restore()}
+ if(L.note){const ne=back(rp(lt,L.noteAt??at+1,(L.noteAt??at+1)+.3));if(ne>0){x.save();x.translate(L._x,Y+h+50*k);x.scale(ne,ne);pill(L.note,0,0,{bg:L.noteBg||ink,col:dk?P.ink:'#fff',size:32});x.restore()}}};
 // Tampon : mot dans un cadre penché qui s'écrase (FAUX, VRAI, STOP…).
 KIND.stamp=(L,lt,sc)=>{const at=L.at||0,e=out4(rp(lt,at,at+.2));if(e<=0)return;const S=L.size||120,col=L.col||P.red,tw_=tw(L.text||'FAUX',S,900)+70*k,th=S*1.4*k,sh=lt-at<.45?Math.sin((lt-at)*60)*(1-(lt-at)/.45)*6*k:0;
  x.save();x.globalAlpha*=e;x.translate(L._x+sh,L._y);x.rotate((L.rot??-8)*Math.PI/180);const s=1.9-.9*e;x.scale(s,s);x.lineWidth=10*k;x.strokeStyle=col;rr(-tw_/2,-th/2,tw_,th,18*k);if(L.fill){x.fillStyle=col;x.fill()}x.stroke();
@@ -253,7 +274,7 @@ KIND.network=(L,lt,sc)=>{const items=L.items||[],n=items.length,R=(L.r||340)*k,c
   if(e>=1){const u=((lt*.7+i*.37)%1);x.beginPath();x.arc(cx+(px-cx)*u,cy+(py-cy)*u,6*k,0,TAU);x.fillStyle=col;x.shadowColor=col;x.fill()}});
  const pulse=1+.04*Math.sin(lt*4);x.save();const g=x.createRadialGradient(cx,cy,0,cx,cy,cr*2.4);g.addColorStop(0,rgba(P.blue,.55));g.addColorStop(1,rgba(P.blue,0));x.fillStyle=g;x.fillRect(cx-cr*2.4,cy-cr*2.4,cr*4.8,cr*4.8);
  x.beginPath();x.arc(cx,cy,cr*pulse,0,TAU);const g2=x.createLinearGradient(cx,cy-cr,cx,cy+cr);g2.addColorStop(0,'#ff5a4f');g2.addColorStop(1,P.blue);x.fillStyle=g2;x.shadowColor=rgba(P.blue,.8);x.shadowBlur=50*k;x.fill();x.restore();
- icon('play',cx+4*k,cy-34*k,48*k,'#fff',{fill:'only'});const cl_=[].concat(L.center||['STUDIO','CAPTIV']);cl_.forEach((s,i)=>text(s,cx,cy+(16+i*34)*k,30,{w:900,al:'center',col:'#fff',ls:1}));
+ icon('play',cx+4*k,cy-34*k,48*k,'#fff',{fill:'only'});const B_=C.ombres&&C.ombres.brand,cl_=[].concat(L.center||(B_?[B_.a,B_.b].filter(Boolean):['STUDIO','CAPTIV']));cl_.forEach((s,i)=>text(s,cx,cy+(16+i*34)*k,30,{w:900,al:'center',col:'#fff',ls:1}));
  items.forEach((it,i)=>{const at=(it.at??(L.at||0)+.3+i*.25)+.3,e=back(rp(lt,at,at+.4));if(e<=0)return;const [px,py]=pos[i],col=it.col||P.blue,on=it.on!=null?out4(rp(lt,it.on,it.on+.3))*(it.off!=null?1-out4(rp(lt,it.off,it.off+.3)):1):0;
   x.save();x.translate(px,py);x.scale(e*(1+.14*on),e*(1+.14*on));if(on>0){const g=x.createRadialGradient(0,0,0,0,0,nr*2.6);g.addColorStop(0,rgba(col,.6*on));g.addColorStop(1,rgba(col,0));x.fillStyle=g;x.fillRect(-nr*2.6,-nr*2.6,nr*5.2,nr*5.2)}
   x.beginPath();x.arc(0,0,nr,0,TAU);x.fillStyle=on>.5?col:'#141829';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=20*k;x.fill();x.shadowColor='transparent';x.lineWidth=4*k;x.strokeStyle=rgba(col,.9);x.stroke();
