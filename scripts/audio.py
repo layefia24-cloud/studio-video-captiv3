@@ -52,7 +52,7 @@ if __name__ == '__main__':
         mm = mesure(a.musique); gain = (I + a.musique_db) - mm['input_i']
         fc = (f"[0:a]{voice},aresample=48000,aformat=channel_layouts=stereo[v];"
               f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain:.2f}dB,atrim=0:{dur + 2},afade=t=in:d=0.5,afade=t=out:st={dur}:d=2[m];"
-              f"[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit={10 ** (TP / 20):.3f}:level=false[o]")
+              f"[v][m]amix=inputs=2:duration=longest:normalize=0,aresample=192000,alimiter=limit={10 ** ((TP - 0.5) / 20):.4f}:attack=5:release=60:level=false,aresample=48000[o]")
         subprocess.run([FF, '-v', 'error', '-y', '-i', a.src, '-stream_loop', '-1', '-i', a.musique, '-filter_complex', fc, '-map', '[o]', '-ar', '48000', out], check=True)
     r = mesure(out)
     ok = abs(r['input_i'] - I) <= 1.0 and r['input_tp'] <= TP + 0.3
