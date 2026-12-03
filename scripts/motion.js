@@ -334,7 +334,20 @@ function price(L,lt){const v=life(lt,L);if(!v)return;const X=W*(L.x??.5),Y=H*(L.
   if(L.note){const k=eo(rp(t,1.5,1.8));if(k>0){x.save();x.globalAlpha*=k;txt(L.note,X,Y+S*13,S*2.4,{w:600,col:P.sub,ls:0});x.restore()}}
  },'none')}
 
-const KIND={price,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
+
+/* ---------- carrousel : N vidéos qui défilent, 3 visibles (celle du centre en grand) ----------
+   {kind:"carousel", clips:["clips/a",…], step:.9, w:.46, gap:.36, y:.46, tilt:6} */
+async function carousel(L,lt){const v=life(lt,L);if(!v)return;const cs=L.clips||[],n=cs.length;if(!n)return;
+ const st=L.step||.9,tr=Math.min(L.tr||.38,st*.6),k=Math.floor(v.t/st),f=eo(cl((v.t-k*st-(st-tr))/tr)),ph=k+f;
+ const X=W*(L.x??.5),Y=H*(L.y??.46),w=W*(L.w||.46),h=w*(L.ratio||1.78),gap=W*(L.gap||.36),r=m*2.4,a=1-v.kout,kin=eo(rp(v.t,0,.35));
+ const its=[];for(let j=Math.floor(ph)-2;j<=Math.floor(ph)+2;j++){const d=j-ph;if(Math.abs(d)<1.6)its.push([j,d])}
+ its.sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]));
+ for(const [j,d] of its){const i=((j%n)+n)%n,ad=Math.abs(d),im=await clipImg(cs[i],v.t),s=(1-.22*Math.min(1,ad))*(.86+.14*kin);
+  x.save();x.globalAlpha*=a*kin*cl(1.6-ad);x.translate(X+d*gap,Y);x.rotate(d*(L.tilt??6)*Math.PI/180);x.scale(s,s);
+  shadow(4,.45);rr(-w/2-m*.9,-h/2-m*.9,w+m*1.8,h+m*1.8,r+m*.9);x.fillStyle='#0a0a0b';x.fill();x.shadowColor='transparent';x.lineWidth=m*.18;x.strokeStyle='#3a3a40';x.stroke();
+  x.save();rr(-w/2,-h/2,w,h,r);x.clip();if(im)cover(im,-w/2,-h/2,w,h,.35);if(ad>.25){x.fillStyle=`rgba(0,0,0,${.5*Math.min(1,ad)})`;x.fillRect(-w/2,-h/2,w,h)}x.restore();x.restore()}}
+
+const KIND={price,carousel,title,typeline,badges,donut,funnel,crowd,flow,card,grid,callout,counter,chart,icon:iconL,image,prompt,orbit,pill,script,clock,word:wordL};
 
 /* ---------- caméra : [[t, zoom, cx, cy], …] (cx, cy = point mis au centre) ---------- */
 function camAt(sc,lt){const K=sc.cam;if(!K||!K.length){const p=sc.push??(DYN()?.03:0);return [1+p*inout(rp(lt,0,sc.t1-sc.t0)),.5,.5]}if(lt<=K[0][0])return [K[0][1],K[0][2]??.5,K[0][3]??.5];for(let i=0;i<K.length-1;i++){const [a,za,xa=.5,ya=.5]=K[i],[b,zb,xb=.5,yb=.5]=K[i+1];if(lt<b){const k=inout(rp(lt,a,b));return [lerp(za,zb,k),lerp(xa,xb,k),lerp(ya,yb,k)]}}const L2=K.at(-1);return [L2[1],L2[2]??.5,L2[3]??.5]}

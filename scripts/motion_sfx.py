@@ -49,6 +49,8 @@ def cues(cfg):
                 out.append((at + .1, 'tic', f"{k} qui monte", -8))
             elif k == 'callout':
                 out.append((at + .1, 'clic', f"annotation « {L.get('text', '')} »", -8))
+            elif k == 'carousel':
+                out.append((at, 'whoosh', 'carrousel', -10))
             elif k == 'price':
                 out.append((at + .55, 'clic', 'ancien prix barré', -6))
                 out.append((at + 1.0, 'ding', f"prix {L.get('now', '')} {L.get('cur', '')}", -3))

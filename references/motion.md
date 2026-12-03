@@ -67,6 +67,7 @@ Champs communs : `at`, `out`, `x`, `y`, `in` (`pop`, `grow`, `rise`, `drop`, `le
 | `badges` | pastilles numérotées en dégradé de bleus, fils qui tombent du haut | `items` ou `n`, `s`, `lines`, `labels`, `colors`, `stagger` | M20 |
 | `donut` | anneau de pourcentage qui se remplit par segments, chiffres qui comptent | `segments` [[valeur, étiquette, couleur]], `r`, `th`, `dur`, `pause` | M21 |
 | `grid` | mur de cartes qui apparaît en vague, balayage bleu | `imgs`, `clips` (vidéos qui jouent) ou `n`, `cols`, `w`, `ratio`, `sweep`, `stagger` | M22 |
+| `carousel` | 5 vidéos ou plus qui défilent en boucle, 3 visibles (une au centre en grand, deux sur les côtés, inclinées et assombries) | `clips`, `step` (secondes par cran), `w`, `gap`, `y`, `tilt` | M22 |
 | `price` | prix de lancement : étiquette, ancien prix barré par un trait rouge qui se trace, nouveau prix qui surgit avec lueur | `label`, `old`, `now`, `cur`, `note`, `size`, `big` | — |
 | `callout` | annotation : texte qui s'écrit + trait courbe vers un point | `text`, `to` [x,y], `size` | M23 |
 
@@ -87,6 +88,8 @@ Icônes disponibles (`icon`, `flow`, `crowd.center`) : user, users, cart, hourgl
 4. Une scène par idée, coupée sur les mots : titre en haut (mot fort en italique), objet focal au centre (téléphone qui joue un clip, mur de clips, icône lumineuse, compteur, foule), sous-titre en bas ; logo de la marque en petit en haut de chaque scène.
 5. Fin : visuel du produit (1 à 1,5 s), puis `price` (au moins 3 s à l'écran) + pilule « Clique sur le bouton ».
 6. `rythme.py`, `motion_sfx.py` (le prix a son clic et son ding), `sfx.py`, rendu, `qa.py`.
+
+Règles tenues pour les pubs : extraits accélérés ×2,2 ou plus, jamais deux fois la même personne à l'écran en même temps (étiqueter chaque extrait par personne et vérifier chaque scène), style Apple (scène `ombres`) pour les moments d'explication et de vente, revue finale de la planche contact de chaque vidéo avant de la donner.
 
 ## 6. Limites honnêtes
 - Les objets 3D réalistes (cerveau, machine à sous, chevaux) ne sont pas dessinés par le moteur : `image` avec un PNG fourni, ou une icône `glow` à la place (dis-le).
