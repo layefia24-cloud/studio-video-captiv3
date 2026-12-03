@@ -69,11 +69,12 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `image` | visuel (produit, capture) avec ombre douce | `src`, `w`, `r`, `float`, `card` |
 | `price` | prix de lancement : ancien prix barré (le trait se trace), nouveau prix qui arrive, badge de remise | `old`, `now`, `tag`, `badge`, `note`, `strikeAt`, `newAt`, `size` |
 | `cta` | bouton d'appel à l'action qui respire, puis un doigt le touche | `text`, `tapAt`, `size`, `bg`, `icon` |
-| `mascot` | mascotte détourée (PNG) : arrive avec un rebond, respire, change de pose, bulle de parole | `src`, `w`, `poses:[{at,src}]`, `say` (texte ou lignes, `*mot*` en couleur), `sayAt`, `sayOut`, `sayX`, `sayY`, `tail`, `flip`, `bob` |
+| `mascot` | mascotte détourée (PNG) : arrive avec un rebond, respire, change de pose, bulle de parole | `src`, `w`, `poses:[{at,src}]`, `say` (texte ou lignes, `*mot*` en couleur), `sayAt`, `sayOut`, `sayX`, `sayY`, `tail`, `flip`, `bob` (0 = immobile), `pop:false` (pas de rebond : pour un personnage coupé au bord de l'image, collé au bord de l'écran) |
 | `chapter` | gros numéro de chapitre dans un cercle qui éclate, avec une onde | `n`, `r`, `col`, `label`, `lsize` |
 | `curve` | courbe de spectateurs qui se trace, puis se transforme (chute → remontée) | `mode` (`drop`, `rise`, `flat`, `hold`), `to`, `toAt`, `drawAt`, `dur`, `mark:{text,at,u}`, `title`, `col`, `col2` |
+| `ease` | easing expliqué : une balle traverse la piste en boucle et laisse des points espacés dans le temps (leur écart montre la vitesse), courbe position/temps dessous | `mode` (`linear`, `easeout`, `easeinout`), `label`, `col`, `dark`, `dur`, `pause`, `runAt`, `graph:false` (piste seule), `note`, `noteAt`, `noteBg` |
 | `stamp` | tampon penché qui s'écrase (FAUX, VRAI, STOP) | `text`, `size`, `rot`, `col`, `fill` |
-| `network` | réseau néon : la marque au centre, des nœuds qui se relient puis s'allument (à mettre sur `"bg":"dark"`) | `items:[{label,icon,at,on,off,col}]`, `r`, `rx`, `cr`, `nr`, `center`, `a0` |
+| `network` | réseau néon : la marque au centre, des nœuds qui se relient puis s'allument (à mettre sur `"bg":"dark"`) | `items:[{label,icon,at,on,off,col}]`, `r`, `rx`, `cr`, `nr`, `center` (par défaut la marque du config), `a0` |
 
 Icônes : `check x plus heart share bookmark clock store doc play spark send user film bolt cap msg cam chart bell euro sun arrow down tag lock gift`.
 
