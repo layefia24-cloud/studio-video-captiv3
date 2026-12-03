@@ -110,6 +110,7 @@ Règles tenues pour les pubs : extraits accélérés ×2,2 ou plus, jamais deux 
 3. La même maquette passe de scène en scène : `depuis` = début de la scène − début du téléphone, `in:"none"`, `tin:"cut"`. Les écrans et les taps sont écrits sur l'horloge du téléphone.
 4. Le tap tombe sur le mot de la voix (« appuie sur **Exporter** ») ; l'anneau apparaît 1,1 s avant pour que l'œil le trouve. L'écran suivant arrive 0,35 s après le tap.
 5. Si un écran n'est pas dans l'enregistrement, le recréer de façon plausible et le dire au client.
+6. **Voix IA : vérifier qu'elle ne crie pas** avant le montage : `python3 voix_cri.py voix.wav --words words.json`. Les voix « pub » s'emballent sur les noms de boutons, les « ! » et les guillemets. Pour un tuto, prendre une voix « décontractée » et écrire le texte sans « ! » ni guillemets.
 
 ## 6. Limites honnêtes
 - Les objets 3D réalistes (cerveau, machine à sous, chevaux) ne sont pas dessinés par le moteur : `image` avec un PNG fourni, ou une icône `glow` à la place (dis-le).
