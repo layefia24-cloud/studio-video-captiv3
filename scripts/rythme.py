@@ -18,6 +18,22 @@ CIBLE = {'addictif': (1.0, .8), 'dynamique': (1.5, 1.2), 'calme': (3.0, 2.5)}
 STAG = {'funnel': ('items', 'stagger', .35), 'badges': ('items', 'stagger', .12)}
 
 
+
+def appli_evts(L):
+    """moments sonores d'une maquette d'appli (temps sur l'horloge du téléphone)"""
+    ev = []
+    for i, e in enumerate(L.get('ecrans', [])):
+        s0 = e.get('at', 0)
+        if i and e.get('tr', 'slide') != 'none': ev.append((s0, 'whoosh', 'écran suivant', -12))
+        for el in e.get('els', []):
+            if el.get('t') == 'scan':
+                ev.append((s0 + el.get('a', .3), 'whoosh', 'le fond est retiré', -8)); ev.append((s0 + el.get('b', 1.2), 'ding', 'détourage fini', -6))
+            elif el.get('t') == 'toast': ev.append((s0 + el.get('at', 0), 'ding', f"message « {el.get('txt', '')} »", -6))
+            elif el.get('t') == 'fond':
+                for q in el.get('seq', []): ev.append((s0 + q[0] + .05, 'pop', 'nouveau fond', -7))
+    for tp in L.get('taps', []): ev.append((tp[0], 'clic', f"tap « {tp[3] if len(tp) > 3 else ''} »", -3))
+    return ev
+
 def events(cfg):
     ev = []
     for sc in cfg.get('scenes', []):
@@ -59,6 +75,10 @@ def events(cfg):
                 if k == 'flow':
                     for i, nd in enumerate(o.get('nodes', [])[1:], 1):
                         ev.append((t0 + (o.get('at') or 0) + nd.get('at', i * o.get('step', .5)), 'nœud'))
+                if k == 'appli':
+                    d0, a0 = o.get('depuis', 0), (o.get('at') or 0)
+                    for t, *_ in appli_evts(o):
+                        if 0 < a0 + t - d0 < t1 - t0: ev.append((t0 + a0 + t - d0, 'appli'))
                 if k == 'detour':
                     sc0 = (o.get('scan') or [.6, 1.6])[0]
                     for d in ([sc0, sc0 + .5, sc0 + 1.0] if sc0 >= 0 else []) + [f[0] for f in o.get('fonds', [])]:

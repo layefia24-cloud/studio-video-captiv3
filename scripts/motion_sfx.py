@@ -19,6 +19,22 @@ POP = {'card', 'icon', 'pill', 'image', 'orbit', 'clock', 'prompt', 'script', 'c
 TRANS = {'zoomblur': 'whoosh', 'whip': 'whoosh', 'wipeup': 'whoosh', 'slideup': 'whoosh', 'pop': 'pop', 'flash': 'whoosh'}
 
 
+def appli_evts(L):
+    """moments sonores d'une maquette d'appli (temps sur l'horloge du téléphone)"""
+    ev = []
+    for i, e in enumerate(L.get('ecrans', [])):
+        s0 = e.get('at', 0)
+        if i and e.get('tr', 'slide') != 'none': ev.append((s0, 'whoosh', 'écran suivant', -12))
+        for el in e.get('els', []):
+            if el.get('t') == 'scan':
+                ev.append((s0 + el.get('a', .3), 'whoosh', 'le fond est retiré', -8)); ev.append((s0 + el.get('b', 1.2), 'ding', 'détourage fini', -6))
+            elif el.get('t') == 'toast': ev.append((s0 + el.get('at', 0), 'ding', f"message « {el.get('txt', '')} »", -6))
+            elif el.get('t') == 'fond':
+                for q in el.get('seq', []): ev.append((s0 + q[0] + .05, 'pop', 'nouveau fond', -7))
+    for tp in L.get('taps', []): ev.append((tp[0], 'clic', f"tap « {tp[3] if len(tp) > 3 else ''} »", -3))
+    return ev
+
+
 def cues(cfg):
     out = []
     for sc in cfg.get('scenes', []):
@@ -49,6 +65,10 @@ def cues(cfg):
                 out.append((at + .1, 'tic', f"{k} qui monte", -8))
             elif k == 'callout':
                 out.append((at + .1, 'clic', f"annotation « {L.get('text', '')} »", -8))
+            elif k == 'appli':
+                d0, dur = L.get('depuis', 0), sc.get('t1', 1e9) - t0 - L.get('at', 0)
+                for t, son, lab, g in appli_evts(L):
+                    if 0 <= t - d0 < dur: out.append((at + t - d0, son, lab, g))
             elif k == 'detour':
                 sc0 = (L.get('scan') or [.6, 1.6])[0]
                 if sc0 >= 0: out.append((at + sc0, 'whoosh', 'le fond est retiré', -7)); out.append((at + sc0 + 1.0, 'ding', 'produit détouré', -6))
