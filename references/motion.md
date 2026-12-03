@@ -52,7 +52,7 @@ Champs communs : `at`, `out`, `x`, `y`, `in` (`pop`, `grow`, `rise`, `drop`, `le
 | `funnel` | disques rouges 3D qui tombent l'un après l'autre (entonnoir, chapitres) | `items`, `w`, `gap`, `h`, `stagger`, `taper` | M2 |
 | `crowd` | foule d'icônes en anneaux ou en grille, une part en rouge, icône centrale, point d'interrogation | `mode` (`ring`/`grid`), `n`, `red`, `center`, `label`, `q` (temps du ?), `r`, `cols`, `spin` | M3, M4 |
 | `flow` | nœuds (icônes en tuiles ou ronds, photos) reliés par des traits courbes qui se tracent | `nodes` [{`icon`/`img`,`x`,`y`,`label`,`tile`,`accent`,`dashed`,`s`,`at`}], `links` [[a,b,at]], `step`, `s` | M5, M6 |
-| `card` | carte arrondie (document, photo, vidéo), téléphone, ou la personne dans une carte | `src` ou `aroll:true`, `w`, `ratio`, `phone`, `push`, `tilt`, `fill`, `caption`, `r` | M7, M8 |
+| `card` | carte arrondie (document, photo, vidéo), téléphone, ou la personne dans une carte | `src`, `clip` (vidéo qui joue, voir plus bas) ou `aroll:true`, `w`, `ratio`, `phone`, `push`, `tilt`, `fill`, `caption`, `r` | M7, M8 |
 | `orbit` | avatars ronds qui tournent autour d'un objet | `imgs`, `n`, `center`/`centerImg`, `r`, `s`, `speed` | M9 |
 | `script` | boîte de script : lignes qui s'écrivent, mots forts en couleur, ou barres de texte | `title`, `lines` (`*mot*`) ou `bars`, `hl`, `w`, `step` | M10 |
 | `chart` | courbe de croissance qui se trace avec lueur, valeur qui compte | `points` (0 à 1), `value`, `label`, `col`, `panel`, `dur` | M11 |
@@ -66,15 +66,29 @@ Champs communs : `at`, `out`, `x`, `y`, `in` (`pop`, `grow`, `rise`, `drop`, `le
 | `typeline` | phrase qui s'écrit mot à mot ; mot fraîchement apparu en bleu clair ; `[mot]` dans une boîte bleue | `text`, `size`, `maxw`, `al`, `wps` ou `times`, `hlCol` | M19 |
 | `badges` | pastilles numérotées en dégradé de bleus, fils qui tombent du haut | `items` ou `n`, `s`, `lines`, `labels`, `colors`, `stagger` | M20 |
 | `donut` | anneau de pourcentage qui se remplit par segments, chiffres qui comptent | `segments` [[valeur, étiquette, couleur]], `r`, `th`, `dur`, `pause` | M21 |
-| `grid` | mur de cartes qui apparaît en vague, balayage bleu | `imgs` ou `n`, `cols`, `w`, `ratio`, `sweep`, `stagger` | M22 |
+| `grid` | mur de cartes qui apparaît en vague, balayage bleu | `imgs`, `clips` (vidéos qui jouent) ou `n`, `cols`, `w`, `ratio`, `sweep`, `stagger` | M22 |
+| `price` | prix de lancement : étiquette, ancien prix barré par un trait rouge qui se trace, nouveau prix qui surgit avec lueur | `label`, `old`, `now`, `cur`, `note`, `size`, `big` | — |
 | `callout` | annotation : texte qui s'écrit + trait courbe vers un point | `text`, `to` [x,y], `size` | M23 |
+
+**Vidéos dans les cartes** (`clip` sur `card`, `clips` sur `grid`) : un dossier d'images `0001.jpg…` à 30 i/s, tiré d'une vidéo avec
+`ffmpeg -ss 0 -t 8 -i demo.mp4 -vf "setpts=PTS/1.5,fps=30,scale=540:-2" -q:v 4 clips/demo/%04d.jpg` (`setpts=PTS/1.5` = accéléré ×1,5). Dans le config : `"clip":"clips/demo"` ou `{"dir":"clips/demo","n":160,"from":1.2}` (`n` = nombre d'images pour boucler, `from` = départ en secondes). C'est la base des **pubs premium** : téléphones qui jouent les meilleurs moments, mur de démos qui s'allume en vague.
+
+Les titres trop longs rétrécissent seuls pour tenir dans 90 % de la largeur (`maxw` pour changer).
 
 Icônes disponibles (`icon`, `flow`, `crowd.center`) : user, users, cart, hourglass, recycle, mail, play, check, cross, money, bulb, lock, star, chart, heart, phone, doc, clock, bolt, target, gift, chat, search, gear, camera, home, eye, fire, bell, calendar, mic, rocket, sparkle, link, question. Elles sont dessinées par le moteur (aucune marque, aucun logo d'une autre société). Pour un vrai logo ou un objet 3D, utilise `image` avec le fichier fourni par l'utilisateur.
 
 ## 4. Son
 `python3 <studio>/scripts/motion_sfx.py config.json --out bruitages.json` écrit la **feuille de sons** (`feuille_sons.md` : temps, ce qu'on voit, son) et `bruitages.json`. Montre la feuille, puis `python3 <studio>/scripts/sfx.py son.wav bruitages.json --out son.wav`.
 
-## 5. Limites honnêtes
+## 5. Pub premium à partir d'une voix off existante (méthode testée)
+1. `python3 <studio>/scripts/separe_voix.py ancienne_pub.mp4 --out voix.wav` récupère la voix (musique et bruitages enlevés), puis `audio.py voix.wav --out voix.wav` (-14 LUFS).
+2. `prepare.py voix.wav --audio-only --words` pour les mots minutés ; corrige les noms de marque dans `words.json`.
+3. Démos de l'utilisateur → clips accélérés ×1,5 (voir plus haut), seulement les moments où ça bouge.
+4. Une scène par idée, coupée sur les mots : titre en haut (mot fort en italique), objet focal au centre (téléphone qui joue un clip, mur de clips, icône lumineuse, compteur, foule), sous-titre en bas ; logo de la marque en petit en haut de chaque scène.
+5. Fin : visuel du produit (1 à 1,5 s), puis `price` (au moins 3 s à l'écran) + pilule « Clique sur le bouton ».
+6. `rythme.py`, `motion_sfx.py` (le prix a son clic et son ding), `sfx.py`, rendu, `qa.py`.
+
+## 6. Limites honnêtes
 - Les objets 3D réalistes (cerveau, machine à sous, chevaux) ne sont pas dessinés par le moteur : `image` avec un PNG fourni, ou une icône `glow` à la place (dis-le).
 - La personne « détourée » en bas est un recadrage avec fondu, pas un vrai détourage. Pour la passer devant un fond, `prepare.py --masks` et la scène `remake`.
 - Les chiffres affichés (abonnés, chiffre d'affaires) viennent de l'utilisateur ; un chiffre d'exemple est marqué « exemple ».
