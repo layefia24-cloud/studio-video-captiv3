@@ -17,6 +17,7 @@
 
 ## Contrôle automatique
 - [ ] `rythme.py config.json` passé avant le rendu : un changement visible toutes les 0,5 à 1 s, aucun trou de plus de 1 s (sauf style calme demandé).
+- [ ] Revue finale faite sur la vidéo **finie** (planche de toute la vidéo regardée image par image), défauts corrigés et rendu refait avant l'envoi.
 - [ ] `qa.py` : tous les ✓ (rythme mesuré sur la vidéo, format, yuv420p + bt709, images noires ou figées, silences, volume, voix conforme au script).
 - [ ] Démo d'écran : aucun e-mail, numéro ou nom de client visible.
 
