@@ -59,6 +59,10 @@ def events(cfg):
                 if k == 'flow':
                     for i, nd in enumerate(o.get('nodes', [])[1:], 1):
                         ev.append((t0 + (o.get('at') or 0) + nd.get('at', i * o.get('step', .5)), 'nœud'))
+                if k == 'detour':
+                    sc0 = (o.get('scan') or [.6, 1.6])[0]
+                    for d in ([sc0, sc0 + .5, sc0 + 1.0] if sc0 >= 0 else []) + [f[0] for f in o.get('fonds', [])]:
+                        if 0 < (o.get('at') or 0) + d < t1 - t0: ev.append((t0 + (o.get('at') or 0) + d, 'détourage'))
                 if k == 'perso':
                     for g in o.get('gestes', []) + o.get('poses', []):
                         if 0 < (o.get('at') or 0) + g[0] < t1 - t0: ev.append((t0 + (o.get('at') or 0) + g[0], 'geste du personnage'))
