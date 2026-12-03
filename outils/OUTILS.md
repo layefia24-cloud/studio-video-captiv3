@@ -23,3 +23,8 @@ Modification locale : `sheet.ts` et `capture.ts` acceptent la variable `REANIMAT
 
 ## Optionnel, non installé : Treg (treg.to)
 Service payant en ligne, avec compte : télécharger des vidéos, auditer un compte Instagram, publier sur YouTube, Instagram et TikTok. Il demande une clé personnelle, donc chacun le connecte lui-même (`/studio-setup treg`). Télécharge seulement tes propres vidéos ou celles dont tu as l'accord.
+
+## Ajouté : skills d'Emil Kowalski (licence MIT)
+Copie de github.com/emilkowalski/skills (version dans `emil-skills/VERSION`), licence dans `emil-skills/LICENSE`. Ce sont des règles de goût pour les interfaces et le mouvement, écrites par un designer de Vercel et Linear : `apple-design` (matières, profondeur, ombres), `emil-design-eng`, `animate`, `choreograph` (ordre et décalages d'un groupe d'éléments), `review-animations`, `animation-vocabulary`, etc.
+
+Dans le studio, elles servent au **rendu premium à ombres** : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`), qui applique ces règles à la vidéo — ombres en plusieurs couches très transparentes plutôt qu'une bordure, entrées en ease-out, une seule entrée par carte, décalages inégaux, sorties courtes et simultanées, surfaces qui se matérialisent (flou, échelle et opacité ensemble). Pour concevoir une nouvelle carte ou juger une animation, lis le `SKILL.md` du skill concerné dans `outils/emil-skills/skills/`. Sur ordinateur avec Claude Code, on peut aussi les installer tels quels : `npx skills@latest add emilkowalski/skills`.
