@@ -55,7 +55,7 @@ Champs communs : `at`, `out`, `din` (durée d'entrée, 0,42 s), `dout` (sortie, 
 | `rows` | étapes en lignes (numéro, icône, titre, sous-titre), coche à `done`, contour bleu à `active` | `items:[{title,sub,icon,color,done,active,right}]`, `h`, `gap` |
 | `meter` | jauge : étiquette, valeur qui compte, barre qui se remplit | `label`, `from`, `to`, `unit`, `fillAt`, `dur`, `ring` |
 | `offer` | fiche d'offre : pastille de gamme, titre, lignes cochées, vignettes vidéo | `tier`, `color`, `title`, `lines`, `price`, `tiles`, `tilesAt`, `ring` |
-| `timer` | anneau qui se remplit jusqu'à `hours`, puis pastille « Livrée » | `hours`, `label`, `fillAt`, `dur`, `done`, `doneText` |
+| `timer` | anneau qui se remplit jusqu'à `hours`, puis pastille « Livrée » | `hours` (nombre atteint), `unit` (texte après le nombre, « h » par défaut : `" s"`, `" min"`), `col`, `label`, `fillAt`, `dur`, `done`, `doneText` |
 | `fan` | 1 document → flèche → grille de N vignettes (une idée déclinée) | `from`, `n`, `cols`, `count` |
 | `toggle` | réglages avec interrupteurs qui basculent | `items:[{label,icon,from,on,flip,col}]` |
 | `course` | fiche formation : icône, titre, badge, leçons qui se cochent | `title`, `sub`, `badge`, `lessons`, `doneAt` |

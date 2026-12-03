@@ -122,7 +122,7 @@ KIND.offer=(L,lt,sc)=>{const w=(L.w||820)*k,h=(L.h||(L.tiles?520:330))*k,X=L._x-
 // Minuteur circulaire : la bague se remplit, puis la pastille « livrée ».
 KIND.timer=(L,lt,sc)=>{const R=(L.r||120)*k,X=L._x,Y=L._y,w=R*2+80*k;card(X-w/2,Y-w/2,w,w,{r:44});const at=(L.fillAt??(L.at||0)+.2),e=out4(rp(lt,at,at+(L.dur||1.4)));
  x.save();x.lineCap='round';x.lineWidth=20*k;x.strokeStyle='#eceef2';x.beginPath();x.arc(X,Y,R,0,TAU);x.stroke();x.strokeStyle=L.col||P.blue;x.beginPath();x.arc(X,Y,R,-Math.PI/2,-Math.PI/2+TAU*e);x.stroke();x.restore();
- text(`${Math.round((L.hours||48)*e)} h`,X,Y-6*k,64,{w:800,al:'center'});text(L.label||'livraison',X,Y+46*k,24,{w:500,col:P.mute,al:'center'});
+ text(`${Math.round((L.hours||48)*e)}${L.unit??' h'}`,X,Y-6*k,64,{w:800,al:'center'});text(L.label||'livraison',X,Y+46*k,24,{w:500,col:P.mute,al:'center'});
  if(L.done!=null){const d=back(rp(lt,L.done,L.done+.35));if(d>0){x.save();x.translate(X,Y+w/2);x.scale(d,d);pill(L.doneText||'Livrée',0,0,{bg:P.green,icon:'check',size:26});x.restore()}}};
 // Un script → N publicités : la feuille, une flèche, la grille qui se remplit.
 KIND.fan=(L,lt,sc)=>{const n=L.n||10,X=L._x,Y=L._y,dw=230*k,dh=290*k,dy=Y-(L.h||640)*k/2;card(X-dw/2,dy,dw,dh,{r:22});icon('doc',X,dy+dh*.36,86*k,P.ink,{lw:1.8});text(L.from||'1 script',X,dy+dh*.78,30,{w:700,al:'center'});
