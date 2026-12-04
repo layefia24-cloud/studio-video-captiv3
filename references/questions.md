@@ -27,7 +27,11 @@ Si la personne n'a pas de vidéo d'inspiration à fournir, pose cette question j
 |---|---|---|
 | R | Tu n'as pas de vidéo de référence : veux-tu voir des exemples de vidéos faites avec le kit ? | Oui, montre-moi des exemples ★ · Non, montre-moi seulement les vignettes des styles · Non, choisis pour moi |
 
-- **Oui** : `python3 <studio>/scripts/exemples.py --type <face|sans-visage|demo|pub> --out exemples_vus` (plusieurs types : `--type pub,face` ; tous : sans `--type`). Envoie `galerie.html` (page autonome, vidéos incluses : on regarde, on touche « J'aime » / « Pas pour moi », puis « Copier mes choix »). Si la page ne s'ouvre pas, envoie les vidéos `<n>_<id>.mp4` une par une ; en dernier recours `planche.jpg` (5 images par exemple). La personne répond par exemple « J'aime 1 et 5, pas le 3 » ; sans outil de choix, un formulaire « Lesquels te plaisent ? 1 · 2 · 3… » suffit.
+- **Oui** : `python3 <studio>/scripts/exemples.py --type <face|sans-visage|demo|pub> --out exemples_vus` (plusieurs types : `--type pub,face` ; tous : sans `--type`). Tout reste léger pour s'ouvrir dans Claude, sur téléphone aussi :
+  1. envoie `planche.jpg` (une seule image, 5 vues par exemple, numérotées) ;
+  2. demande quelles vidéos elle veut voir en mouvement (ou envoie directement celles du type choisi, 2 à 4) et envoie-les **une par une** (`<n>_<id>.mp4`, moins de 2 Mo chacune) ;
+  3. fais choisir avec l'outil de questions à choix, **choix multiple** : « Lesquels te plaisent ? », une option par exemple (titres dans `choix.txt`, 4 options maximum par question, donc une question par type si besoin) ; sans cet outil : « Réponds avec les numéros qui te plaisent, par exemple : 1, 5 ».
+  N'envoie jamais une page HTML avec les vidéos dedans : trop lourde pour s'ouvrir dans Claude. `--page` ajoute une `galerie.html` légère qui lit les vidéos du dossier : seulement si la personne travaille sur ordinateur et ouvre le dossier entier.
 - Puis `python3 <studio>/scripts/exemples.py --choix 1,5` : scène du moteur, modèle de config et réglages des exemples aimés. Pars de ce style pour le guide des références (étape 4), adapté à sa marque et à son contenu ; ce qu'elle n'aime pas est à éviter. Si elle aime deux styles différents, demande lequel garder ou propose un mélange (A recommandé).
 - **Non** : ne montre rien de plus, passe aux 3 styles avec vignettes.
 - Le type « démo d'interface » n'a pas encore d'exemple dédié : le script montre les plus proches et le dit.
