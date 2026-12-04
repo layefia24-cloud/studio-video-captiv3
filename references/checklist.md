@@ -1,5 +1,9 @@
 # Checklist avant livraison
 
+**Tu as regardé toi-même la vidéo finale en entier (planche + passages douteux image par image), mesuré son son, et corrigé tout ce qui pouvait l'être, avant que la personne ne la voie.** Sinon, ne l'envoie pas. Vaut pour chaque version, retouches comprises.
+
+- [ ] Chaque point du récapitulatif validé (ce qu'elle aime, ce qu'elle ne veut pas) est respecté.
+
 ## Image
 - [ ] La 1re image bouge (mot qui claque, carte qui arrive, zoom) : pas d'image fixe.
 - [ ] Aucun texte coupé sur les bords, aucun mot sur le visage.
