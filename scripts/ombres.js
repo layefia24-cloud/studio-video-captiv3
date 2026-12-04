@@ -240,7 +240,11 @@ KIND.curve=(L,lt,sc)=>{const w=(L.w||820)*k,h=(L.h||440)*k,X=L._x-w/2,Y=L._y-h/2
  if(d>0){const N=60,pts=[];for(let i=0;i<=N*d;i++){const u=i/N;pts.push([px+pw*u,py+ph*(1-f(u))])}
   x.beginPath();x.moveTo(pts[0][0],py+ph);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts.at(-1)[0],py+ph);x.closePath();const g=x.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,col.replace('rgb','rgba').replace(')',',.22)'));g.addColorStop(1,col.replace('rgb','rgba').replace(')',',0)'));x.fillStyle=g;x.fill();
   x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=7*k;x.lineCap='round';x.lineJoin='round';x.stroke();
-  const q=pts.at(-1);x.beginPath();x.arc(q[0],q[1],13*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=6*k;x.stroke()}
+  const q=pts.at(-1);x.beginPath();x.arc(q[0],q[1],13*k,0,TAU);x.fillStyle='#fff';x.fill();x.lineWidth=6*k;x.stroke();
+  // value : la somme suit le bout de la courbe et change avec sa hauteur (min en bas, max en haut)
+  if(L.value){const V=L.value,st=V.step||1000,v=Math.round(((V.min||0)+((V.max??100)-(V.min||0))*f(Math.min(1,d)))/st)*st,
+   s=(V.prefix||'')+v.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' ')+(V.suffix??' F'),fs=(V.size||40),pw_=tw(s,fs,700)+40*k,
+   bx=Math.max(X+pw_/2+12*k,Math.min(X+w-pw_/2-12*k,q[0])),by=Math.max(Y+70*k,q[1]-64*k);pill(s,bx,by,{bg:col,size:fs})}}
  x.restore();if(L.mark&&d>0){const u=L.mark.u??.12,mx=px+pw*u,my=py+ph*(1-f(u)),me=back(rp(lt,L.mark.at??at+.9,(L.mark.at??at+.9)+.3));if(me>0&&(!L.to||m<.5)){x.save();x.translate(mx+90*k,my-10*k);x.scale(me,me);pill(L.mark.text||'2 s',0,0,{bg:L.col||P.red,size:28,icon:L.mark.icon||'clock'});x.restore()}}};
 // Easing : une balle traverse la piste en boucle (mode linear / easeout / easeinout) et laisse une traînée de points
 // régulièrement espacés dans le temps : leur écart montre la vitesse. Sous la piste, la courbe position/temps.
