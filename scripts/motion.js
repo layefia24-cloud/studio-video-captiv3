@@ -360,7 +360,7 @@ async function carousel(L,lt){const v=life(lt,L);if(!v)return;const cs=L.clips||
    {kind:"appli", x:.5, y:.5, w:.62, ratio:2.1, dp:360 (largeur de référence des écrans),
     ecrans:[{at:0, tr:"slide"|"up"|"fade"|"none", fond:"#fff", scroll:[[t,dy],…], els:[…]}, …],
     depuis: décalage (s) pour continuer la même maquette dans la scène suivante (avec in:"none"), avance: 1.1 (s d'anneau avant le tap),
-    taps:[[t, x, y, "Appuie ici"]]  (x, y en dp sur l'écran ; anneau qui pulse avant, doigt + onde au moment t)}
+    taps:[[t, x, y, "Appuie ici", "droite"|"gauche" (bulle à côté du doigt au lieu du dessus)]]  (x, y en dp sur l'écran ; anneau qui pulse avant, doigt + onde au moment t)}
    Éléments (coordonnées en dp, temps relatifs au début de l'écran, "at"/"anim":"fade"|"pop"|"rise") :
     rect {x,y,w,h,r,col,bord}, text {x,y,txt,s,w,col,al}, img {src,x,y,w,h,r}, icon {n,x,y,s,col},
     btn {x,y,w,h,txt,col,ink,s}, damier {x,y,w,h}, scan {photo,cut,x,y,w,h,a,b,col},
@@ -405,7 +405,7 @@ async function appli(L,lt){const v=life(lt,L);if(!v)return;const t=v.t+(L.depuis
    if(d<0){const a=eo(cl((d+AV)/.25));for(let r=0;r<2;r++){const ph_=((t*1.6+r*.5)%1);x.beginPath();x.arc(tx,ty,14+ph_*22,0,TAU);x.lineWidth=3;x.strokeStyle=rgba('#4f32fb',a*(1-ph_)*.9);x.stroke()}
     x.beginPath();x.arc(tx,ty,13,0,TAU);x.fillStyle=rgba('#ffffff',.55*a);x.fill();x.lineWidth=2.5;x.strokeStyle=rgba('#4f32fb',a);x.stroke()}
    else{const pr=eo(cl(d/.45));x.beginPath();x.arc(tx,ty,13*(1-.25*Math.sin(Math.PI*cl(d/.2))),0,TAU);x.fillStyle=rgba('#4f32fb',.55*(1-pr));x.fill();x.beginPath();x.arc(tx,ty,13+pr*34,0,TAU);x.lineWidth=3;x.strokeStyle=rgba('#4f32fb',.8*(1-pr));x.stroke()}
-   if(lab&&d<.3){const a=eo(cl((d+AV)/.3))*(1-cl((d-.1)/.2));x.font=fnt(800,16);const tw=x.measureText(lab).width+24,bx=Math.min(dp-tw-6,Math.max(6,tx-tw/2)),by=ty<90?ty+52:ty-52;x.globalAlpha*=a;x.beginPath();x.roundRect(bx,by-16,tw,32,16);x.fillStyle='#111114';x.fill();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(lab,bx+tw/2,by+.5)}
+   if(lab&&d<.3){const a=eo(cl((d+AV)/.3))*(1-cl((d-.1)/.2));x.font=fnt(800,16);const tw=x.measureText(lab).width+24,cote=tp[4],bx=cote=='droite'?tx+30:cote=='gauche'?tx-30-tw:Math.min(dp-tw-6,Math.max(6,tx-tw/2)),by=cote?ty:ty<90?ty+52:ty-52;x.globalAlpha*=a;x.beginPath();x.roundRect(bx,by-16,tw,32,16);x.fillStyle='#111114';x.fill();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(lab,bx+tw/2,by+.5)}
    x.restore()}
   x.restore()},'rise')}
 
