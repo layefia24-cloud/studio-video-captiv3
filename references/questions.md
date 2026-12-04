@@ -20,22 +20,25 @@ Si le brief ne le dit pas clairement, commence par cette question seule, puis ad
 
 Les couleurs du style s'adaptent toujours à la marque de la personne (logo, couleurs, ou image de sa vidéo) : demande-les (question 8 bis) et applique-les avec `palette.py` (`"ed"` pour l'éditorial crème, `"palette"` pour les autres styles).
 
-## Pas de vidéo de référence : montrer des exemples (si la personne le veut)
-Si la personne n'a pas de vidéo d'inspiration à fournir, pose cette question juste après le type de vidéo :
+## Bien se comprendre (le plus important)
+Le but : que la personne dise **exactement** ce qu'elle aime et ce qu'elle n'aime pas, et que tu ne fabriques rien sur une supposition.
+
+1. **Dès le premier message**, invite-la à envoyer du contenu d'inspiration, sans obligation : « N'hésite pas à m'envoyer des vidéos, captures ou liens qui t'inspirent : le kit peut recréer presque n'importe quelle vidéo d'animation, de motion design, de démo ou de tutoriel. » Si elle en envoie, regarde-les en entier et dis-lui ce que tu y vois (rythme, effets, couleurs, typo) avant de proposer quoi que ce soit (`references/remake.md`).
+2. **Ce qu'elle aime, ce qu'elle n'aime pas** : pose ces questions à choix (choix multiple), en plus de sa réponse libre si elle veut préciser.
 
 | # | Question | Choix (★ = recommandé) |
 |---|---|---|
-| R | Tu n'as pas de vidéo de référence : veux-tu voir des exemples de vidéos faites avec le kit ? | Oui, montre-moi des exemples ★ · Non, montre-moi seulement les vignettes des styles · Non, choisis pour moi |
+| G1 | Quel rythme te plaît ? | Dynamique, un changement chaque seconde ★ · Très rapide, coupes franches · Posé et élégant |
+| G2 | Qu'est-ce que tu aimes voir ? (plusieurs choix) | Gros titres animés · Cartes et interfaces qui apparaissent · Personnage ou mascotte · Chiffres et compteurs |
+| G3 | Qu'est-ce que tu ne veux surtout pas ? (plusieurs choix) | Trop de texte à l'écran · Trop d'effets qui fatiguent · Musique trop forte · Couleurs qui ne sont pas les miennes |
+| G4 | Une vidéo, un compte ou un détail que tu aimes particulièrement ? | J'envoie une inspiration ★ · Je décris avec mes mots · Rien de précis, propose-moi |
 
-- **Oui** : `python3 <studio>/scripts/exemples.py --type <face|sans-visage|demo|pub> --out exemples_vus` (plusieurs types : `--type pub,face` ; tous : sans `--type`). Tout reste léger pour s'ouvrir dans Claude, sur téléphone aussi :
-  1. envoie `planche.jpg` (une seule image, 5 vues par exemple, numérotées) ;
-  2. demande quelles vidéos elle veut voir en mouvement (ou envoie directement celles du type choisi, 2 à 4) et envoie-les **une par une** (`<n>_<id>.mp4`, moins de 2 Mo chacune) ;
-  3. fais choisir avec l'outil de questions à choix, **choix multiple** : « Lesquels te plaisent ? », une option par exemple (titres dans `choix.txt`, 4 options maximum par question, donc une question par type si besoin) ; sans cet outil : « Réponds avec les numéros qui te plaisent, par exemple : 1, 5 ».
-  N'envoie jamais une page HTML avec les vidéos dedans : trop lourde pour s'ouvrir dans Claude. `--page` ajoute une `galerie.html` légère qui lit les vidéos du dossier : seulement si la personne travaille sur ordinateur et ouvre le dossier entier.
-- Puis `python3 <studio>/scripts/exemples.py --choix 1,5` : scène du moteur, modèle de config et réglages des exemples aimés. Pars de ce style pour le guide des références (étape 4), adapté à sa marque et à son contenu ; ce qu'elle n'aime pas est à éviter. Si elle aime deux styles différents, demande lequel garder ou propose un mélange (A recommandé).
-- **Non** : ne montre rien de plus, passe aux 3 styles avec vignettes.
-- Le type « démo d'interface » n'a pas encore d'exemple dédié : le script montre les plus proches et le dit.
-- Pour ajouter un exemple : un aperçu 540x960 compressé dans `exemples/` (`<id>.mp4` + `<id>.jpg`) et une entrée dans `exemples/exemples.json`.
+   Si une réponse est vague (« un truc stylé », « comme d'habitude »), demande un exemple ou propose 2 ou 3 choix concrets avec les vignettes du look book.
+3. **Récapitulatif avant de fabriquer** (après toutes les questions, avant tout rendu) :
+   > Ce que j'ai compris : tu aimes … · tu ne veux pas … · la vidéo fera … s, au format …, avec … Tu valides ou tu corriges ?
+4. **Dans le même message**, dis-lui quoi faire à la livraison :
+   > Quand je t'envoie la vidéo, regarde-la en entier, puis dis-moi précisément ce qui te plaît et ce qui ne te plaît pas, avec le moment (« à 0:08, trop lent », « la fin, parfait »). Je corrige exactement ça.
+5. **À chaque retour**, reprends ses mots en liste (garder / changer), corrige seulement ça, et rappelle-lui de regarder la nouvelle version en entier.
 
 Après la réponse, propose **3 options de style adaptées** (la recommandée en premier, avec sa vignette), puis pose les autres questions de la banque.
 
