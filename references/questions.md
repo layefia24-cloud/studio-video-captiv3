@@ -20,6 +20,19 @@ Si le brief ne le dit pas clairement, commence par cette question seule, puis ad
 
 Les couleurs du style s'adaptent toujours à la marque de la personne (logo, couleurs, ou image de sa vidéo) : demande-les (question 8 bis) et applique-les avec `palette.py` (`"ed"` pour l'éditorial crème, `"palette"` pour les autres styles).
 
+## Pas de vidéo de référence : montrer des exemples (si la personne le veut)
+Si la personne n'a pas de vidéo d'inspiration à fournir, pose cette question juste après le type de vidéo :
+
+| # | Question | Choix (★ = recommandé) |
+|---|---|---|
+| R | Tu n'as pas de vidéo de référence : veux-tu voir des exemples de vidéos faites avec le kit ? | Oui, montre-moi des exemples ★ · Non, montre-moi seulement les vignettes des styles · Non, choisis pour moi |
+
+- **Oui** : `python3 <studio>/scripts/exemples.py --type <face|sans-visage|demo|pub> --out exemples_vus` (plusieurs types : `--type pub,face` ; tous : sans `--type`). Envoie `galerie.html` (page autonome, vidéos incluses : on regarde, on touche « J'aime » / « Pas pour moi », puis « Copier mes choix »). Si la page ne s'ouvre pas, envoie les vidéos `<n>_<id>.mp4` une par une ; en dernier recours `planche.jpg` (5 images par exemple). La personne répond par exemple « J'aime 1 et 5, pas le 3 » ; sans outil de choix, un formulaire « Lesquels te plaisent ? 1 · 2 · 3… » suffit.
+- Puis `python3 <studio>/scripts/exemples.py --choix 1,5` : scène du moteur, modèle de config et réglages des exemples aimés. Pars de ce style pour le guide des références (étape 4), adapté à sa marque et à son contenu ; ce qu'elle n'aime pas est à éviter. Si elle aime deux styles différents, demande lequel garder ou propose un mélange (A recommandé).
+- **Non** : ne montre rien de plus, passe aux 3 styles avec vignettes.
+- Le type « démo d'interface » n'a pas encore d'exemple dédié : le script montre les plus proches et le dit.
+- Pour ajouter un exemple : un aperçu 540x960 compressé dans `exemples/` (`<id>.mp4` + `<id>.jpg`) et une entrée dans `exemples/exemples.json`.
+
 Après la réponse, propose **3 options de style adaptées** (la recommandée en premier, avec sa vignette), puis pose les autres questions de la banque.
 
 ## Banque de questions (prends celles qui manquent, dans cet ordre)
