@@ -11,11 +11,12 @@ Usage :
   python3 exemples.py --out galerie                # tous les exemples
   python3 exemples.py --choix 1,5                  # fiche des exemples choisis : scène, modèle, documentation
 
-Produit dans --out :
-  - galerie.html : page autonome (vidéos incluses) avec « J'aime » / « Pas pour moi » par vidéo et un bouton « Copier mes choix » ;
-  - planche.jpg  : une ligne d'images par exemple, pour qui ne peut pas lire la page ou les vidéos ;
-  - les vidéos <n>_<id>.mp4, à envoyer une par une si l'outil le permet.
-Option --liens : la page lit les vidéos posées à côté d'elle au lieu de les inclure (page plus légère).
+Produit dans --out (tout reste léger pour s'ouvrir dans Claude, sur téléphone comme sur ordinateur) :
+  - planche.jpg : une ligne de 5 images par exemple, numérotée (une seule image, environ 0,5 Mo) : à envoyer en premier ;
+  - les vidéos <n>_<id>.mp4 (0,8 à 1,9 Mo chacune) : à envoyer une par une, seulement celles que la personne veut voir ;
+  - choix.txt : les titres numérotés, prêts pour la question à choix.
+Option --page : ajoute galerie.html, page légère (aperçus, « J'aime » / « Pas pour moi », « Copier mes choix ») qui lit
+les vidéos posées à côté d'elle : elle ne marche qu'ouverte depuis le dossier complet (ordinateur), pas envoyée seule.
 """
 import argparse, base64, html, io, json, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -115,7 +116,7 @@ button{font:inherit;font-size:14px;font-weight:600;border-radius:999px;border:1p
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .bar span{color:var(--mut);font-size:14px}.bar button{flex:0 0 auto;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:10px 18px}
 </style></head><body><main><h1>Exemples de vidéos</h1>
-<p class="lead">Regarde les exemples, touche « J'aime » sur ceux qui te plaisent (et « Pas pour moi » sur les autres), puis « Copier mes choix » et colle le résultat dans la conversation.</p>
+<p class="lead">Ouvre cette page depuis le dossier des exemples (les vidéos doivent être à côté). Regarde les exemples, touche « J'aime » sur ceux qui te plaisent (et « Pas pour moi » sur les autres), puis « Copier mes choix » et colle le résultat dans la conversation.</p>
 __NOTES__ __SECTIONS__</main>
 <div class="bar"><span id="res">Aucun choix pour l'instant</span><button id="cp">Copier mes choix</button></div>
 <script>
@@ -131,7 +132,7 @@ document.getElementById('cp').onclick=async()=>{const t=txt();if(!t){res.textCon
 </script></body></html>"""
 
 
-def page(exs, data, notes, out, liens):
+def page(exs, data, notes, out):
     par_type = {}
     for e in exs: par_type.setdefault(e['type'], []).append(e)
     sec = []
@@ -139,8 +140,7 @@ def page(exs, data, notes, out, liens):
         cartes = []
         for e in lst:
             nom = f"{e['n']}_{e['id']}.mp4"
-            if liens: src = nom
-            else: src = 'data:video/mp4;base64,' + base64.b64encode(open(os.path.join(EX, e['id'] + '.mp4'), 'rb').read()).decode()
+            src = nom
             poster = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(EX, e['id'] + '.jpg'), 'rb').read()).decode()
             cartes.append(f"""<div class="c" data-n="{e['n']}"><video controls playsinline preload="metadata" poster="{poster}" src="{src}"></video>
 <div class="b"><div class="t"><span class="n">{e['n']}.</span>{html.escape(e['titre'])}</div><div class="s">{html.escape(e['style'])}</div>
@@ -157,7 +157,7 @@ def main():
     ap.add_argument('--out', help='dossier de sortie')
     ap.add_argument('--liste', action='store_true')
     ap.add_argument('--choix', help='numéros choisis, ex. 1,5 : affiche la fiche de fabrication')
-    ap.add_argument('--liens', action='store_true', help='vidéos à côté de la page au lieu de les inclure')
+    ap.add_argument('--page', action='store_true', help='ajoute galerie.html (légère, lit les vidéos du dossier)')
     ap.add_argument('--sans-planche', action='store_true')
     a = ap.parse_args()
     data = charge()
@@ -178,10 +178,13 @@ def main():
         return
     os.makedirs(a.out, exist_ok=True)
     for e in exs: shutil.copy(os.path.join(EX, e['id'] + '.mp4'), os.path.join(a.out, f"{e['n']}_{e['id']}.mp4"))
-    page(exs, data, notes, a.out, a.liens)
+    if a.page: page(exs, data, notes, a.out)
     if not a.sans_planche: planche(exs, a.out)
+    with open(os.path.join(a.out, 'choix.txt'), 'w', encoding='utf-8') as f:
+        for x in notes: f.write(x + '\n')
+        for e in exs: f.write(f"{e['n']}. {e['titre']} ({data['types'][e['type']]}, rythme {e['rythme']}) : {e['style']}\n")
     for x in notes: print(x)
-    print(f"✓ {len(exs)} exemples : {a.out}/galerie.html" + ('' if a.sans_planche else f", {a.out}/planche.jpg") + ", vidéos <n>_<id>.mp4")
+    print(f"✓ {len(exs)} exemples dans {a.out} : " + ('' if a.sans_planche else 'planche.jpg, ') + 'vidéos <n>_<id>.mp4, choix.txt' + (', galerie.html' if a.page else ''))
 
 
 if __name__ == '__main__':
