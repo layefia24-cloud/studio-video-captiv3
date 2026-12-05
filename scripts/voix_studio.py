@@ -22,6 +22,8 @@ Exemples :
   python3 voix_studio.py --voix-pretes
   python3 voix_studio.py voix.txt --voix-prete captiv_femme_pub --sortie work/voix_ia.wav
   python3 voix_studio.py --texte "Savais-tu que..." --decrire "homme, voix grave et posée" --essai
+  python3 voix_studio.py --figer voix/essai_a.wav --nom homme_grave --genre homme --ton "grave, posé" --decrire "…"
+  python3 voix_studio.py --cloner ma_voix.ogg --nom ma_voix --genre femme --accord
 """
 import argparse, json, os, re, subprocess, sys, tempfile, urllib.request, urllib.error
 
@@ -104,6 +106,92 @@ def preparer_voix_prete(nom):
     return cible
 
 
+PHRASE_DEMO = 'Avec Studio Captive, tu crées des vidéos qui arrêtent le scroll, juste avec ton téléphone.'
+
+
+def preparer_reference(source, dest, maxi=20.0):
+    """Audio quelconque (wav, mp3, m4a, note vocale WhatsApp .ogg…) → wav mono propre, ≤ maxi s, coupé sur un silence."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', source, '-ac', '1', '-ar', '24000',
+                        '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+                               'silenceremove=start_periods=1:start_threshold=-45dB,areverse',
+                        '-f', 's16le', '-'], capture_output=True)
+    if r.returncode or not r.stdout:
+        sys.exit(f'Impossible de lire {source} : {r.stderr.decode("utf-8", "replace")[:300]}')
+    x = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
+    sr = 24000
+    if len(x) < 3 * sr:
+        sys.exit('Enregistrement trop court : il faut au moins 3 s de voix (idéal : 8 à 15 s, une seule personne, sans musique).')
+    if len(x) > maxi * sr:  # coupe au silence le plus proche avant maxi
+        fen = int(0.05 * sr)
+        lo, hi = int((maxi - 6) * sr), int(maxi * sr)
+        en = [float(np.sqrt(np.mean(x[i:i + fen] ** 2))) for i in range(lo, hi - fen, fen)]
+        x = x[:lo + fen * int(np.argmin(en)) + fen // 2]
+    pic = float(np.max(np.abs(x)))
+    if pic > 0:
+        x = x * (0.89 / pic)
+    import wave
+    with wave.open(dest, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+    return len(x) / sr
+
+
+def transcrire(wav, langue):
+    import numpy as np
+    from faster_whisper import WhisperModel
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
+                       capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
+    segs, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(x, language=langue, beam_size=5)
+    return ' '.join(sg.text.strip() for sg in segs).strip()
+
+
+def ajouter_voix_prete(a, clone):
+    nom = re.sub(r'[^a-z0-9_]+', '_', (a.nom or '').lower()).strip('_')
+    if not nom:
+        sys.exit('Donne un nom à la voix : --nom ma_voix')
+    if clone and not a.accord:
+        sys.exit('Cloner une voix : seulement TA voix, ou une voix dont tu as l\'accord écrit.\n'
+                 'Relance avec --accord pour confirmer.')
+    f = os.path.join(DOSSIER_PRETES, 'voix.json')
+    fiche = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    if nom in fiche and not a.remplacer:
+        sys.exit(f'La voix prête « {nom} » existe déjà. Choisis un autre --nom, ou ajoute --remplacer.')
+    os.makedirs(DOSSIER_PRETES, exist_ok=True)
+    ref = os.path.join(DOSSIER_PRETES, nom + '.wav')
+    d = preparer_reference(a.cloner or a.figer, ref)
+    print(f'Référence : {ref} ({d:.1f} s). Transcription…', file=sys.stderr)
+    texte_ref = a.texte_ref or transcrire(ref, a.langue)
+    if not texte_ref:
+        sys.exit('Aucune parole reconnue dans l\'enregistrement.')
+    nom_vs = 'Kit ' + nom.replace('_', ' ')
+    entree = {'nom_voicestudio': nom_vs, 'genre': a.genre or '', 'ton': a.ton or '', 'langue': a.langue,
+              'reference': nom + '.wav', 'texte_reference': texte_ref}
+    if clone:
+        entree['clone'] = 'voix réelle, utilisée avec accord'
+    if a.decrire:
+        entree['description'] = a.decrire
+    fiche[nom] = entree
+    json.dump(fiche, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    open(f, 'a').write('\n')
+    if a.remplacer:
+        for e in voix_enregistrees():
+            if e.get('name') == nom_vs:
+                req = urllib.request.Request(URL + '/profiles/' + e['voice_id'], method='DELETE')
+                urllib.request.urlopen(req, timeout=30).read()
+    print(f'Texte reconnu : « {texte_ref} »', file=sys.stderr)
+    return nom
+
+
+def crie(wav):
+    """True si voix_cri.py trouve une zone criée, False sinon, None s'il ne peut pas juger."""
+    r = subprocess.run([sys.executable, os.path.join(KIT, 'scripts', 'voix_cri.py'), wav], capture_output=True, text=True)
+    if 'aucune zone criée' in r.stdout:
+        return False
+    return True if r.returncode == 0 and r.stdout.strip() else None
+
+
 def prononciation(texte, genre=None):
     f = os.path.join(KIT, 'voix-pretes', 'prononciation.json')
     if os.path.exists(f):
@@ -149,6 +237,14 @@ def main():
     ap.add_argument('--voix', default='default', help='nom ou identifiant d\'une voix enregistrée dans VoiceStudio')
     ap.add_argument('--voix-prete', help='voix prête du kit (voix-pretes/voicestudio/voix.json), même voix à chaque fois')
     ap.add_argument('--voix-pretes', action='store_true', help='liste les voix prêtes du kit')
+    ap.add_argument('--cloner', metavar='ENREGISTREMENT', help='ajoute une voix prête à partir d\'un enregistrement réel (avec --nom et --accord)')
+    ap.add_argument('--figer', metavar='ESSAI', help='ajoute un essai --decrire réussi aux voix prêtes (avec --nom)')
+    ap.add_argument('--nom', help='nom de la voix prête à créer (--cloner, --figer)')
+    ap.add_argument('--genre', choices=['femme', 'homme'], help='pour --cloner/--figer (prononciations)')
+    ap.add_argument('--ton', help='pour --cloner/--figer : « dynamique, souriant »…')
+    ap.add_argument('--texte-ref', help='texte exact dit dans l\'enregistrement (sinon transcrit automatiquement)')
+    ap.add_argument('--accord', action='store_true', help='je confirme : c\'est ma voix, ou j\'ai l\'accord écrit de la personne')
+    ap.add_argument('--remplacer', action='store_true', help='remplace une voix prête du même nom')
     ap.add_argument('--decrire', help='crée la voix à partir d\'une description (VoxCPM2 seulement)')
     ap.add_argument('--style', help='consigne de ton : « enthousiaste », « calme et posé »…')
     ap.add_argument('--langue', default='fr')
@@ -156,6 +252,7 @@ def main():
     ap.add_argument('--seed', type=int, default=None, help='rapproche les essais, sans garantir la même voix (VoxCPM2 varie) : pour une voix fixe, --voix-prete ou --voix')
     ap.add_argument('--essai', action='store_true', help='seulement la première phrase, pour écouter vite')
     ap.add_argument('--max', type=int, default=600, help='caractères par morceau pour un long texte')
+    ap.add_argument('--essais-cri', type=int, default=3, help='régénère un morceau qui crie, jusqu\'à N fois (1 = jamais)')
     ap.add_argument('--sante', action='store_true', help='vérifie que VoiceStudio tourne')
     ap.add_argument('--liste-voix', action='store_true', help='voix enregistrées dans VoiceStudio')
     a = ap.parse_args()
@@ -173,7 +270,14 @@ def main():
             print(f"{v.get('voice_id')}\t{v.get('name')}\t{v.get('language') or ''}\t{v.get('type') or ''}")
         return
 
-    if a.texte:
+    if a.cloner or a.figer:
+        nom = ajouter_voix_prete(a, clone=bool(a.cloner))
+        a.voix_prete, a.decrire, a.seed = nom, None, None
+        texte = a.texte or PHRASE_DEMO
+        if a.sortie == ap.get_default('sortie'):
+            a.sortie = os.path.join(DOSSIER_PRETES, nom + '.mp3')
+        print('Échantillon de la nouvelle voix…', file=sys.stderr)
+    elif a.texte:
         texte = a.texte
     elif a.fichier:
         texte = open(a.fichier, encoding='utf-8').read()
@@ -214,26 +318,33 @@ def main():
         if a.seed is not None:
             req['seed'] = a.seed
         print(f'[{k}/{len(parts)}] {p[:70]}{"…" if len(p) > 70 else ""}', file=sys.stderr)
-        corps, ctype = appel('/v1/audio/speech', json.dumps(req).encode('utf-8'))
-        if not corps.startswith(b'RIFF'):
-            sys.exit(f'Réponse inattendue ({ctype}) : {corps[:300]!r}')
         f = os.path.join(tmp, f'{k:03d}.wav')
-        open(f, 'wb').write(corps)
+        for essai in range(1, a.essais_cri + 1):
+            corps, ctype = appel('/v1/audio/speech', json.dumps(req).encode('utf-8'))
+            if not corps.startswith(b'RIFF'):
+                sys.exit(f'Réponse inattendue ({ctype}) : {corps[:300]!r}')
+            open(f, 'wb').write(corps)
+            if crie(f) is False:
+                break
+            if essai < a.essais_cri:
+                print(f'   voix trop forte par endroits : je régénère ce morceau ({essai + 1}/{a.essais_cri})', file=sys.stderr)
+            else:
+                print('   ⚠ ce morceau crie encore un peu : écoute-le, ou relance.', file=sys.stderr)
         fichiers.append(f)
 
+    mp3 = ['-b:a', '128k'] if a.sortie.lower().endswith('.mp3') else []
     if len(fichiers) == 1:
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fichiers[0], a.sortie], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fichiers[0], *mp3, a.sortie], check=True)
     else:
         liste = os.path.join(tmp, 'liste.txt')
         with open(liste, 'w') as L:
             for f in fichiers:
                 L.write(f"file '{f}'\n")
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, a.sortie], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, *mp3, a.sortie], check=True)
     d = duree(a.sortie)
     if d <= 0:
         sys.exit('Le fichier produit ne se lit pas : vérifie le journal de VoiceStudio.')
-    print(f'Voix off : {a.sortie} ({d:.1f} s, moteur {a.moteur}). '
-          f'Vérifie qu\'elle ne crie pas : python3 {KIT}/scripts/voix_cri.py {a.sortie}')
+    print(f'Voix off : {a.sortie} ({d:.1f} s, moteur {a.moteur}). Contrôle « cri » fait morceau par morceau.')
 
 
 if __name__ == '__main__':
