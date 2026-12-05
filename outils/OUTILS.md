@@ -40,3 +40,15 @@ python3 scripts/pinterest.py https://pin.it/xxxx https://www.pinterest.com/compt
 Réseau : la session doit joindre `www.pinterest.com`, `pinterest.com`, `fr.pinterest.com`, `pin.it`, `i.pinimg.com` et `v1.pinimg.com` (à ajouter aux hôtes autorisés de l'environnement).
 
 Droits : ces contenus appartiennent à leurs créateurs. Sers-t'en comme illustration de travail, maquette ou inspiration ; pour une vidéo publiée ou vendue à un client, garde la source (`sources.json`) et préfère les contenus dont l'auteur est d'accord ou qui ont une licence claire.
+
+## Ajouté : voir et découper les illustrations (pour l'équipe d'agents)
+- `scripts/planche.py` : transforme un dossier de vidéos et d'images en planches lisibles par Claude (`index.jpg`, une planche par vidéo avec une image par seconde, minutage, changements de plan marqués en rouge) et `candidats.json` (netteté, mouvement, passages exploitables).
+  ```bash
+  python3 scripts/planche.py illus/s03 --pas 1                 # planches du plan s03
+  python3 scripts/planche.py clip.mp4 --pas 0.25 --out zoom    # regarder une seconde de près
+  ```
+- `scripts/extrait.py` : découpe les passages choisis (`selection.json` : fichier, de, a, focus, vitesse, zoom) au format final, recadrés autour du point choisi, puis refait des planches de vérification.
+  ```bash
+  python3 scripts/extrait.py illus/selection.json --format 9:16 --out illus/plans
+  ```
+Le mode d'emploi complet (rôles, fichiers échangés, charte qualité) est dans `agents/README.md`.
