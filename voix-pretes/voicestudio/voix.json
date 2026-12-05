@@ -1,0 +1,21 @@
+{
+  "_mode_d_emploi": "Voix prêtes pour VoiceStudio (moteur VoxCPM2, Apache-2.0, permis pour une pub). Chaque voix = un court enregistrement de référence (.wav) créé par VoxCPM2 à partir d'une description, et son texte. voix_studio.py --voix-prete <nom> l'enregistre dans VoiceStudio si besoin, puis s'en sert : la voix reste la même d'une vidéo à l'autre. Le .mp3 est un échantillon à écouter.",
+  "captiv_femme_pub": {
+    "nom_voicestudio": "Captiv femme pub",
+    "genre": "femme",
+    "ton": "publicitaire, dynamique, souriant",
+    "langue": "fr",
+    "reference": "captiv_femme_pub.wav",
+    "texte_reference": "Savais-tu que tu peux créer des vidéos captivantes, juste avec ton téléphone ?",
+    "description": "jeune femme africaine, voix chaleureuse et souriante, ton publicitaire, débit dynamique"
+  },
+  "captiv_femme_posee": {
+    "nom_voicestudio": "Captiv femme posee",
+    "genre": "femme",
+    "ton": "posé, naturel, confiant",
+    "langue": "fr",
+    "reference": "captiv_femme_posee.wav",
+    "texte_reference": "Avec Studio Captive, tu apprends à créer tous ces styles de vidéos depuis ton téléphone.",
+    "description": "jeune femme africaine, voix chaleureuse et posée, ton naturel et confiant"
+  }
+}
