@@ -7,6 +7,7 @@
 set -euo pipefail
 VERSION="${VOICESTUDIO_VERSION:-v0.5.9-beta.12}"
 DIR="${VOICESTUDIO_DIR:-$HOME/voicestudio}"
+ICI="$(cd "$(dirname "$0")" && pwd)"
 
 for outil in git bun uv ffmpeg; do
   command -v "$outil" >/dev/null || { echo "Il manque « $outil ». bun : npm i -g bun · uv : pip install uv · ffmpeg : apt/brew install ffmpeg"; exit 1; }
@@ -27,5 +28,5 @@ echo "▸ Moteur VoxCPM2 (licence Apache-2.0 : usage commercial permis, françai
 uv pip install --python .venv "voxcpm>=2.0.3"
 
 echo
-echo "✓ Installé. Démarre-le avec : bash $(cd "$(dirname "$0")" && pwd)/demarrer.sh"
+echo "✓ Installé. Démarre-le avec : bash $ICI/demarrer.sh"
 echo "  La première voix télécharge le modèle VoxCPM2 (plusieurs Go) depuis Hugging Face."

@@ -28,7 +28,7 @@ bash <studio>/outils/voicestudio/installer.sh     # une fois : git, bun, uv et f
 bash <studio>/outils/voicestudio/demarrer.sh &    # à chaque session
 python3 <studio>/scripts/voix_studio.py --sante    # doit répondre {"status": "ok" …}
 ```
-L'installation prend plusieurs Go (PyTorch). La première voix télécharge le modèle VoxCPM2 (plusieurs Go) depuis Hugging Face. Sans carte graphique, ça marche mais c'est lent : compte quelques minutes pour 30 s de voix.
+L'installation prend plusieurs Go (PyTorch). La première voix télécharge le modèle VoxCPM2 (plusieurs Go) depuis Hugging Face. Sans carte graphique, ça marche mais c'est lent : environ 7 s de calcul par seconde de voix (mesuré : 30 s pour une phrase de 4,5 s), soit 3 à 4 min pour 30 s de voix.
 
 Dans une session Claude en ligne, le réseau doit laisser passer `download.pytorch.org`, `download-r2.pytorch.org` et Hugging Face.
 
