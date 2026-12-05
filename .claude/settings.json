@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash outils/voicestudio/installer.sh)",
+      "Bash(bash outils/voicestudio/installer.sh:*)",
+      "Bash(bash outils/voicestudio/demarrer.sh)",
+      "Bash(bash outils/voicestudio/demarrer.sh:*)",
+      "Bash(python3 scripts/voix_studio.py:*)"
+    ]
+  }
+}
