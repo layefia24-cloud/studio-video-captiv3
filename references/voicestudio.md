@@ -32,20 +32,31 @@ L'installation prend plusieurs Go (PyTorch). La première voix télécharge le m
 
 Dans une session Claude en ligne, le réseau doit laisser passer `download.pytorch.org`, `download-r2.pytorch.org` et Hugging Face.
 
-## Créer une voix off
+## Voix prêtes du kit (le plus simple)
+
+Deux voix de femme déjà choisies, rangées dans `voix-pretes/voicestudio/` (référence `.wav`, échantillon `.mp3` à écouter, fiche `voix.json`) :
+
+| Nom | Ton |
+|---|---|
+| `captiv_femme_pub` | publicitaire, dynamique, souriant |
+| `captiv_femme_posee` | posé, naturel, confiant |
+
+```bash
+python3 <studio>/scripts/voix_studio.py --voix-pretes                       # la liste
+python3 <studio>/scripts/voix_studio.py voix.txt --voix-prete captiv_femme_pub --sortie work/voix_ia.wav
+```
+La première fois, le script enregistre la voix dans VoiceStudio à partir de sa référence, puis s'en sert : c'est la même voix d'une vidéo à l'autre, et d'une installation à l'autre.
+
+## Créer une nouvelle voix
 
 1. **Trouver la voix** : fais 2 ou 3 essais sur la première phrase avec des descriptions différentes, envoie-les, fais choisir.
    ```bash
-   python3 <studio>/scripts/voix_studio.py voix.txt --essai --seed 7 --sortie voix/essai_a.wav \
+   python3 <studio>/scripts/voix_studio.py voix.txt --essai --sortie voix/essai_a.wav \
      --decrire "jeune femme africaine, voix chaleureuse et souriante, ton publicitaire, débit dynamique"
    ```
-   La description s'écrit en anglais ou en français ; précise âge, genre, timbre, émotion, débit. Garde le même `--seed` : même description + même seed = même voix.
-2. **Toute la voix off** : même description, même seed.
-   ```bash
-   python3 <studio>/scripts/voix_studio.py voix.txt --seed 7 --decrire "…" --sortie work/voix_ia.wav
-   ```
-   Un long texte est découpé en morceaux de phrases entières, puis recollé.
-3. **Garder la voix pour toutes les vidéos** : dans VoiceStudio, enregistre l'essai choisi comme voix (Voice Clone → Add a new voice, avec `voix/essai_a.wav`), puis `--voix "Nom de la voix"`. `--liste-voix` affiche les voix enregistrées.
+   La description s'écrit en anglais ou en français ; précise âge, genre, timbre, émotion, débit. **Attention : relancer la même description, même avec le même `--seed`, donne une voix un peu différente** (VoxCPM2 n'est pas reproductible). L'essai choisi est donc LA voix : garde son fichier.
+2. **Figer la voix** : ajoute l'essai choisi aux voix prêtes. Copie-le dans `voix-pretes/voicestudio/<nom>.wav` et ajoute une entrée dans `voix.json` (nom, genre, ton, référence, **texte exact dit dans l'essai**, description). Ensuite `--voix-prete <nom>`. (Autre façon : dans l'application, Voice Clone → Add a new voice, puis `--voix "Nom"` ; `--liste-voix` affiche les voix enregistrées.)
+3. **Toute la voix off** avec cette voix : `--voix-prete <nom>`. Un long texte est découpé en phrases entières puis recollé, sans changer de voix.
 4. **Contrôle** : `python3 <studio>/scripts/voix_cri.py work/voix_ia.wav` (la voix ne doit pas crier), puis la suite habituelle (`prepare.py work/voix_ia.wav --audio-only --words`).
 
 Options utiles : `--style "calme et posé"` (consigne de ton), `--vitesse 1.1`, `--langue fr`. Les mots mal dits se corrigent dans `voix-pretes/prononciation.json`, comme pour `tts.py`.

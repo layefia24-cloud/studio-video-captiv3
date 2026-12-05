@@ -19,6 +19,8 @@ Exemples :
   python3 voix_studio.py --liste-voix
   python3 voix_studio.py voix.txt --decrire "jeune femme, voix chaleureuse et souriante, ton publicitaire" --seed 7
   python3 voix_studio.py voix.txt --voix "Ma voix" --sortie work/voix_ia.wav
+  python3 voix_studio.py --voix-pretes
+  python3 voix_studio.py voix.txt --voix-prete captiv_femme_pub --sortie work/voix_ia.wav
   python3 voix_studio.py --texte "Savais-tu que..." --decrire "homme, voix grave et posée" --essai
 """
 import argparse, json, os, re, subprocess, sys, tempfile, urllib.request, urllib.error
@@ -47,14 +49,69 @@ def appel(chemin, data=None, timeout=900):
                  'ou donne son adresse avec VOICESTUDIO_URL.')
 
 
-def prononciation(texte):
+DOSSIER_PRETES = os.path.join(KIT, 'voix-pretes', 'voicestudio')
+
+
+def voix_pretes():
+    f = os.path.join(DOSSIER_PRETES, 'voix.json')
+    if not os.path.exists(f):
+        return {}
+    return {k: v for k, v in json.load(open(f, encoding='utf-8')).items() if not k.startswith('_')}
+
+
+def voix_enregistrees():
+    corps, _ = appel('/v1/audio/voices', timeout=30)
+    d = json.loads(corps)
+    return [v for v in d.get('voices', d if isinstance(d, list) else []) if v.get('type') != 'openai_alias']
+
+
+def envoyer_profil(champs, fichier):
+    """POST /profiles en multipart (sans bibliothèque externe)."""
+    lim = '----voixstudio' + os.urandom(8).hex()
+    corps = b''
+    for k, v in champs.items():
+        corps += (f'--{lim}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n').encode('utf-8')
+    corps += (f'--{lim}\r\nContent-Disposition: form-data; name="ref_audio"; '
+              f'filename="{os.path.basename(fichier)}"\r\nContent-Type: audio/wav\r\n\r\n').encode('utf-8')
+    corps += open(fichier, 'rb').read() + f'\r\n--{lim}--\r\n'.encode('utf-8')
+    req = urllib.request.Request(URL + '/profiles', data=corps, method='POST')
+    req.add_header('Content-Type', 'multipart/form-data; boundary=' + lim)
+    tok = os.environ.get('VOICESTUDIO_TOKEN')
+    if tok:
+        req.add_header('Authorization', 'Bearer ' + tok)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        sys.exit(f'VoiceStudio a refusé la voix prête ({e.code}) : {e.read().decode("utf-8", "replace")[:500]}')
+    except urllib.error.URLError as e:
+        sys.exit(f'VoiceStudio ne répond pas à {URL} ({e.reason}). Lance outils/voicestudio/demarrer.sh.')
+
+
+def preparer_voix_prete(nom):
+    """Enregistre la voix prête dans VoiceStudio si elle n'y est pas encore ; renvoie son nom."""
+    pretes = voix_pretes()
+    if nom not in pretes:
+        sys.exit(f'Voix prête inconnue : {nom}. Disponibles : {", ".join(pretes) or "aucune"}')
+    v = pretes[nom]
+    cible = v['nom_voicestudio']
+    for e in voix_enregistrees():
+        if cible in (e.get('name'), e.get('voice_id')):
+            return cible
+    print(f'Enregistrement de la voix prête « {cible} » dans VoiceStudio…', file=sys.stderr)
+    envoyer_profil({'name': cible, 'ref_text': v['texte_reference'], 'language': v.get('langue', 'fr'),
+                    'engine': 'voxcpm2'}, os.path.join(DOSSIER_PRETES, v['reference']))
+    return cible
+
+
+def prononciation(texte, genre=None):
     f = os.path.join(KIT, 'voix-pretes', 'prononciation.json')
     if os.path.exists(f):
         for mot, dit in json.load(open(f, encoding='utf-8')).items():
             if mot.startswith('_'):
                 continue
-            if isinstance(dit, dict):  # {"femme": …, "homme": …} : on ne connaît pas le genre de la voix
-                dit = dit.get('femme') or dit.get('homme') or mot
+            if isinstance(dit, dict):  # {"femme": …, "homme": …}
+                dit = (genre and dit.get(genre)) or dit.get('femme') or dit.get('homme') or mot
             texte = re.sub(r'(?<!\w)' + re.escape(mot) + r'(?!\w)', dit, texte)
     return texte
 
@@ -90,11 +147,13 @@ def main():
     ap.add_argument('--sortie', default='work/voix_ia.wav')
     ap.add_argument('--moteur', default='voxcpm2', help='voxcpm2 (défaut, Apache-2.0), moss-tts-nano, kittentts… ou omnivoice (non commercial)')
     ap.add_argument('--voix', default='default', help='nom ou identifiant d\'une voix enregistrée dans VoiceStudio')
+    ap.add_argument('--voix-prete', help='voix prête du kit (voix-pretes/voicestudio/voix.json), même voix à chaque fois')
+    ap.add_argument('--voix-pretes', action='store_true', help='liste les voix prêtes du kit')
     ap.add_argument('--decrire', help='crée la voix à partir d\'une description (VoxCPM2 seulement)')
     ap.add_argument('--style', help='consigne de ton : « enthousiaste », « calme et posé »…')
     ap.add_argument('--langue', default='fr')
     ap.add_argument('--vitesse', type=float, default=1.0)
-    ap.add_argument('--seed', type=int, default=None, help='même nombre = même voix d\'une fois sur l\'autre')
+    ap.add_argument('--seed', type=int, default=None, help='rapproche les essais, sans garantir la même voix (VoxCPM2 varie) : pour une voix fixe, --voix-prete ou --voix')
     ap.add_argument('--essai', action='store_true', help='seulement la première phrase, pour écouter vite')
     ap.add_argument('--max', type=int, default=600, help='caractères par morceau pour un long texte')
     ap.add_argument('--sante', action='store_true', help='vérifie que VoiceStudio tourne')
@@ -105,12 +164,12 @@ def main():
         corps, _ = appel('/health', timeout=15)
         print(corps.decode('utf-8', 'replace'))
         return
+    if a.voix_pretes:
+        for k, v in voix_pretes().items():
+            print(f"{k}\t{v.get('genre', '')}\t{v.get('ton', '')}\t(écouter : voix-pretes/voicestudio/{k}.mp3)")
+        return
     if a.liste_voix:
-        corps, _ = appel('/v1/audio/voices', timeout=30)
-        d = json.loads(corps)
-        for v in d.get('voices', d if isinstance(d, list) else []):
-            if v.get('type') == 'openai_alias':
-                continue
+        for v in voix_enregistrees():
             print(f"{v.get('voice_id')}\t{v.get('name')}\t{v.get('language') or ''}\t{v.get('type') or ''}")
         return
 
@@ -120,7 +179,14 @@ def main():
         texte = open(a.fichier, encoding='utf-8').read()
     else:
         ap.error('donne un fichier texte ou --texte')
-    texte = prononciation(' '.join(texte.split()))
+    genre = None
+    if a.voix_prete:
+        if a.decrire:
+            ap.error('--voix-prete et --decrire ne vont pas ensemble')
+        genre = voix_pretes().get(a.voix_prete, {}).get('genre')
+        a.voix = preparer_voix_prete(a.voix_prete)
+        a.moteur = 'voxcpm2'
+    texte = prononciation(' '.join(texte.split()), genre)
     if a.moteur.lower() in NON_COMMERCIAL:
         print(f'⚠ Le moteur « {a.moteur} » a des poids sous licence NON COMMERCIALE : '
               'pas pour une pub ni une vidéo qui vend. Utilise voxcpm2.', file=sys.stderr)
@@ -132,8 +198,8 @@ def main():
         parts = morceaux(parts[0], 1)[:1]
     if len(parts) > 1 and a.decrire and a.seed is None:
         a.seed = 7
-        print('Texte en plusieurs morceaux : --seed 7 pour garder la même voix partout. '
-              'Pour une voix vraiment stable, enregistre-la dans VoiceStudio et utilise --voix.', file=sys.stderr)
+        print('⚠ Texte en plusieurs morceaux avec --decrire : la voix peut changer d\'un morceau à l\'autre. '
+              'Pour une voix stable, utilise --voix-prete ou une voix enregistrée (--voix).', file=sys.stderr)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.sortie)), exist_ok=True)
     tmp = tempfile.mkdtemp(prefix='voix_studio_')
