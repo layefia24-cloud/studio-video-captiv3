@@ -17,5 +17,59 @@
     "reference": "captiv_femme_posee.wav",
     "texte_reference": "Avec Studio Captive, tu apprends à créer tous ces styles de vidéos depuis ton téléphone.",
     "description": "jeune femme africaine, voix chaleureuse et posée, ton naturel et confiant"
+  },
+  "femme_douce": {
+    "nom_voicestudio": "Kit femme douce",
+    "genre": "femme",
+    "ton": "doux, intime, confidence (témoignage)",
+    "langue": "fr",
+    "reference": "femme_douce.wav",
+    "texte_reference": "J'ai longtemps cru que je n'y arriverai pas et puis j'ai essayé.",
+    "description": "femme africaine, voix douce et intime, ton de confidence sincère, débit lent"
+  },
+  "femme_formatrice": {
+    "nom_voicestudio": "Kit femme formatrice",
+    "genre": "femme",
+    "ton": "net, assuré, formatrice (tutos, modules)",
+    "langue": "fr",
+    "reference": "femme_formatrice.wav",
+    "texte_reference": "Dans ce module, tu vas apprendre à écrire une accroche qui retient l'attention.",
+    "description": "An adult African woman with a clear, assured voice, professional trainer tone, calm and measured pace"
+  },
+  "homme_pub": {
+    "nom_voicestudio": "Kit homme pub",
+    "genre": "homme",
+    "ton": "chaleureux, énergique, publicitaire",
+    "langue": "fr",
+    "reference": "homme_pub.wav",
+    "texte_reference": "Si tu veux des vidéos qui donnent envie d'acheter, alors regarde bien ce qui suit.",
+    "description": "A young African man with a warm, medium-low male voice, energetic and smiling, radio advertising tone, steady moderate pace"
+  },
+  "homme_grave": {
+    "nom_voicestudio": "Kit homme grave",
+    "genre": "homme",
+    "ton": "grave, calme, narrateur",
+    "langue": "fr",
+    "reference": "homme_grave.wav",
+    "texte_reference": "Chaque jour des milliers de vidéos passent sans que personne ne s'arrête.",
+    "description": "A middle-aged African man with a deep, low, calm male voice, soft-spoken storyteller, slow relaxed pace"
+  },
+  "homme_decontracte": {
+    "nom_voicestudio": "Kit homme decontracte",
+    "genre": "homme",
+    "ton": "décontracté, amical, comme entre amis",
+    "langue": "fr",
+    "reference": "homme_decontracte.wav",
+    "texte_reference": "Franchement, faire une belle vidéo avec ton téléphone, c'est plus simple que tu crois.",
+    "description": "A young African man with a relaxed, friendly male voice, casual tone like talking to a friend, natural pace"
+  },
+  "femme_energique": {
+    "nom_voicestudio": "Kit femme energique",
+    "genre": "femme",
+    "ton": "pétillant, enthousiaste",
+    "langue": "fr",
+    "reference": "femme_energique.wav",
+    "texte_reference": "Je reviens sur le pas tout de suite, j'ai quelque chose d'incroyable à te montrer aujourd'hui.",
+    "description": "jeune femme africaine, voix pétillante et enthousiaste, ton joyeux, débit vif"
   }
 }
