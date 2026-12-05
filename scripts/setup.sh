@@ -30,4 +30,7 @@ if [ "$1" != "--sans-voix" ]; then
   pip install -q omnivoice soundfile --break-system-packages >/dev/null 2>&1 || pip install -q omnivoice soundfile >/dev/null 2>&1
   python3 -c "import omnivoice" 2>/dev/null && ok "voix IA français + wolof (OmniVoice ; modèle ~3,1 Go téléchargé au premier usage depuis huggingface.co)" || ko "voix IA non installée (la vidéo reste possible avec ta propre voix)"
 fi
+# 6. Illustrations Pinterest (gallery-dl + yt-dlp)
+pip install -q gallery-dl yt-dlp --break-system-packages >/dev/null 2>&1 || pip install -q gallery-dl yt-dlp >/dev/null 2>&1
+command -v gallery-dl >/dev/null 2>&1 && ok "illustrations Pinterest (scripts/pinterest.py)" || ko "outil Pinterest non installé (pip install gallery-dl yt-dlp)"
 echo "Studio prêt."

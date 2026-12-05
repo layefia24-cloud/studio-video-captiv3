@@ -28,3 +28,15 @@ Service payant en ligne, avec compte : télécharger des vidéos, auditer un com
 Copie de github.com/emilkowalski/skills (version dans `emil-skills/VERSION`), licence dans `emil-skills/LICENSE`. Ce sont des règles de goût pour les interfaces et le mouvement, écrites par un designer de Vercel et Linear : `apple-design` (matières, profondeur, ombres), `emil-design-eng`, `animate`, `choreograph` (ordre et décalages d'un groupe d'éléments), `review-animations`, `animation-vocabulary`, etc.
 
 Dans le studio, elles servent au **rendu premium à ombres** : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`), qui applique ces règles à la vidéo — ombres en plusieurs couches très transparentes plutôt qu'une bordure, entrées en ease-out, une seule entrée par carte, décalages inégaux, sorties courtes et simultanées, surfaces qui se matérialisent (flou, échelle et opacité ensemble). Pour concevoir une nouvelle carte ou juger une animation, lis le `SKILL.md` du skill concerné dans `outils/emil-skills/skills/`. Sur ordinateur avec Claude Code, on peut aussi les installer tels quels : `npx skills@latest add emilkowalski/skills`.
+
+## Ajouté : Pinterest (illustrations vidéo et image)
+Script `scripts/pinterest.py`, qui s'appuie sur gallery-dl et yt-dlp (licences libres, installés par `setup.sh` ou au premier usage). Il récupère les vidéos et images d'une épingle (lien long ou `pin.it`), d'un tableau ou d'une recherche par mots-clés, convertit les vidéos en .mp4 et écrit `sources.json` (épingle, auteur, titre, site d'origine) à côté des fichiers.
+
+```bash
+python3 scripts/pinterest.py --cherche "boutique de sacs" --videos --max 10 --out illus   # vidéos d'une recherche
+python3 scripts/pinterest.py https://pin.it/xxxx https://www.pinterest.com/compte/tableau/ --images --out illus
+```
+
+Réseau : la session doit joindre `www.pinterest.com`, `pinterest.com`, `fr.pinterest.com`, `pin.it`, `i.pinimg.com` et `v1.pinimg.com` (à ajouter aux hôtes autorisés de l'environnement).
+
+Droits : ces contenus appartiennent à leurs créateurs. Sers-t'en comme illustration de travail, maquette ou inspiration ; pour une vidéo publiée ou vendue à un client, garde la source (`sources.json`) et préfère les contenus dont l'auteur est d'accord ou qui ont une licence claire.
