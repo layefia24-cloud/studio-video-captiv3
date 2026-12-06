@@ -1,0 +1,311 @@
+{
+ "numero": "02",
+ "titre": "Installe ton studio et fais-le travailler pour toi",
+ "source": "enregistrements/m02.mp4",
+ "transcription": "travail/tr_m02.json",
+ "vitesse": 1.1,
+ "bibliotheque": "bibliotheque.json",
+ "inserts": [
+  [
+   175,
+   "02_facecam",
+   6.5,
+   "Face caméra : rushs coupés"
+  ],
+  [
+   205,
+   "08_personnage",
+   7,
+   "Voix off avec personnage"
+  ],
+  [
+   231,
+   "05_motion",
+   7,
+   null
+  ],
+  [
+   292,
+   "04_effets",
+   6.5,
+   null
+  ],
+  [
+   504,
+   "03_ecom",
+   7,
+   "La vidéo du lait, réutilisée"
+  ],
+  [
+   569,
+   "07_mascotte",
+   7,
+   null
+  ]
+ ],
+ "corrections": [
+  [
+   "\\b(?:lookbook|loopbook)\\b",
+   "look book"
+  ],
+  [
+   "\\b(?:iBook|ibook|ebook|eBook)\\b",
+   "e-book"
+  ],
+  [
+   "\\b(?:Koffy|Cofi|Coffi|Kofi)\\b",
+   "Koffi"
+  ],
+  [
+   "\\bscris\\b",
+   "script"
+  ],
+  [
+   "\\b[Hh]ydraglo(?:ts?)?\\b",
+   "Hydra-Glow"
+  ],
+  [
+   "voix ya\\b",
+   "voix IA"
+  ],
+  [
+   "coupe de ruche",
+   "coupe de rush"
+  ],
+  [
+   "\\bmodulin\\b",
+   "module 1"
+  ],
+  [
+   "FF en peg",
+   "FFmpeg"
+  ],
+  [
+   "Hyper Frames",
+   "HyperFrames"
+  ],
+  [
+   "Effect Craft",
+   "EffectCraft"
+  ],
+  [
+   "\\bsuzer\\b",
+   "s'user"
+  ],
+  [
+   "\\bsus à force",
+   "s'use à force"
+  ],
+  [
+   "avec FFX",
+   "avec effets"
+  ],
+  [
+   "Écrime-moi",
+   "Écris-moi"
+  ],
+  [
+   "Maria m'lait",
+   "Mariam, lait"
+  ],
+  [
+   "^Anne, ",
+   "Un, "
+  ],
+  [
+   "\\b130 looks",
+   "150 looks"
+  ],
+  [
+   "rangés par anglais",
+   "rangés par familles"
+  ],
+  [
+   " (['’])",
+   "\\1"
+  ],
+  [
+   " -(?=\\w)",
+   "-"
+  ],
+  [
+   "L'iton scrite",
+   "Lis ton script"
+  ],
+  [
+   "Il calme les sous-titres",
+   "Il cale les sous-titres"
+  ]
+ ],
+ "programme": {
+  "ancre": "dans ce module six choses",
+  "items": [
+   [
+    "Comment ton studio est rangé",
+    "comprendre comment"
+   ],
+   [
+    "Tous ses outils",
+    "rencontrer tous"
+   ],
+   [
+    "Le garder à jour et le réparer",
+    "le garder à jour"
+   ],
+   [
+    "L'organiser comme un pro",
+    "l organiser comme"
+   ],
+   [
+    "Ta première vraie vidéo",
+    "transformer le plan"
+   ],
+   [
+    "Aller plus loin sur ordinateur",
+    "aller plus loin"
+   ]
+  ],
+  "fin": "commençons par comprendre"
+ },
+ "parties": [
+  [
+   "Les 3 pièces de ton studio",
+   "commençons par comprendre"
+  ],
+  [
+   "La boîte à outils",
+   "ouvrant la boîte"
+  ],
+  [
+   "Garder ton studio à jour",
+   "ton studio n est pas figé"
+  ],
+  [
+   "Dépannage : les 6 cas",
+   "passons au dépannage"
+  ],
+  [
+   "S'organiser comme un pro",
+   "organise ton studio comme"
+  ],
+  [
+   "Ta première vraie vidéo",
+   "au module 1 je t ai demandé"
+  ],
+  [
+   "Aller plus loin sur ordinateur",
+   "tant mieux ton projet"
+  ]
+ ],
+ "listes": [
+  {
+   "titre": "LES 6 OUTILS DE TON STUDIO",
+   "ancre": "six outils déjà",
+   "items": [
+    [
+     "La coupe de rush",
+     "la coupe de ruche"
+    ],
+    [
+     "Le script",
+     "deux le script"
+    ],
+    [
+     "La voix",
+     "trois la voix"
+    ],
+    [
+     "Le son",
+     "quatre leçons"
+    ],
+    [
+     "Les effets",
+     "cinq les effets"
+    ],
+    [
+     "Le contrôle qualité",
+     "six le contrôle"
+    ]
+   ],
+   "fin": "on les voit un par un"
+  }
+ ],
+ "a_retenir": {
+  "ancre": "retiens quatre choses",
+  "items": [
+   [
+    "Projet = instructions, contexte, mémoire",
+    "ton projet c est"
+   ],
+   [
+    "Une vidéo = une session",
+    "deux une vidéo"
+   ],
+   [
+    "Une croix n'est pas une panne : c'est un message",
+    "trois une croix"
+   ],
+   [
+    "Un projet par activité ou par client",
+    "quatre un projet"
+   ]
+  ]
+ },
+ "mission": {
+  "ancre": "ta mission pour ce module",
+  "items": [
+   [
+    "Nouvelle session : vérifie tes 4 coches",
+    "ouvre une nouvelle session et vérifie"
+   ],
+   [
+    "Teste un outil que tu n'as jamais utilisé",
+    "deux demande à claude"
+   ],
+   [
+    "Crée ton projet client ou de marque",
+    "trois crée"
+   ],
+   [
+    "Fabrique la vidéo de ton plan du module 1",
+    "quatre fabrique"
+   ]
+  ],
+  "fin": "au module 3",
+  "duree": "≈ 45 min"
+ },
+ "messages": [
+  {
+   "texte": "Mes vidéos sont toujours en français, avec mes couleurs.",
+   "ancre": "par exemple mes vidéos",
+   "duree": 7,
+   "label": "UNE LIGNE À AJOUTER AUX INSTRUCTIONS"
+  },
+  {
+   "texte": "Qu'est-ce que tu sais faire pour une vidéo face caméra ?",
+   "ancre": "qu est ce que tu sais faire",
+   "duree": 6,
+   "label": null
+  },
+  {
+   "texte": "Montre-moi les lignes de l'installation et dis-moi quoi activer.",
+   "ancre": "montre moi les lignes",
+   "duree": 7,
+   "label": "SI RIEN NE MARCHE"
+  },
+  {
+   "texte": "Reprends la structure de la vidéo du lait pour ce nouveau produit.",
+   "ancre": "reprends la structure",
+   "duree": 7,
+   "label": null
+  },
+  {
+   "texte": "Reprenons ce plan. Envoie-moi le guide des références.",
+   "ancre": "reprenons ce plan",
+   "duree": 7,
+   "label": null
+  }
+ ],
+ "travail": "travail/m02",
+ "sortie": "Module_02_premium.mp4"
+}
