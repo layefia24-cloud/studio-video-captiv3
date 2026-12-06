@@ -70,6 +70,8 @@ Les 1 à 3 phrases juste après le hook. Choisis UNE méthode selon le contenu :
 - **Rythme** : phrases courtes, moyennes, parfois longues ; ton conversationnel, comme un vocal à un ami. Un changement visuel toutes les 1,5 à 3 s.
 - **La peur, avec mesure** : la montrer dans une situation vécue, l'amplifier un peu, puis montrer que la solution l'apaise. Jamais de culpabilisation ni de fausse urgence.
 
+Pour une **pub** : ajoute les 5 phrases qui retiennent (relance en plein milieu, condition avant le conseil clé…) et le format pub de `references/script-pub.md`.
+
 ## 4. La fin qui fait commenter (et ne laisse personne indifférent)
 Le payoff d'abord : solder la dette (la réponse promise, la plus forte de la vidéo). Puis UNE fin parmi celles-ci, toujours **une seule action** demandée :
 1. **Prendre position** : finir sur une opinion tranchée et assumée → « Tu es d'accord ou pas ? »
