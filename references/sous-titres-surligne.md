@@ -14,7 +14,7 @@ python3 <studio>/scripts/sous_titres.py video.mp4 --efface --corrige corrections
 ```
 - sans `--mots`, la voix est transcrite (faster-whisper medium) ; avec une voix refaite à part : `--voix voix.wav`, ou `--mots work/words.json` ;
 - `--corrige` : `{"Center": "Senteurs", "Muste": "Musc"}` pour les noms de marque et les mots mal entendus ; les nombres sont écrits « 5 000 » tout seuls ;
-- `--efface` retire les anciens sous-titres **blancs** de la bande y 1225–1575 (`--bande`) puis assombrit doucement la bande. Les titres de couleur (dorés, etc.) ne sont pas effacés : couvre-les avec une boîte orange au moins aussi large que l'ancien titre ;
+- `--efface` retire seulement les **lettres** des anciens sous-titres (ligne blanche, grand mot orange) dans la bande y 1225–1575 (`--bande`), sans flouter l’image autour, puis assombrit doucement la bande. Les titres de couleur (dorés, etc.) ne sont pas effacés : couvre-les avec une boîte orange au moins aussi large que l'ancien titre ;
 - regarde la vidéo image par image : une zone floue reste là où l'ancien texte était, et un ancien texte peut réapparaître pendant un fondu.
 
 Police : `scripts/fonts/Merriweather-900.ttf` (et 700), licence SIL OFL 1.1 (`scripts/fonts/LICENCES.txt`).

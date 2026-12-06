@@ -9,8 +9,8 @@ le mot dit dans une boîte arrondie orange. Peut effacer d'abord les anciens sou
 --mots      mots minutés [[mot, début, fin], ...] (format de prepare.py / tts.py) ; sinon transcription
             faster-whisper (modèle medium) de la piste son de la vidéo, ou de --voix si donné
 --corrige   {"mot entendu": "mot affiché"} pour les noms de marque, les chiffres (« 5000 » → « 5 000 »)
---efface    efface les anciens sous-titres blancs dans la bande --bande (y début, y fin ; 1225 1575 par défaut)
-            puis assombrit doucement cette bande ; vérifier les images ensuite (texte effacé = zone floue)
+--efface    efface les lettres des anciens sous-titres (blancs, ou grand mot orange) dans la bande --bande
+            (y début, y fin ; 1225 1575 par défaut) sans flouter le reste, puis assombrit doucement la bande
 --y         hauteur du centre des sous-titres (1400 par défaut sur 1920) ; --taille 64 ; --couleur F0A13D
 Lignes : coupées aux points et virgules, puis en morceaux équilibrés de 4 mots au plus (880 px au plus).
 Le son de la vidéo est gardé tel quel.
@@ -95,19 +95,36 @@ def dessine(img, mots, actif, cx, cy, f, couleur):
     for m, w in zip(mots, ws): d.text((xx, top), m, font=f, fill=WH, stroke_width=trait, stroke_fill=DK); xx += w + sp
 
 
-def efface(a, y0, y1):
-    """Efface un sous-titre blanc incrusté dans la bande y0-y1 (rectangle reconstruit puis adouci)."""
+def _lettres(m, hmin, hmax, amin):
+    """Composantes qui ressemblent à des lettres alignées sur une même ligne (pas les reflets du décor)."""
     import cv2
-    sub = a[y0:y1].astype(np.int16); mx, mn = sub.max(2), sub.min(2)
-    blanc = ((mn > 185) & (mx - mn < 45)).astype(np.uint8); rows = blanc.sum(1)
-    if rows.max() < 12: return a
-    yy = np.nonzero(rows >= max(6, 0.25 * rows.max()))[0]; ys0, ys1 = yy.min(), yy.max()
-    xs = np.nonzero(blanc[ys0:ys1 + 1].sum(0) > 0)[0]
-    x0, x1 = max(0, xs.min() - 18), min(a.shape[1], xs.max() + 19)
-    mk = np.zeros(a.shape[:2], np.uint8); mk[y0 + ys0 - 18:y0 + ys1 + 20, x0:x1] = 255
-    out = cv2.inpaint(a, mk, 12, cv2.INPAINT_TELEA); bl = cv2.GaussianBlur(out, (0, 0), 6)
-    w = cv2.GaussianBlur((mk > 0).astype(np.float32), (0, 0), 8)[..., None]
-    return (out * (1 - w) + bl * w).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+    c = [i for i in range(1, n) if hmin <= st[i, 3] <= hmax and st[i, 4] >= amin and st[i, 2] <= hmax * 1.6]
+    if len(c) < 2: return np.zeros(m.shape, np.uint8)
+    yc = np.array([st[i, 1] + st[i, 3] / 2 for i in c]); ref = np.median(yc); hs = np.median([st[i, 3] for i in c])
+    keep = [i for i, y in zip(c, yc) if abs(y - ref) < 0.6 * hs + 8]
+    if len(keep) < 2: return np.zeros(m.shape, np.uint8)
+    x0 = min(st[i, 0] for i in keep); x1 = max(st[i, 0] + st[i, 2] for i in keep)
+    y0 = min(st[i, 1] for i in keep); y1 = max(st[i, 1] + st[i, 3] for i in keep)
+    out = np.isin(lab, keep).astype(np.uint8)
+    yy0, yy1, xx0, xx1 = max(0, int(y0 - 4)), int(y1 + 4), max(0, int(x0 - 12)), int(x1 + 12)
+    out[yy0:yy1, xx0:xx1] |= m[yy0:yy1, xx0:xx1].astype(np.uint8)  # lettres collées à un fond clair, accents, points
+    return out
+
+
+def efface(a, y0, y1):
+    """Efface seulement les lettres de l'ancien sous-titre (ligne blanche, grand mot orange) : l'image autour reste nette."""
+    import cv2
+    sub = a[y0:y1].astype(np.int16); mx, mn = sub.max(2), sub.min(2); r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
+    k = a.shape[1] / 1080
+    mw = _lettres((mn > 190) & (mx - mn < 50), 18 * k, 95 * k, 40 * k * k)
+    mo = _lettres((r > 195) & (g > 115) & (g < 190) & (b < 125) & (r - b > 95), 45 * k, 150 * k, 300 * k * k)
+    if mw.sum() + mo.sum() == 0: return a
+    el = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(d * k) | 1, int(d * k) | 1))
+    mk = np.zeros(a.shape[:2], np.uint8); mk[y0:y1] = cv2.dilate(mw * 255, el(11)) | cv2.dilate(mo * 255, el(23))
+    out = cv2.inpaint(a, mk, 5, cv2.INPAINT_TELEA)
+    w = cv2.GaussianBlur((mk > 0).astype(np.float32), (0, 0), 2)[..., None]; sm = cv2.GaussianBlur(out, (0, 0), 2)
+    return (out * (1 - w * 0.6) + sm * (w * 0.6)).astype(np.uint8)
 
 
 def assombrit(a, yc, h=260, force=0.45):
