@@ -109,3 +109,41 @@ Tirés des 16 hooks écrits par l'utilisateur pour STUDIO CAPTIV. Quand tu écri
 - Pas de boucle ouverte : ajoute la fin qui donne envie de rester (« … regarde ça », « Même celle-ci. », « Voici ce qui vend. »).
 - Promesse invérifiable (« génèrent beaucoup de vues ») : remplace par ce qui est vrai (« faites pour arrêter le scroll »).
 - Hooks E et I (1re personne, annonce) : seulement si c'est vrai ; une fonctionnalité annoncée doit exister.
+
+## 8. Les styles de scripts maison (pub et éducatif)
+Tirés des 21 scripts écrits pour l'utilisateur et validés par lui. Les scripts complets sont dans `references/bibliotheque-scripts.md` : **lis-en au moins deux du même type avant d'écrire**, et imite leur forme, leur ton et leur niveau de détail.
+
+### Deux formats, toujours l'un ou l'autre
+| | **Pub** | **Éducatif** |
+|---|---|---|
+| But | faire cliquer sur le bouton | apprendre une chose utile, puis inviter à la formation |
+| Durée | 40 à 50 s | 50 à 55 s |
+| Hook | hook maison (§ 7) ou phrase 1-3 (§ 1) | le même hook que la pub du même numéro (on peut tourner les deux à la suite) |
+| Corps | contraste avant / maintenant, preuves par de vraies réalisations, démonstration sur téléphone | **boîte magique** : « 3 raisons », « 3 erreurs », « 3 couches », « la formule en 4 éléments », une **récompense toutes les 8 s environ** (chaque élément = une idée applicable), ré-accroche juste avant le dernier élément (« Et la troisième, c'est celle que l'algorithme adore. ») |
+| Ton de la voix | énergique, hook rapide et staccato, plus posé et chaleureux sur le CTA | « grande sœur experte » : claire, une courte pause avant chaque étape |
+| CTA | « Clique sur le bouton et [bénéfice]. » | une phrase qui relie la leçon à la formation, puis « Clique sur le bouton. » |
+
+### Ce que contient chaque script (dans cet ordre)
+1. **Titre** : `## Hook N · Pub — « Titre court qui résume l'angle »` (ou `· Éducatif —`).
+2. **Ligne de méthode** : « **Durée :** environ XX s. **Méthodes :** … **Dernière ligne écrite en premier :** « … » ».
+3. **Tableau Temps / Voix off (mot pour mot) / À l'écran**, une ligne toutes les 4 à 8 s. Dans « À l'écran » : **Visuel** (ce qu'on voit, avec de vraies réalisations ou un vrai enregistrement d'écran), **Texte** (3 à 6 mots en gros, avec → pour les enchaînements et ✗ / ✓ pour les contrastes), **Son** (whoosh, tap, clic, musique qui baisse avant une relance), **Outils** (les scènes et effets du kit). La 1re ligne précise « Sous-titres mot à mot sur toute la vidéo ».
+4. **Pourquoi ça marche** : 2 ou 3 raisons, une par technique utilisée.
+5. **À respecter / À vérifier** : chaque promesse à prouver (vidéo réellement faite ainsi, chiffre, fonctionnalité, nombre de prompts annoncé…).
+6. **CTA alternatifs** : 2 variantes séparées par « • ».
+
+### Les dernières lignes maison (écrites en premier, 2 phrases courtes)
+- **Opposition en deux verbes** : « La pub loue l'attention. Le contenu la gagne. »
+- **Redéfinition** : « Une marque, ce n'est pas un logo. C'est ce qu'on reconnaît avant même de lire ton nom. »
+- **Image** : « Ton téléphone n'est plus un téléphone. C'est ton studio. » · « Personne ne revient pour un emballage. »
+- **Contrarienne** : « L'algorithme ne pousse pas les belles vidéos. Il pousse celles qu'on regarde jusqu'au bout. »
+- **Changement d'identité** : « Avant, je montais mes vidéos. Maintenant, je les dirige. »
+- **La clé** : « L'IA ne devine pas ton idée. Elle exécute ta description. »
+Elle s'affiche en **texte cinétique plein écran**, juste avant le CTA.
+
+### Habitudes de mise en scène
+- La vidéo est **sa propre preuve** : on montre ce qu'on dit au moment où on le dit (le style nommé apparaît sur son nom, l'élément cité s'entoure d'un cadre).
+- **Écran coupé avant / maintenant** (gris et désaturé en haut ou à gauche, couleur de la marque de l'autre côté) pour tout contraste.
+- **Cases numérotées** qui s'allument une à une pour une liste ; la dernière reste verrouillée (cadenas) pendant la ré-accroche.
+- Avant une relance : l'image se fige ou zoome, la musique baisse d'un coup.
+- Fin : couverture de la formation, prix de lancement, mascotte qui pointe le bouton, bouton qui pulse, « clic » sonore sur le mot « clique ».
+- Aucun texte sur un visage ni sur un geste important ; fils de réseaux sociaux **génériques**, sans vraie marque.
