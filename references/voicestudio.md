@@ -37,7 +37,7 @@ Huit voix déjà choisies, rangées dans `voix-pretes/voicestudio/` : pour chacu
 
 | Nom | Ton |
 |---|---|
-| `captiv_femme_pub` | publicitaire, dynamique, souriant |
+| `captiv_femme_pub` ★ | publicitaire, dynamique, souriant — **à proposer en premier** ; exemple de pub complète : `captiv_femme_pub_exemple_pub.mp3` |
 | `captiv_femme_posee` | posé, naturel, confiant |
 | `femme_energique` | pétillant, enthousiaste |
 | `femme_douce` | doux, intime, confidence (témoignage) |
