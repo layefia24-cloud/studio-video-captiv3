@@ -85,3 +85,27 @@ Dernière ligne écrite en premier : « Le spectateur ne voit pas ton montage. I
 | 39-45 s | Dans STUDIO CAPTIV, je t'apprends à raconter ces histoires et à les faire monter par Claude. Clique sur le bouton. | Visuel : couverture, prix, bouton qui pulse. |
 
 Pourquoi ça marche : le résultat montré d'abord dit où l'on va ; la relance rattrape l'attention avant l'étape la plus forte ; la condition livre le vrai conseil, celui que la formation enseigne.
+
+## 7. Les hooks maison (le style de l'utilisateur, à utiliser en priorité)
+Tirés des 16 hooks écrits par l'utilisateur pour STUDIO CAPTIV. Quand tu écris des hooks pour lui ou pour ses clients, **pars d'abord de ces familles**, puis complète avec les 5 phrases (§ 1) et les 5 frameworks de `script-captivant.md`. Garde sa voix : tutoiement, mots simples, une pause « … » juste avant le retournement.
+
+| Famille | Modèle | Ses hooks (version retouchée) | Phrase du § 1 associée |
+|---|---|---|---|
+| **A · « Savais-tu que… »** (découverte) | « Savais-tu que [ce qu'on croit impossible]… juste avec ton téléphone ? » | « Savais-tu que tu peux créer toutes ces vidéos d'animation juste avec ton téléphone ? Plus besoin de logiciel compliqué… et tu n'as même pas à faire le montage. » · « Savais-tu que toutes mes vidéos sont montées par Claude ? Toutes. Même celle-ci. » | 1 (montrer le résultat pendant la phrase) |
+| **B · « Stop. »** (interruption + contre-pied) | « Stop. [Ce que la cible fait] ne [résultat espéré]. Voici ce qui [marche]. » | « Stop. De jolies animations ne vendent rien. Voici ce qui vend. » · « Stop. Si tu penses que faire seulement des vidéos en motion design va vendre tes produits et services… non. » | 3 |
+| **C · Question qui interpelle** | « Pourquoi tu ne [action désirable] ? » · « Penses-tu vraiment que [croyance] suffit pour [objectif] ? » | « Pourquoi tu ne construis pas une communauté sur les réseaux, avec des vidéos qui sortent du lot ? » · « Penses-tu vraiment que créer de simples vidéos en motion design suffit pour te démarquer ? » | 3 |
+| **D · Constat familier, puis « mais »** | « Tout le monde [fait X] maintenant. Mais [faire comme tout le monde] ne t'aidera pas. » | « Tout le monde fait du motion design maintenant. Mais faire les mêmes animations que tout le monde ne t'aidera pas. » | 2 ou 3 |
+| **E · Témoignage à la 1re personne** | « J'utilise [outil] juste avec mon téléphone… et ça change la donne. » · « Ces [vidéos], je les ai créées [comment]… et voilà le résultat. » | « J'utilise Claude Code juste avec mon téléphone… et ça change complètement la donne. » · « Ces animations, je les ai créées juste avec mon téléphone. Je lui ai juste décrit mon idée… et voilà le résultat. » | 1 |
+| **F · « Si tu penses que… regarde ça »** (le sceptique) | « Si tu penses que [l'outil] n'est pas capable de [X]… regarde ça. » | « Si tu penses que l'IA n'est pas capable de faire un vrai montage… regarde ça. » | 3 puis 1 |
+| **G · « Pas besoin de… »** (lever la contrainte) | « Pas besoin de [matériel / compétence] : [résultat] juste avec ton téléphone. » | « Pas besoin d'ordinateur : l'IA peut monter tes vidéos juste avec ton téléphone. » | 3 |
+| **H · Identité + douleur** | « Si tu es [identité], tu sais que [croyance partagée]. Mais [douleur]. » · « Tu veux [désir], mais [obstacle] ? J'ai quelque chose pour toi. » | « Si tu es entrepreneur, tu sais que le contenu peut booster ton activité. Mais tu n'as jamais le temps d'en faire. » · « Tu veux publier plus de contenu pour ton activité, mais le montage te prend beaucoup trop de temps ? J'ai quelque chose pour toi. » | 5 (la douleur pose la condition) |
+| **I · L'annonce** | « Après [effort réel], mon équipe et moi avons créé [l'outil] pour [résultat]. » | « Après des semaines de travail intensif, mon équipe et moi avons créé l'outil parfait à connecter à Claude, pour qu'il crée tes vidéos de A à Z. » | 1 (montrer l'outil tout de suite) |
+
+**Ses signatures** : « juste avec ton téléphone », « sans montage » / « plus besoin de logiciel », « Stop. », « … et voilà le résultat », « J'ai quelque chose pour toi ». Réutilise-les, sans en mettre plus de deux dans un même hook.
+
+**Comment retoucher un hook de l'utilisateur** (ce qu'on a fait sur ses 16 hooks) :
+- Orthographe et ponctuation corrigées, sa formulation gardée.
+- Hook trop long (plus de 5 s, environ 15 mots) : la 1re phrase devient le hook, la suite devient la lock-in zone.
+- Pas de boucle ouverte : ajoute la fin qui donne envie de rester (« … regarde ça », « Même celle-ci. », « Voici ce qui vend. »).
+- Promesse invérifiable (« génèrent beaucoup de vues ») : remplace par ce qui est vrai (« faites pour arrêter le scroll »).
+- Hooks E et I (1re personne, annonce) : seulement si c'est vrai ; une fonctionnalité annoncée doit exister.

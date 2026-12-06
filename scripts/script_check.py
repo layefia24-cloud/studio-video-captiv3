@@ -77,8 +77,8 @@ if a.pub:
     ncd = len(re.findall(CD, low))
     ok(ncd == 1 or 'CONDITION' in sec, f"une seule condition (phrase 5 : « ça ne marchera pas si… ») : {ncd} trouvée(s)")
     hk = ' '.join(hooks.values()).lower()
-    ok(bool(re.search(r"\bvoici\b|ce n'est pas .{1,40},? ni |tout le monde (?:dit|pense|croit)|c'est faux|savais-tu|si tu (?:penses|crois)", hk)),
-       "hook de pub : résultat d'abord, « ni A ni B », ou idée reçue contredite (phrases 1 à 3)", warn=True)
+    ok(bool(re.search(r"\bvoici\b|ce n'est pas .{1,40},? ni |tout le monde |c'est faux|savais-tu|si tu (?:penses|crois|es)|\bstop\b|pourquoi tu|penses-tu|pas besoin d|j'utilise|je les ai|toutes mes|tu veux .{1,60}\bmais\b|mon équipe et moi|regarde", hk)),
+       "hook de pub : une des 5 phrases (§ 1) ou un hook maison (§ 7 de script-pub.md)", warn=True)
     ok(len(re.findall(r"clique", fl)) <= 1 and len(re.findall(r"abonne|like|partage", fl)) == 0, "un seul CTA, sans like / abonne / partage")
 BAD = [r'garanti', r'100 ?%', r'devenir riche', r'sans aucun effort', r'derni[eè]re chance', r'plus que \d+ places', r'miracle']
 bad = [b for b in BAD if re.search(b, low)]
