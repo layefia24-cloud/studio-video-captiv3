@@ -262,8 +262,11 @@ def main():
         print(corps.decode('utf-8', 'replace'))
         return
     if a.voix_pretes:
-        for k, v in voix_pretes().items():
-            print(f"{k}\t{v.get('genre', '')}\t{v.get('ton', '')}\t(écouter : voix-pretes/voicestudio/{k}.mp3)")
+        pretes = sorted(voix_pretes().items(), key=lambda kv: not kv[1].get('recommandee'))
+        for k, v in pretes:
+            ex = f" + pub complète : voix-pretes/voicestudio/{v['exemple']}" if v.get('exemple') else ''
+            print(f"{'★ ' if v.get('recommandee') else '  '}{k}\t{v.get('genre', '')}\t{v.get('ton', '')}\t(écouter : voix-pretes/voicestudio/{k}.mp3{ex})")
+        print('★ = à proposer en premier')
         return
     if a.liste_voix:
         for v in voix_enregistrees():

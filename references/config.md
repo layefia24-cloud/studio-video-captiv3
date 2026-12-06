@@ -14,7 +14,7 @@ Tous les chemins sont relatifs au dossier du projet (là où tu lances `render.m
   },
   "source": { "frames": "work/frames", "masks": "work/masks", "count": 900, "fps": 30, "offset": 0 },
   "words": "work/words.json",
-  "captions": { "on": true, "y": 0.72, "maxWords": 3 },
+  "captions": { "on": true, "y": 0.72, "maxWords": 3 },   // style "surligne" : voir sous-titres-surligne.md
   "fonts": [ { "family": "MaPolice", "src": "img/MaPolice.ttf", "weight": "700" } ],
   "watermark": "",
   "scenes": [ ... ]
@@ -23,7 +23,7 @@ Tous les chemins sont relatifs au dossier du projet (là où tu lances `render.m
 
 - `source.count` : nombre d'images dans `work/frames` (lu dans `work/info.json`).
 - `width/height` : 1080×1920 (9:16). Pour 4:5 : 1080×1350 ; carré : 1080×1080.
-- Polices fournies : Poppins (400, 500, 700, italiques) et Fraunces (600, italique). Ajoute les tiennes dans `fonts`.
+- Polices fournies : Poppins (400, 500, 700, italiques), Fraunces (600, italique) et Merriweather (700, 900 ; sous-titres « surligne »). Ajoute les tiennes dans `fonts`.
 
 ## Mouvement automatique (racine du config)
 Par défaut, **toutes les vidéos bougent** comme les Reels éducatifs étudiés (`lecons-motion.md`) : un changement visible toutes les 0,5 à 1 s.
