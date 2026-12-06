@@ -6,12 +6,13 @@
 Format conseillé (une balise par ligne, le texte dit en dessous) :
   [HOOK A] / [HOOK B] / [HOOK C]   la phrase dite de chaque variante
   [ECRAN A] / [ECRAN B] / [ECRAN C] le texte à l'écran (3 à 6 mots)
-  [LOCKIN]  [CORPS]  [FIN]
+  [LOCKIN]  [CORPS]  [FIN]   (pub : aussi [RELANCE] et [CONDITION], option --pub)
 Sans balises, tout le texte est lu comme un seul script (la 1re phrase = le hook).
-Méthode : references/script-captivant.md
+Méthode : references/script-captivant.md (pub : references/script-pub.md)
 """
 import argparse, re, statistics, sys
 ap = argparse.ArgumentParser(); ap.add_argument('script'); ap.add_argument('--duree', type=float, help='durée visée en secondes')
+ap.add_argument('--pub', action='store_true', help="pub : relance au milieu, une seule condition, un seul CTA « clique sur le bouton »")
 ap.add_argument('--debit', type=float, default=2.7, help='mots par seconde de la voix (2,7 pour une voix IA rapide)')
 a = ap.parse_args()
 raw = open(a.script, encoding='utf-8').read()
@@ -57,8 +58,28 @@ nr = len(re.findall(RH, bl))
 ok(nr >= max(1, round(dur / 10) - 1), f"{nr} ré-accrochages (question, « et c'est là… », « la troisième… ») pour {dur:.0f} s")
 fin = sec.get('FIN') or ' '.join(bp[-2:])
 fl = fin.lower()
-ok(bool(re.search(r"\?|commentaire|réponds|écris|dis-moi|raconte", fl)), "fin engageante : une question ou un appel à commenter")
+if a.pub:
+    ok(bool(re.search(r"clique|bouton|lien|rejoins|inscris|commande|écris-moi|whatsapp", fl)), "fin de pub : une action claire (bouton, lien, WhatsApp)")
+else:
+    ok(bool(re.search(r"\?|commentaire|réponds|écris|dis-moi|raconte", fl)), "fin engageante : une question ou un appel à commenter")
 ok(len(re.findall(r"abonne|like|partage", fl)) <= 1, "une seule action demandée à la fin (pas de liste like/abonne/partage)")
+if a.pub:
+    order = [k for k in sec if not k.startswith(('HOOK', 'ECRAN'))]
+    corps_txt = ' '.join(sec[k] for k in order)
+    RL = r"(mais il y a (?:une )?(?:meilleure|mieux)|encore mieux|voici la meilleure|ce n'est pas le plus|la (?:deuxième|troisième|dernière)[^.]*(?:compte|surprend|importante|courante)|le plus important|et le meilleur)"
+    CD = r"(ne marchera pas si|seule condition|à une condition|sauf si tu oublies|si tu oublies)"
+    rel = sec.get('RELANCE')
+    if rel: pos_ok = True
+    else:
+        m = [x.start() / max(1, len(corps_txt)) for x in re.finditer(RL, corps_txt.lower())]
+        pos_ok = any(.3 <= x <= .75 for x in m)
+    ok(pos_ok, "relance au milieu (phrase 4 : « mais il y a mieux », « ce n'est pas le plus… ») entre 30 % et 75 % du texte")
+    ncd = len(re.findall(CD, low))
+    ok(ncd == 1 or 'CONDITION' in sec, f"une seule condition (phrase 5 : « ça ne marchera pas si… ») : {ncd} trouvée(s)")
+    hk = ' '.join(hooks.values()).lower()
+    ok(bool(re.search(r"\bvoici\b|ce n'est pas .{1,40},? ni |tout le monde (?:dit|pense|croit)|c'est faux|savais-tu|si tu (?:penses|crois)", hk)),
+       "hook de pub : résultat d'abord, « ni A ni B », ou idée reçue contredite (phrases 1 à 3)", warn=True)
+    ok(len(re.findall(r"clique", fl)) <= 1 and len(re.findall(r"abonne|like|partage", fl)) == 0, "un seul CTA, sans like / abonne / partage")
 BAD = [r'garanti', r'100 ?%', r'devenir riche', r'sans aucun effort', r'derni[eè]re chance', r'plus que \d+ places', r'miracle']
 bad = [b for b in BAD if re.search(b, low)]
 ok(not bad, "aucune promesse interdite ni fausse urgence" + ('' if not bad else ' : ' + ', '.join(bad)))
