@@ -16,7 +16,7 @@ python3 <studio>/scripts/extrait.py illus/selection.json --format 9:16 --out ill
 
 ## 2. Poser dans la vidéo
 Selon la scène choisie dans le plan de la vidéo (`references/codes.md`, `references/config.md`, `references/motion.md`) :
-- **plan plein écran** (P16, B-roll) : scène `cutaway` avec la vidéo du plan comme `src`, ou une scène `motion` avec un élément `card` (`clip`) plein cadre ;
+- **plans plein écran** (P16, B-roll, storytime sans visage) : monte une **bande B-roll** continue de la durée de la voix. Pour chaque plan : `trim` à la durée de son moment, `tpad=stop_mode=clone` s'il est trop court, du noir (`color=black`) sous les scènes `kinetic` et `cta`, puis `concat` → `broll.mp4`. Découpe-la en images (`ffmpeg -i broll.mp4 -vf fps=30 work/frames/%04d.jpg`), mets `source.frames` = `work/frames` dans `config.json` et pose des scènes `face` en `style: "plain"` (sous-titres karaoké par-dessus). Coupe une scène `face` à chaque changement de plan, pour que `rythme.py` compte la coupe. (`cutaway` n'accepte qu'une photo, pas une vidéo.)
 - **plan dans une carte, un téléphone, un mur de démos** : convertis le plan en images avec `clips.py` (`python3 <studio>/scripts/clips.py illus/plans/s03.mp4 --de 0 --a 3 --out clips/s03`) puis carte `clip` (scène `ombres` ou `motion`).
 Cale chaque plan sur les **mots** (`mots.json`) : il entre sur le mot qu'il illustre (ou 2 images avant), jamais au milieu d'un mot. Un plan dure 1,2 à 3 s ; s'il dure plus que la phrase, coupe-le, ne le ralentis pas au-delà de 0,85.
 

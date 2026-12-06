@@ -29,6 +29,7 @@ Lis `agents/charte-qualite.md`, puis `illus/brief.json` (pour chaque plan : la `
 ```
 - `vitesse` 0.85 à 0.95 pour un geste lent et beau ; 1.0 par défaut ; 1.2 au plus sur un hook nerveux.
 - La durée (`a - de`) / `vitesse` doit tenir dans le moment du brief (`a - de` du brief), à 0,3 s près.
+- `"inverse": true` si le passage lu à l'envers montre mieux la phrase (une flamme qui s'allume → qui s'éteint).
 - Pour une image : `"duree"` au lieu de `de`/`a`, et `"zoom": 1.04` à `1.08` (zoom lent).
 - Aucune source deux fois dans la vidéo.
 

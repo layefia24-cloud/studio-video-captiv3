@@ -1,4 +1,7 @@
 {
-  "_mode_d_emploi": "Mots que la voix dit mal. Clé = mot tel qu'il est écrit dans le texte ; valeur = écriture qui le fait bien dire, ou {\"femme\": ..., \"homme\": ...}. Seule la voix change : les sous-titres gardent le mot d'origine. « plus » est déjà géré par tts.py (pluce / plusse quand le s s'entend).",
-  "_exemple": {"Captiv": "Captive"}
+ "_mode_d_emploi": "Mots que la voix dit mal. Clé = mot tel qu'il est écrit dans le texte ; valeur = écriture qui le fait bien dire, ou {\"femme\": ..., \"homme\": ...}. Seule la voix change : les sous-titres gardent le mot d'origine. « plus » est déjà géré par tts.py (pluce / plusse quand le s s'entend).",
+ "_exemple": {
+  "Captiv": "Captive"
+ },
+ "attiéké": "a-tié-ké"
 }

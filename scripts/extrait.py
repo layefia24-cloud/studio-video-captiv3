@@ -9,6 +9,7 @@ selection.json (écrit par l'agent curateur, voir agents/curateur.md) :
   - de / a      : le meilleur passage, en secondes (vidéo) ; pour une image, "duree" (s) à la place
   - focus       : point à garder au centre quand on recadre (x, y de 0 à 1 ; défaut : centre)
   - vitesse     : 0.8 = un peu ralenti (plus cinématique), 1.25 = plus nerveux (défaut 1)
+  - inverse     : true = passage lu à l'envers (une flamme qui s'allume devient une flamme qui s'éteint)
   - zoom        : zoom lent de 1.0 à cette valeur pendant le plan (défaut 1.04 pour une image, 1.0 pour une vidéo)
 
 Sortie : <out>/<plan>.mp4 au format demandé (1080x1920, 1920x1080 ou 1080x1350), 30 i/s, sans son,
@@ -51,7 +52,7 @@ def main():
         else:
             sp = float(s.get('vitesse', 1) or 1)
             cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(s['de']), '-to', str(s['a']), '-i', str(src),
-                   '-vf', f'setpts=PTS/{sp},fps=30,' + vf, '-t', f'{d:.3f}']
+                   '-vf', ('reverse,' if s.get('inverse') else '') + f'setpts=PTS/{sp},fps=30,' + vf, '-t', f'{d:.3f}']
         cmd += ['-an', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', str(o)]
         if run(cmd): ok += 1; print(f'✓ {o.name}  {d:.2f} s  ← {src.name}' + ('' if is_img else f" [{s['de']}–{s['a']} s]"))
