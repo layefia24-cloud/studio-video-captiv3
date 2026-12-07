@@ -24,6 +24,9 @@ Modification locale : `sheet.ts` et `capture.ts` acceptent la variable `REANIMAT
 ## Ajouté : VoiceStudio (Palash Deb, licence AGPL-3.0), installé à la demande
 Application libre de voix IA locale : voix décrite en mots, clonage d'une voix autorisée, doublage, transcription. Le kit n'en contient **aucune copie** : `outils/voicestudio/preparer.sh` (une commande, seulement si on veut des voix IA) la télécharge depuis github.com/debpalash/VoiceStudio (version fixée dans `installer.sh`) et la lance sans interface ; 8 voix prêtes et le clonage de sa propre voix sont dans `voix-pretes/voicestudio/`, et `scripts/voix_studio.py` lui envoie le texte de la voix off. Moteur par défaut : **VoxCPM2** (Apache-2.0, usage commercial permis). Le moteur OmniVoice a des poids **non commerciaux** (CC-BY-NC). Mode d'emploi : `references/voicestudio.md`.
 
+## Ajouté : gemini-api (Google, licence Apache-2.0), installé à la demande
+Outil officiel en ligne de commande de l'API Gemini (github.com/google-gemini/gemini-api-cli) : transcription en SRT, analyse d'une vidéo, voix (tts), images, courts plans vidéo, musique. Le kit n'en contient **aucune copie** : `bash outils/gemini-api/installer.sh` l'installe (version fixée v0.6.0) et pose le skill Claude Code `.claude/skills/gemini-api-cli/`. Il faut une **clé API personnelle** créée dans Google AI Studio (appels payants au-delà du quota gratuit). Outil d'appoint : le kit marche sans. Mode d'emploi : `references/gemini-api.md`.
+
 ## Optionnel, non installé : Treg (treg.to)
 Service payant en ligne, avec compte : télécharger des vidéos, auditer un compte Instagram, publier sur YouTube, Instagram et TikTok. Il demande une clé personnelle, donc chacun le connecte lui-même (`/studio-setup treg`). Télécharge seulement tes propres vidéos ou celles dont tu as l'accord.
 
