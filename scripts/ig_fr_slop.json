@@ -1,0 +1,534 @@
+{
+ "version": 1,
+ "note": "Lexique français pour scripts/ig_fr.py (human, detect). Mots et tournures qui sonnent rédigés par une IA ou par une marque. Remplacement vide = supprimer. À modifier librement : si un mot est vraiment le tien, retire-le.",
+ "words": [
+  {
+   "find": "révolutionnaire",
+   "replace": "nouveau",
+   "family": "emphase"
+  },
+  {
+   "find": "révolutionne",
+   "replace": "change",
+   "family": "emphase"
+  },
+  {
+   "find": "révolutionner",
+   "replace": "changer",
+   "family": "emphase"
+  },
+  {
+   "find": "incontournable",
+   "replace": "utile",
+   "family": "emphase"
+  },
+  {
+   "find": "incontournables",
+   "replace": "utiles",
+   "family": "emphase"
+  },
+  {
+   "find": "indispensable",
+   "replace": "utile",
+   "family": "emphase"
+  },
+  {
+   "find": "ultime",
+   "replace": "",
+   "family": "emphase"
+  },
+  {
+   "find": "véritable",
+   "replace": "vrai",
+   "family": "emphase"
+  },
+  {
+   "find": "véritablement",
+   "replace": "vraiment",
+   "family": "emphase"
+  },
+  {
+   "find": "fascinant",
+   "replace": "étonnant",
+   "family": "emphase"
+  },
+  {
+   "find": "époustouflant",
+   "replace": "étonnant",
+   "family": "emphase"
+  },
+  {
+   "find": "bluffant",
+   "replace": "étonnant",
+   "family": "emphase"
+  },
+  {
+   "find": "inégalé",
+   "replace": "rare",
+   "family": "emphase"
+  },
+  {
+   "find": "sans précédent",
+   "replace": "nouveau",
+   "family": "emphase"
+  },
+  {
+   "find": "fluide",
+   "replace": "simple",
+   "family": "adjectifs"
+  },
+  {
+   "find": "robuste",
+   "replace": "solide",
+   "family": "adjectifs"
+  },
+  {
+   "find": "holistique",
+   "replace": "complet",
+   "family": "adjectifs"
+  },
+  {
+   "find": "novateur",
+   "replace": "nouveau",
+   "family": "adjectifs"
+  },
+  {
+   "find": "innovant",
+   "replace": "nouveau",
+   "family": "adjectifs"
+  },
+  {
+   "find": "innovante",
+   "replace": "nouvelle",
+   "family": "adjectifs"
+  },
+  {
+   "find": "optimiser",
+   "replace": "améliorer",
+   "family": "verbes"
+  },
+  {
+   "find": "optimise",
+   "replace": "améliore",
+   "family": "verbes"
+  },
+  {
+   "find": "booster",
+   "replace": "faire monter",
+   "family": "verbes"
+  },
+  {
+   "find": "booste",
+   "replace": "fait monter",
+   "family": "verbes"
+  },
+  {
+   "find": "propulser",
+   "replace": "faire monter",
+   "family": "verbes"
+  },
+  {
+   "find": "sublimer",
+   "replace": "embellir",
+   "family": "verbes"
+  },
+  {
+   "find": "plonger dans",
+   "replace": "regarder",
+   "family": "verbes"
+  },
+  {
+   "find": "plongeons dans",
+   "replace": "regardons",
+   "family": "verbes"
+  },
+  {
+   "find": "explorer",
+   "replace": "voir",
+   "family": "verbes"
+  },
+  {
+   "find": "explorons",
+   "replace": "voyons",
+   "family": "verbes"
+  },
+  {
+   "find": "tirer parti de",
+   "replace": "utiliser",
+   "family": "verbes"
+  },
+  {
+   "find": "exploiter tout le potentiel",
+   "replace": "bien utiliser",
+   "family": "verbes"
+  },
+  {
+   "find": "débloquer",
+   "replace": "ouvrir",
+   "family": "verbes"
+  },
+  {
+   "find": "levier",
+   "replace": "moyen",
+   "family": "noms"
+  },
+  {
+   "find": "leviers",
+   "replace": "moyens",
+   "family": "noms"
+  },
+  {
+   "find": "écosystème",
+   "replace": "ensemble",
+   "family": "noms"
+  },
+  {
+   "find": "synergie",
+   "replace": "",
+   "family": "noms"
+  },
+  {
+   "find": "paradigme",
+   "replace": "façon de faire",
+   "family": "noms"
+  },
+  {
+   "find": "pépite",
+   "replace": "trouvaille",
+   "family": "noms"
+  },
+  {
+   "find": "pépites",
+   "replace": "trouvailles",
+   "family": "noms"
+  },
+  {
+   "find": "game changer",
+   "replace": "grand changement",
+   "family": "anglicismes"
+  },
+  {
+   "find": "game-changer",
+   "replace": "grand changement",
+   "family": "anglicismes"
+  },
+  {
+   "find": "next level",
+   "replace": "plus loin",
+   "family": "anglicismes"
+  },
+  {
+   "find": "en outre",
+   "replace": "et",
+   "family": "connecteurs"
+  },
+  {
+   "find": "par ailleurs",
+   "replace": "aussi",
+   "family": "connecteurs"
+  },
+  {
+   "find": "néanmoins",
+   "replace": "mais",
+   "family": "connecteurs"
+  },
+  {
+   "find": "toutefois",
+   "replace": "mais",
+   "family": "connecteurs"
+  },
+  {
+   "find": "dès lors",
+   "replace": "alors",
+   "family": "connecteurs"
+  },
+  {
+   "find": "en effet",
+   "replace": "",
+   "family": "connecteurs"
+  },
+  {
+   "find": "notamment",
+   "replace": "surtout",
+   "family": "connecteurs"
+  },
+  {
+   "find": "afin de",
+   "replace": "pour",
+   "family": "connecteurs"
+  },
+  {
+   "find": "en conclusion",
+   "replace": "",
+   "family": "connecteurs"
+  },
+  {
+   "find": "en somme",
+   "replace": "",
+   "family": "connecteurs"
+  },
+  {
+   "find": "en définitive",
+   "replace": "",
+   "family": "connecteurs"
+  },
+  {
+   "find": "somme toute",
+   "replace": "",
+   "family": "connecteurs"
+  }
+ ],
+ "phrases": [
+  {
+   "find": "dans le monde d'aujourd'hui",
+   "replace": "aujourd'hui",
+   "family": "ouvertures"
+  },
+  {
+   "find": "dans un monde où",
+   "replace": "quand",
+   "family": "ouvertures"
+  },
+  {
+   "find": "à l'ère du numérique",
+   "replace": "aujourd'hui",
+   "family": "ouvertures"
+  },
+  {
+   "find": "à l'heure où",
+   "replace": "quand",
+   "family": "ouvertures"
+  },
+  {
+   "find": "il est important de noter que",
+   "replace": "",
+   "family": "remplissage"
+  },
+  {
+   "find": "il est important de souligner que",
+   "replace": "",
+   "family": "remplissage"
+  },
+  {
+   "find": "il convient de noter que",
+   "replace": "",
+   "family": "remplissage"
+  },
+  {
+   "find": "il est essentiel de",
+   "replace": "il faut",
+   "family": "remplissage"
+  },
+  {
+   "find": "il est crucial de",
+   "replace": "il faut",
+   "family": "remplissage"
+  },
+  {
+   "find": "joue un rôle crucial",
+   "replace": "compte",
+   "family": "remplissage"
+  },
+  {
+   "find": "joue un rôle clé",
+   "replace": "compte",
+   "family": "remplissage"
+  },
+  {
+   "find": "une large gamme de",
+   "replace": "beaucoup de",
+   "family": "remplissage"
+  },
+  {
+   "find": "un large éventail de",
+   "replace": "beaucoup de",
+   "family": "remplissage"
+  },
+  {
+   "find": "une multitude de",
+   "replace": "beaucoup de",
+   "family": "remplissage"
+  },
+  {
+   "find": "que vous soyez",
+   "replace": "si tu es",
+   "family": "remplissage"
+  },
+  {
+   "find": "que tu sois",
+   "replace": "si tu es",
+   "family": "remplissage"
+  },
+  {
+   "find": "en ce qui concerne",
+   "replace": "pour",
+   "family": "remplissage"
+  },
+  {
+   "find": "force est de constater",
+   "replace": "",
+   "family": "remplissage"
+  },
+  {
+   "find": "change la donne",
+   "replace": "change tout",
+   "family": "emphase"
+  },
+  {
+   "find": "à couper le souffle",
+   "replace": "étonnant",
+   "family": "emphase"
+  },
+  {
+   "find": "passer au niveau supérieur",
+   "replace": "aller plus loin",
+   "family": "emphase"
+  },
+  {
+   "find": "le secret le mieux gardé",
+   "replace": "ce que peu de gens savent",
+   "family": "emphase"
+  },
+  {
+   "find": "n'hésitez pas à",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "n'hésite pas à",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "arrête de scroller",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "dans cette vidéo",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "dans la vidéo d'aujourd'hui",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "abonne-toi pour plus",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "abonnez-vous pour plus",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "identifie quelqu'un qui",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "like si tu",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "l'algorithme adore",
+   "replace": "",
+   "family": "instagram"
+  },
+  {
+   "find": "cours, ne marche pas",
+   "replace": "",
+   "family": "instagram"
+  }
+ ],
+ "structures": [
+  {
+   "id": "pas-juste",
+   "regex": "(?i)\\bce n'?(?:est|’est) pas (?:juste|seulement|qu'?un[e]?) [^.!?\\n]{2,60}[,.] c'?(?:est|’est)\\b",
+   "name": "« Ce n'est pas juste X, c'est Y »",
+   "fix": "Dis la seule chose que tu veux dire. Supprime la moitié qui prépare."
+  },
+  {
+   "id": "non-seulement",
+   "regex": "(?i)\\bnon seulement\\b[^.!?\\n]{2,80}\\bmais (?:aussi|également)\\b",
+   "name": "« Non seulement X mais aussi Y »",
+   "fix": "Deux phrases, ou garde la moitié la plus forte."
+  },
+  {
+   "id": "resultat",
+   "regex": "(?im)^\\s*(?:le résultat|la réponse|le secret|la clé|le pire)\\s*\\?\\s*$",
+   "name": "Question-révélation d'un mot (« Le résultat ? »)",
+   "fix": "Donne le résultat directement."
+  },
+  {
+   "id": "voici-ce",
+   "regex": "(?i)\\bvoici (?:ce que|comment|pourquoi)\\b",
+   "name": "« Voici ce que / comment… »",
+   "fix": "Commence par la chose elle-même."
+  },
+  {
+   "id": "triade",
+   "regex": "(?i)\\b(\\w{4,}), (\\w{4,}),? et (\\w{4,})\\b[.!]",
+   "name": "Trio d'adjectifs ou de noms",
+   "fix": "Garde le plus précis des trois."
+  },
+  {
+   "id": "en-resume",
+   "regex": "(?i)\\b(?:en résumé|pour résumer|en bref)\\b",
+   "name": "« En résumé »",
+   "fix": "Supprime. Une vidéo courte n'a pas besoin de résumé."
+  },
+  {
+   "id": "en-tant-que-ia",
+   "regex": "(?i)\\ben tant qu'?(?:intelligence artificielle|IA|assistant)\\b",
+   "name": "« En tant qu'IA »",
+   "fix": "Supprime."
+  },
+  {
+   "id": "appat",
+   "regex": "(?i)\\b(?:abonne-toi pour plus|abonnez-vous pour plus|identifie (?:quelqu'un|un ami|une amie)|like si|double[- ]tape si)\\b",
+   "name": "Appât réflexe",
+   "fix": "Une seule demande, précise : commente un mot-clé."
+  },
+  {
+   "id": "arrete-scroll",
+   "regex": "(?i)^\\s*(?:arrête de scroller|stop,? ne scrolle pas)",
+   "name": "« Arrête de scroller »",
+   "fix": "Ouvre sur le résultat."
+  },
+  {
+   "id": "dans-cette-video",
+   "regex": "(?i)\\bdans (?:cette|la) vidéo,? (?:je vais|on va)\\b",
+   "name": "Préambule « Dans cette vidéo, je vais… »",
+   "fix": "Supprime et commence par la promesse."
+  },
+  {
+   "id": "majuscules",
+   "regex": "\\b[A-ZÀ-Ý]{3,}\\s+[A-ZÀ-Ý]{3,}\\s+[A-ZÀ-Ý]{3,}\\b",
+   "name": "Trois mots en majuscules d'affilée",
+   "fix": "Une seule emphase, ou aucune."
+  },
+  {
+   "id": "mur-hashtags",
+   "regex": "(?:#\\w+\\s*){6,}",
+   "name": "Mur de hashtags",
+   "fix": "Cinq au maximum, sur leur propre ligne."
+  },
+  {
+   "id": "puces-emoji",
+   "regex": "(?m)^\\s*[\\u2600-\\u27BF\\U0001F300-\\U0001FAFF]\\s+\\S",
+   "name": "Liste à puces en emoji",
+   "fix": "Des phrases, ou des tirets."
+  },
+  {
+   "id": "fusee",
+   "regex": "[\\U0001F680\\U0001F525\\U0001F4A5]{2,}",
+   "name": "Emoji en rafale (🚀🔥)",
+   "fix": "Un seul, ou aucun."
+  }
+ ]
+}
