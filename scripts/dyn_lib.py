@@ -91,7 +91,7 @@ def bruitages(cfg, path):
     whoosh au volet avant/après, tic pour le mot-clé tapé, ding pour une notification ou un tampon"""
     ev, bg = [], None
     for b in cfg['beats']:
-        if b.get('bg') != bg and bg is not None: ev.append([b['t'], 'whoosh', -6])
+        if bg is not None: ev.append([b['t'], 'whoosh', -6 if b.get('bg') != bg else -12])  # chaque changement de plan
         bg = b.get('bg')
         for w in b.get('w', []):
             at = w.get('at', b['t']); k = w['k']
@@ -103,6 +103,9 @@ def bruitages(cfg, path):
                 for j in range(len(w['word'])): ev.append([at + w.get('type', .3) + .12 * j, 'tic', -8])
             elif k == 'follow': ev.append([at, 'pop', -6]); ev.append([at + w.get('press', 1.0), 'clic', -2]); ev.append([at + w.get('press', 1.0) + .05, 'ding', -8])
             elif k == 'card': ev.append([at, 'pop', -4]); ev.append([at + .4, 'whoosh', -10])
+            elif k == 'persona':
+                ev.append([at, 'pop', -5])
+                if w.get('vAt') is not None: ev.append([w['vAt'] + .05, 'ding', -5])
             else: ev.append([at, 'pop', -6])
     ev.sort(); out = []
     for e in ev:  # pas deux sons à moins de 0,12 s
@@ -118,3 +121,19 @@ def follow(press, y=.3, name='Challenge IA', sub='21 jours pour maîtriser l’I
     d = dict(k='follow', press=press, y=y, name=name, sub=sub, **k)
     if img: d['img'] = img
     return d
+def persona(y=.3, x=.5, **k):
+    """identité d'un rôle : img (photo d'une personne citée) ou emo (emoji) + name + role ; v/vAt : verdict tamponné"""
+    return dict(k='persona', x=x, y=y, **k)
+def fin_recompense(t, mot, n=1):
+    """fin « commente MOT » : le mot se tape au début de « commente », puis le plan final (mot en très grand + ce qu'on
+    reçoit) dure jusqu'à la fin, au moins 3 s. Rend (durée, début du plan final)."""
+    tc = t('commente', n); tf = tc + .3 + .12 * len(mot) + .6
+    return round(max(t.last() + 1.3, tf + 3.0), 2), round(tf, 2)
+def recompense(mot, items, tf, y=.2, sous='en DM, tout de suite', dw=.2):
+    """plan final : le mot à commenter en très grand, les documents reçus (items : t, icon) et la mention « en DM »"""
+    return [big(mot, y=y, size=21, box=True, rays=True), dict(k='docs', items=items, y=y + .19, dw=dw, at=tf + .35),
+            pill(sous, y=y + .33, at=tf + .9, size=4.2)]
+def mot_cta(W, t, n=1):
+    """le mot à commenter est écrit en minuscules dans voix.txt (pour que la voix le prononce comme un mot) :
+    on l'affiche en MAJUSCULES dans les sous-titres"""
+    i = t.idx('commente', n) + 1; W[i][0] = W[i][0].upper(); return W[i][0].strip(' .,!?')
