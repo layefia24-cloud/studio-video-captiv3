@@ -309,10 +309,11 @@ WG.persona=(w,lt)=>{const X=PX(w),Y=PY(w),R=u*(w.r||11),col=w.col||P.acc;x.save(
  else{const g=x.createLinearGradient(-R,-R,R,R);g.addColorStop(0,col);g.addColorStop(1,w.col2||'#141414');x.fillStyle=g;x.fillRect(-R,-R,2*R,2*R);
   const bob=Math.sin(lt*3)*R*.03;x.font=`${R*1.05}px "Noto Color Emoji"`;x.textAlign='center';x.textBaseline='middle';x.fillText(w.emo||'⭐',0,R*.08+bob)}
  x.restore();
- if(w.name)text(w.name,0,R+u*(w.ny||4.4),u*(w.ns||3.6),{w:800,col:dk?'#fff':P.ink,max:w.maxw?W*w.maxw:null});
- if(w.role)text(w.role,0,R+u*((w.ny||4.4)+4.2),u*(w.rs||2.9),{w:700,col:P.glow?P.acc:(onTerra()?'#fff':col),f:w.mono?'JetBrains Mono':null,max:w.maxw?W*w.maxw:null});
- if(w.v&&w.vAt!=null&&lt>=w.vAt-(w.at||0)){const k=cl((lt-(w.vAt-(w.at||0)))/.2);x.save();x.translate(0,R+u*(w.vy||14));x.rotate(-.1);x.scale(lerp(1.8,1,eo(k)),lerp(1.8,1,eo(k)));x.globalAlpha*=k;
-  const sz=u*3.4,bw=tw(w.v,sz,900)+u*4;x.strokeStyle=w.vc||'#e5484d';x.lineWidth=u*.5;rr(-bw/2,-u*3,bw,u*6,u*1.2);x.stroke();text(w.v,0,0,sz,{w:900,col:w.vc||'#e5484d'});x.restore()}
+ const rr0=w.r||11,ns=w.ns||Math.max(3,rr0*.34),ny=w.ny||(rr0*.28+2.4),rs=w.rs||Math.max(2.6,rr0*.25);
+ if(w.name)text(w.name,0,R+u*ny,u*ns,{w:800,col:dk?'#fff':P.ink,max:w.maxw?W*w.maxw:null});
+ if(w.role)text(w.role,0,R+u*(ny+ns*.6+rs*.9),u*rs,{w:700,col:P.glow?P.acc:(onTerra()?'#fff':col),f:w.mono?'JetBrains Mono':null,max:w.maxw?W*w.maxw:null});
+ if(w.v&&w.vAt!=null&&lt>=w.vAt-(w.at||0)){const k=cl((lt-(w.vAt-(w.at||0)))/.2);x.save();x.translate(0,R+u*(w.vy||(ny+ns+rs*2+4)));x.rotate(-.1);x.scale(lerp(1.8,1,eo(k)),lerp(1.8,1,eo(k)));x.globalAlpha*=k;
+  const sz=u*5,bw=tw(w.v,sz,900)+u*5;x.strokeStyle=w.vc||'#e5484d';x.lineWidth=u*.7;rr(-bw/2,-u*4.2,bw,u*8.4,u*1.4);x.stroke();text(w.v,0,0,sz,{w:900,col:w.vc||'#e5484d'});x.restore()}
  x.restore()};
 // kit de marque : pastilles de couleur + polices
 WG.brand=(w,lt)=>{const X=PX(w),Y=PY(w),cw=W*.84,ch=u*48;x.save();enter(lt,X,Y);panel(-cw/2,-ch/2,cw,ch,u*3,{hot:true});text(w.title||'Kit de marque',-cw/2+u*5,-ch/2+u*6,u*4,{w:800,col:P.glow?'#fff':P.ink,al:'left'});
