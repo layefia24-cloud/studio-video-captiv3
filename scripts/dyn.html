@@ -209,6 +209,38 @@ WG.photo=(w,lt)=>{const im=IM[w.src];if(!im)return;const bw=W*(w.w||.6),bh=bw*im
  if(!w.bare)panel(-bw/2-u*1.2,-bh/2-u*1.2,bw+u*2.4,bh+u*2.4,u*2.6,{hot:w.hot});x.save();rr(-bw/2,-bh/2,bw,bh,u*2);x.clip();x.drawImage(im,-bw/2,-bh/2,bw,bh);x.restore();
  if(w.label){const lw=tw(w.label,u*3.2,800)+u*5;x.fillStyle=P.glow?P.acc:'#1d1d1f';rr(-lw/2,bh/2-u*3,lw,u*6.4,u*3.2);x.fill();text(w.label,0,bh/2+u*.2,u*3.2,{w:800,col:P.glow?'#000':'#fff'})}x.restore()};
 
+// capture d'écran dans un cadre, qui défile du haut vers le bas (page GitHub, site…)
+WG.shot=(w,lt)=>{const im=IM[w.src];if(!im)return;const bw=W*(w.w||.62),full=bw*im.height/im.width,bh=Math.min(full,W*(w.h||1.0));x.save();enter(lt,PX(w),PY(w),{from:.8});
+ panel(-bw/2-u*1,-bh/2-u*1,bw+u*2,bh+u*2,u*2.6,{hot:true,fill:'#0d1117'});x.save();rr(-bw/2,-bh/2,bw,bh,u*2);x.clip();
+ const k=eio(rp(lt,w.d??.5,(w.d??.5)+(w.dur||2.5)));const off=(full-bh)*k*(w.to??1);x.drawImage(im,-bw/2,-bh/2-off,bw,full);x.restore();
+ if(w.label){const lw=tw(w.label,u*3.2,800)+u*5;x.fillStyle=P.glow?P.acc:'#1d1d1f';rr(-lw/2,bh/2-u*3,lw,u*6.4,u*3.2);x.fill();text(w.label,0,bh/2+u*.2,u*3.2,{w:800,col:P.glow?'#000':'#fff'})}x.restore()};
+
+// grille du challenge (21 jours) : jours passés cochés, jour en cours qui pulse
+WG.days=(w,lt)=>{const X=PX(w),Y=PY(w),n=w.n||21,cols=w.cols||7,cur=w.cur||1,r=u*(w.r||4.2),g=r*2.7;const rows=Math.ceil(n/cols);
+ x.save();if(w.title)text(w.title,X,Y-rows*g/2-u*5,u*3.6,{w:800,col:P.glow?P.acc:(onTerra()?'#fff':P.acc),a:cl(lt/.2)});
+ for(let i=0;i<n;i++){const k=lt-i*.035;if(k<0)continue;const cx=X+(i%cols-(cols-1)/2)*g,cy=Y+(Math.floor(i/cols)-(rows-1)/2)*g;x.save();x.translate(cx,cy);const s=spring(cl(k/.3));x.scale(s,s);
+  const d=i+1,past=d<cur,now=d==cur;const light=onTerra()||P.glow||onDark();
+  if(now){const pu=1+.12*Math.sin(lt*7);x.fillStyle=P.glow?P.acc:(onTerra()?'#fff':P.acc);glowStroke(P.acc,u*3);x.beginPath();x.arc(0,0,r*pu,0,7);x.fill();x.shadowColor='transparent';
+   text(String(d),0,u*.2,r*.95,{w:900,col:P.glow?'#000':(onTerra()?P.acc:'#fff')})}
+  else if(past){x.fillStyle=P.glow?'rgba(198,255,61,.35)':(onTerra()?'rgba(255,255,255,.55)':P.accDim);x.beginPath();x.arc(0,0,r,0,7);x.fill();text('✓',0,u*.2,r*.9,{w:900,col:P.glow?'#000':(onTerra()?P.acc:P.acc)})}
+  else{x.strokeStyle=light?'rgba(255,255,255,.35)':'rgba(0,0,0,.2)';x.lineWidth=u*.35;x.beginPath();x.arc(0,0,r,0,7);x.stroke();text(String(d),0,u*.2,r*.75,{w:700,col:light?'rgba(255,255,255,.55)':'rgba(0,0,0,.35)'})}
+  x.restore()}x.restore()};
+
+// carte de profil avec bouton « S'abonner » qui se fait toucher
+WG.follow=(w,lt)=>{const X=PX(w),Y=PY(w),cw=W*(w.w||.84),ch=u*30;x.save();enter(lt,X,Y);const dk=P.glow||onDark();
+ panel(-cw/2,-ch/2,cw,ch,u*3,{fill:dk?'#16191a':'#fff',hot:true});const ax=-cw/2+u*12,ay=-u*3,ar=u*7.5;
+ const g=x.createLinearGradient(ax-ar,ay+ar,ax+ar,ay-ar);g.addColorStop(0,'#feda75');g.addColorStop(.5,'#d62976');g.addColorStop(1,'#4f5bd5');x.fillStyle=g;x.beginPath();x.arc(ax,ay,ar+u*.9,0,7);x.fill();
+ x.fillStyle=dk?'#16191a':'#fff';x.beginPath();x.arc(ax,ay,ar,0,7);x.fill();const im=w.img&&IM[w.img];
+ if(im){x.save();x.beginPath();x.arc(ax,ay,ar-u*.5,0,7);x.clip();const s=(ar*2.6)/im.width;x.drawImage(im,ax-im.width*s/2,ay-ar*1.05,im.width*s,im.height*s);x.restore()}
+ else{x.fillStyle=P.glow?P.acc:P.acc;x.beginPath();x.arc(ax,ay,ar-u*.6,0,7);x.fill();text(w.initiales||'IA',ax,ay+u*.3,u*5,{w:900,col:P.glow?'#000':'#fff'})}
+ text(w.name||'Challenge IA',-cw/2+u*23,-u*6,u*4.4,{w:900,col:dk?'#fff':'#111',al:'left'});text(w.sub||'',-cw/2+u*23,-u*.8,u*3,{w:500,col:dk?'#aaa':'#666',al:'left',max:cw-u*27});
+ const pr=(w.press??1.0),on=lt>=pr,bw=cw-u*10,bh=u*7.4,by=ch/2-u*8.5;const tap=lt-pr;const bs=tap>0&&tap<.25?1-.06*Math.sin(tap/.25*Math.PI):1;
+ x.save();x.translate(0,by);x.scale(bs,bs);x.fillStyle=on?(dk?'#2c2f30':'#efefef'):'#0095f6';rr(-bw/2,-bh/2,bw,bh,u*2);x.fill();
+ text(on?'Abonné(e) ✓':"S'abonner",0,u*.2,u*3.6,{w:800,col:on?(dk?'#fff':'#111'):'#fff'});x.restore();
+ if(tap>-.4&&tap<.5){const k=cl((tap+.4)/.4);x.save();x.globalAlpha=tap<0?k:1-cl(tap/.5);x.fillStyle='rgba(255,255,255,.85)';x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=u*.3;
+  const fx=bw*.18,fy=by+(tap<0?(1-k)*u*10:0);x.beginPath();x.arc(fx,fy,u*3*(tap>0?1+tap:1),0,7);x.fill();x.stroke();x.restore()}
+ x.restore()};
+
 // puces de commandes enchaînées
 WG.chips=(w,lt)=>{const X=PX(w),Y=PY(w),sz=u*(w.size||4.6);const items=w.items,ws=items.map(s=>tw(s,sz,700,'JetBrains Mono')+sz*1.6),arrow=u*7;
  const tot=ws.reduce((a,b)=>a+b,0)+arrow*(items.length-1);const vert=tot>W*.9;let cx=X-(vert?0:tot/2);let cy=Y-(vert?(items.length-1)*sz*1.6:0);

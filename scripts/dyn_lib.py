@@ -101,6 +101,7 @@ def bruitages(cfg, path):
                 for i, it in enumerate(w['items']): ev.append([it.get('at', at + i * w.get('stagger', .3)), 'ding', -4])
             elif k == 'comment':
                 for j in range(len(w['word'])): ev.append([at + w.get('type', .3) + .12 * j, 'tic', -8])
+            elif k == 'follow': ev.append([at, 'pop', -6]); ev.append([at + w.get('press', 1.0), 'clic', -2]); ev.append([at + w.get('press', 1.0) + .05, 'ding', -8])
             elif k == 'card': ev.append([at, 'pop', -4]); ev.append([at + .4, 'whoosh', -10])
             else: ev.append([at, 'pop', -6])
     ev.sort(); out = []
@@ -108,3 +109,12 @@ def bruitages(cfg, path):
         if not out or e[0] - out[-1][0] > .12: out.append([round(e[0], 2)] + e[1:])
     json.dump(out, open(path, 'w'))
     return out
+def shot(src, y=.3, w=.62, h=1.0, **k): return dict(k='shot', src=src, y=y, w=w, h=h, **k)
+def photo(src, y=.3, w=.6, **k): return dict(k='photo', src=src, y=y, w=w, **k)
+def days(cur, y=.3, title='CHALLENGE 21 JOURS', **k): return dict(k='days', cur=cur, y=y, title=title, **k)
+def follow(press, y=.3, name='Challenge IA', sub='21 jours pour maîtriser l’IA et ses secrets', img=None, **k):
+    # pas de photo de la mascotte dans l'avatar : elle est déjà à l'écran (jamais deux fois le même visage)
+    """carte de profil : le bouton « S'abonner » est touché press secondes après l'apparition de la carte"""
+    d = dict(k='follow', press=press, y=y, name=name, sub=sub, **k)
+    if img: d['img'] = img
+    return d

@@ -7,8 +7,9 @@ C'est le style par défaut des **2 à 3 vidéos par jour** qui construisent l'au
 - Les sous-titres s'affichent mot à mot. Le mot dit est en couleur pleine, les mots déjà dits sont atténués. Les mots-clés sont dans une boîte avec des poignées de sélection.
 - En haut, une interface animée change toutes les 0,5 à 1 s : cartes numérotées qui se retournent, avant/après avec volet, fenêtre de chat qui tape, liste qui se coche, réseau d'applis, terminal, compteur, courbe, tampon.
 - La fin est toujours la même :
-  1. le mot-clé se tape dans la case de commentaire, sur un clavier AZERTY ;
-  2. les notifications de messages s'empilent.
+  1. la carte de profil, dont le bouton « S'abonner » se fait toucher, avec la grille du challenge ;
+  2. le mot-clé se tape dans la case de commentaire, sur un clavier AZERTY ;
+  3. les notifications de messages s'empilent.
 - Pas de musique. La voix et des bruitages discrets suffisent.
 
 ## Les deux palettes, à alterner d'une vidéo à l'autre
@@ -34,6 +35,41 @@ Change de fond à chaque scène (`bg`) : c'est la coupe franche qui donne le ryt
 
 - Pour une nouvelle pose : un autocollant sur fond blanc pur se découpe le long de son contour blanc. Ne télécharge pas de modèle de détourage.
 
+## Le script : challenge 21 jours
+Chaque vidéo quotidienne fait partie du **challenge « 21 jours pour maîtriser l'IA et ses secrets »**. Demande le numéro du jour, ne le devine pas : plusieurs vidéos peuvent partager le même jour.
+
+Ordre du script :
+1. **Le hook**, en premier, sans « Challenge IA. » devant.
+2. Une ou deux phrases, puis le rappel du jour : « N'oublie pas : on est au premier jour du challenge vingt et un jours pour maîtriser l'IA et ses secrets. » Si une autre vidéo du même jour est déjà sortie : « on est toujours au premier jour ».
+3. Le corps.
+4. La fin, toujours en deux temps : « Abonne-toi et regarde les autres vidéos du challenge. Et si t'es déjà abonné, commente MOT pour recevoir le lien / le guide / les prompts. »
+
+À l'écran :
+- au rappel du jour : `big('JOUR N')` et `days(N)` (grille des 21 jours : jours passés cochés, jour en cours qui pulse) ;
+- à « Abonne-toi » : `follow(...)`, la carte de profil dont le bouton « S'abonner » se fait toucher ; l'avatar est un badge « IA », jamais le visage de la mascotte, qui est déjà à l'écran ;
+- au commentaire : `comment(...)` et `notifs(...)`.
+
+## Les vraies images
+Montre ce dont on parle avec de vraies images, pas seulement des interfaces dessinées.
+
+**Images envoyées par la personne** (logos, icônes des réseaux) : utilise-les en premier.
+
+**Dépôt GitHub, skill, site d'un outil** : capture-les toi-même avec `scripts/images_web.cjs`.
+- `node images_web.cjs page <url> page.png` donne la page en format téléphone, en thème sombre.
+- `node images_web.cjs section <url> "Install" install.png 400` donne une section du README : installation, liste des skills.
+- `shot(...)` affiche une capture haute qui défile dans un cadre.
+
+**Illustrations** (graphiques, bureau, studio, agenda) :
+1. `node images_web.cjs pinterest "<requête>" <nom>` donne une planche numérotée.
+2. Regarde la planche et choisis.
+3. `node images_web.cjs telecharger <nom> 3,7 <dossier>` télécharge les images choisies.
+4. Affiche-les avec `photo(...)`, ou en haut d'une carte avec `card(..., img=...)`.
+
+Règles :
+- pas de visage de tiers : prends des objets, des écrans, des mains ;
+- un site qui bloque les robots (par exemple l'aide d'OpenAI) : n'insiste pas, prends l'image envoyée par la personne ;
+- une page qui demande un compte (claude.ai, réglages de ChatGPT) : ne te connecte pas, dessine l'interface avec `chat`, `lst` ou `term`.
+
 ## Fabriquer
 1. **Script** : comme pour toute vidéo non publicitaire (pack `ig-*`, `ig_fr.py hook / beats / human / detect`, voir SKILL.md, étape 2).
 2. **Voix** : `voix_studio.py voix.txt --voix-prete captiv_femme_pub`, puis `voix_cri.py`.
@@ -48,8 +84,8 @@ Change de fond à chaque scène (`bg`) : c'est la coupe franche qui donne le ryt
      - `n=-1` donne la dernière occurrence.
      - Les élisions sont ignorées : `t('installer')` trouve « l'installer ».
    - **Scènes** : `B(t, fond, pose, [éléments], flash=True)` crée une scène.
-     - Éléments : `big`, `card`, `wipe`, `pill`, `app`, `lst`, `chips`, `stamp`, `chat`, `comment`, `notifs`.
-     - Autres éléments, à passer en `dict(k=...)` : `network`, `dash`, `docs`, `brand`, `chart`, `term`, `counter`, `price`, `repo`, `photo`.
+     - Éléments : `big`, `card`, `wipe`, `pill`, `app`, `lst`, `chips`, `stamp`, `chat`, `comment`, `notifs`, `photo`, `shot`, `days`, `follow`.
+     - Autres éléments, à passer en `dict(k=...)` : `network`, `dash`, `docs`, `brand`, `chart`, `term`, `counter`, `price`, `repo`.
    - **Réglages communs à tous les éléments** :
      - `at` : apparition ;
      - `until` : disparition sèche ;
