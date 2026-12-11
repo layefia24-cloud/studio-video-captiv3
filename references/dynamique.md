@@ -42,12 +42,33 @@ Ordre du script :
 1. **Le hook**, en premier, sans « Challenge IA. » devant.
 2. Une ou deux phrases, puis le rappel du jour : « N'oublie pas : on est au premier jour du challenge vingt et un jours pour maîtriser l'IA et ses secrets. » Si une autre vidéo du même jour est déjà sortie : « on est toujours au premier jour ».
 3. Le corps.
-4. La fin, toujours en deux temps : « Abonne-toi et regarde les autres vidéos du challenge. Et si t'es déjà abonné, commente MOT pour recevoir le lien / le guide / les prompts. »
+4. La fin, toujours en deux temps : « Abonne-toi et regarde les autres vidéos du challenge. Et commente mot pour recevoir les cinq skills (le lien, les onze prompts…) tout de suite, si t'es abonné. »
+
+### Le mot à commenter : bien prononcé, en grand
+- Dans `voix.txt`, écris le mot **en minuscules** (« commente photo »), jamais en capitales : la voix lit les capitales lettre par lettre ou les déforme (« commande peu d'auto », « comment te skiller »). Dans le build, `t = T(W); mot_cta(W, t)` l'affiche en MAJUSCULES dans les sous-titres.
+- **Vérifie toujours la prononciation** : transcris la voix finie (`prepare.py --words`) et lis la fin. Si le mot n'est pas reconnu (« clone » entendu « Claude »), change la tournure (« commente clone, comme un clone d'appli, … »), régénère et retranscris.
+- Pour remplacer seulement la fin d'une voix déjà validée : génère la nouvelle phrase seule, coupe l'ancienne voix juste avant « Et si t'es… » et colle la nouvelle 0,25 s après ; puis contrôle « cri », `prepare.py`, alignement, et recale les mots de la fin sur la transcription brute.
+- Les 3 dernières secondes au moins : le mot en très grand et l'illustration de ce que la personne reçoit :
+  ```python
+  fin, tf = fin_recompense(t, 'MOT')
+  b.append(B(t('commente') - .2, 'cream', 'pouce', [comment('MOT', y=.4, type=.3)]))
+  b.append(B(tf, 'char', 'pouce', recompense('MOT', [dict(t='Le lien', icon='🔗'), ...], tf, y=.2, sous='le lien, en DM, tout de suite'), flash=True))
+  ecrire(..., fin=fin)
+  ```
+  `y=.2` en terra, `y=.1` en neon (les sous-titres neon sont plus haut). Des noms de carte courts (10 lettres environ).
+
+### Skills, agents, personnes citées
+- **Chaque skill ou agent a son identité** : `persona(emo='🦥', name='Ponytail', role='le dev senior paresseux', r=20)` (pastille + emoji + nom + rôle), montrée en grand quand on le présente. Pour une liste (« onze skills, chacun son travail »), une grille de petites identités (`r=6` à `9`).
+- **Toujours la photo des personnes citées** (Hormozi, Jobs, Thiel…) au moment où leur nom est dit : `persona(img='gens/hormozi.jpg', name='Alex Hormozi', role='Offres', r=21)`. Recadre la photo sur le visage (carré, 480 px).
+- `at` est toujours un temps absolu de la vidéo (`t('mot')`), jamais relatif à la scène.
+
+### Rythme
+Très dynamique, comme les vidéos de référence : une nouvelle scène toutes les 1,5 à 2 s, chacune déclenchée par un mot (`t('mot')`). La caméra bouge à chaque scène (zoom, glissé, petite rotation, alternés) et un « whoosh » marque chaque changement. Une scène qui reste plus de 3 s doit recevoir un nouvel élément.
 
 À l'écran :
 - au rappel du jour : `big('JOUR N')` et `days(N)` (grille des 21 jours : jours passés cochés, jour en cours qui pulse) ;
 - à « Abonne-toi » : `follow(...)`, la carte de profil dont le bouton « S'abonner » se fait toucher ; l'avatar est un badge « IA », jamais le visage de la mascotte, qui est déjà à l'écran ;
-- au commentaire : `comment(...)` et `notifs(...)`.
+- au commentaire : `comment(...)` puis le plan final `recompense(...)` (voir ci-dessus).
 
 ## Les vraies images
 Montre ce dont on parle avec de vraies images, pas seulement des interfaces dessinées.
@@ -109,6 +130,8 @@ Points qui ont posé problème et qu'il faut vérifier :
 - Aucun texte sur le visage d'une photo ou de la mascotte : un tampon va sur le vêtement, une pastille au-dessus de la tête.
 - Les éléments qui ont `sc` ne doivent pas sortir de l'écran : réduis `w` en même temps.
 - Une scène ne reste jamais vide plus de 0,5 s : mets un élément dès le début de la scène, puis le suivant avec `at`.
-- La fin ne dépasse pas la dernière notification de plus de 1,4 s : au-delà, le contrôle « silence » échoue.
+- La fin ne dépasse pas le dernier mot de plus de 1,4 s, sauf le plan de récompense (au moins 3 s, calculé par `fin_recompense`).
+- Le mot à commenter est bien entendu dans la transcription, et en MAJUSCULES à l'écran.
+- Les identités et photos sont grandes (pastille `r` ≥ 15 quand elle est seule) et aucun sous-titre ne passe dessus.
 - Un chiffre inventé pour illustrer (chances, prix) est marqué « Exemple ».
 - Les notifications de fin restent neutres (« Nouveau commentaire », « Nouveau message ») : pas de faux témoignage, pas de faux nom de client.
