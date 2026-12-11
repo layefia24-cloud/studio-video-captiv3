@@ -133,7 +133,7 @@ def recompense(mot, items, tf, y=.2, sous='en DM, tout de suite', dw=None):
     """plan final : le mot à commenter en très grand, les documents reçus (items : t, icon) et la mention « en DM »"""
     dw = dw or min(.3, .86 / (len(items) * .82 + .2))   # cartes aussi grandes que possible
     return [big(mot, y=y, size=21, box=True, rays=True), dict(k='docs', items=items, y=y + .08 + dw * .366, dw=dw, at=tf + .35),
-            pill(sous, y=y + .11 + dw * .73, at=tf + .9, size=4.6)]
+            pill(sous, y=y + .165 + dw * .73, at=tf + .9, size=4.6)]
 def mot_cta(W, t, n=1):
     """le mot à commenter est écrit en minuscules dans voix.txt (pour que la voix le prononce comme un mot) :
     on l'affiche en MAJUSCULES dans les sous-titres"""
