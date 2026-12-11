@@ -52,6 +52,15 @@ Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au prem
 - les palettes `neon` et `terra`, en alternance d'une vidéo à l'autre.
 
 Méthode : `references/dynamique.md`. Modèle : `references/exemple-dynamique.py`. Rendu : `bash scripts/dyn_rendu.sh <dossier> <nom>`.
+**Le même style dynamique sert aussi aux vidéos sans visage éducatives, avec mascotte et e-commerce** (produit ou offre sans visage). Suis le skill `videos-educatives-dynamiques` (`.claude/skills/videos-educatives-dynamiques/SKILL.md`). Il demande :
+- une scène toutes les 1,5 à 2 s ;
+- les vraies images et preuves ;
+- une identité par skill, agent, outil ou bénéfice produit (`persona`) ;
+- la photo des personnes citées ;
+- la prononciation du mot à commenter vérifiée par transcription ;
+- au moins 3 s de fin avec le mot en très grand et ce qu'on reçoit (`recompense`).
+
+Outils de la voix : `calme.sh` (zones criées), `fin_voix.sh` (remplacer seulement la fin), `aligne.py` et `recale_fin.py` (mots exacts et temps de la fin).
 **Vidéo d'inspiration** (« je veux ce style de montage pour ma vidéo ») : suis `references/remake.md`. Par défaut, on **s'inspire** : on tire la recette de style (rythme, typo, effets signature) avec reanimate (`outils/reanimate/`), puis la scène `remake` (`scripts/remake.js`) la rejoue sur les mots de l'utilisateur, à ses couleurs (`palette.py` → `colors`), avec des effets choisis pour sa niche et ses propres images. La copie fidèle des animations reste possible s'il la demande. On vérifie toujours côte à côte avec l'inspiration.
 
 **Rendu premium à ombres** (« interface en haut, personne en bas », cartes blanches qui flottent sur un fond papier, sous-titre en pastille noire) : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`, modèle `references/exemple-ombres-9x16.json`). Plein écran de cartes 2 s maximum, puis retour à la personne. Règles de goût des ombres et des animations : skills d'Emil Kowalski dans `outils/emil-skills/`.

@@ -5,7 +5,7 @@ D = '/chemin/vers/projets'  # contient photo/ (voix_finale.wav, work/words.json,
 W = mots(f'{D}/photo/work/words.json', fusions=[(['slash', 'identity', 'lock'], '/identitylock'), (['slash', 'studio', 'quality'], '/studioquality'),
          (['slash', 'upscale'], '/upscale'), (['slash', 'clean', 'up'], '/cleanup'), (['slash', 'pose', 'only'], '/poseonly')],
          corr={'chatgpt': 'ChatGPT', 'ia': 'IA'})
-t = T(W)
+t = T(W); mot_cta(W, t)   # voix.txt dit « commente photo » (minuscules, bien prononcé) : affiché PHOTO
 P = 'ph/'
 b = []
 # hook : avant/après tout de suite
@@ -33,8 +33,11 @@ b.append(B(t('enchaîner') - .1, 'panel', 'mains', [chips(['/cleanup', '/studioq
           wipe(P + 'A.jpg', P + 'B.jpg', y=.33, w=.42, d=t('studio', 3) - t('enchaîner') + .2, len=.8)]))
 b.append(B(t('Deux', 2) - .05, 'black', 'bras_croises', [big('2 mots', y=.18, size=20, box=True), big('0 photographe', y=.36, size=12, col='acc', at=t('Zéro'))], flash=True))
 b.append(B(t('texte') - .1, 'dark', 'mains', [dict(k='docs', items=[dict(t='Le prompt', icon='📋'), dict(t='+10 codes', icon='🔑'), dict(t='Exemples', icon='🖼️')], y=.26)]))
-fin, tn = fin_cta(t, 'PHOTO', notifs=3)
-b.append(B(t('Commente') - .3, 'dark', 'pouce', [comment('PHOTO', y=.27, type=.3, out=tn - .15), notifs([dict(t='Nouveau commentaire', s='PHOTO', at=tn), dict(t='Nouveau message', s='Voici tes 15 codes photo 📸', at=tn + .35, icon='msg'), dict(t='Nouveau message', s='Le prompt à coller + les exemples', at=tn + .7, icon='msg')], y=.14, at=tn)]))
+# fin : on tape le mot en commentaire, puis au moins 3 s avec le mot en très grand et ce qu'on reçoit
+fin, tf = fin_recompense(t, 'PHOTO')
+b.append(B(t('commente') - .2, 'dark', 'pouce', [comment('PHOTO', y=.27, type=.3)]))
+b.append(B(tf, 'black', 'pouce', recompense('PHOTO', [dict(t='Le guide', icon='📸'), dict(t='À coller', icon='📋'), dict(t='+ 10 codes', icon='✨')],
+          tf, y=.1, sous='guide + 10 codes, en DM'), flash=True))
 cfg = ecrire(f'{D}/proj/photo.json', 'neon', W, b, fin=fin,
              cles=[('photographe', 1), ('cinq', 1), ('/identitylock', 1), ('/studioquality', 1), ('/upscale', 1), ('/cleanup', 1), ('Disparu', 1),
                    ('/poseonly', 1), ('Zéro', 1), ('PHOTO', -1)])
