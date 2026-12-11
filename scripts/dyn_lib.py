@@ -1,0 +1,110 @@
+"""Aide au montage « dynamique » (moteur dyn.html) : mots minutés, recherche d'un mot,
+mots-clés encadrés, fin avec commentaire + DM, écriture de la config.
+
+  from dyn_lib import *
+  W = mots('dossier/work/words.json', fusions=[(['slash','clean','up'], '/cleanup')])
+  t = T(W)                       # t('Commente') -> début du mot ; t('Un', 2) -> 2e « Un »
+  beats = [B(0, 'dark', 'serieuse', [big('CHALLENGE IA', y=.2)]), ...]
+  ecrire('config.json', 'neon', W, beats, cles=[('photographe',1)], fin=fin_cta(t, 'PHOTO'))
+"""
+import json, re, unicodedata
+
+def _n(s):  # minuscules, sans accents ni ponctuation, sans élision (« l'installer » -> « installer »)
+    s = ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('’', "'")) if unicodedata.category(c) != 'Mn' and (c.isalnum() or c == "'"))
+    return re.sub(r"^(?:[a-z]|qu|jusqu|lorsqu|puisqu)'", '', s).replace("'", '')
+
+def mots(path, fusions=(), corr=None):
+    """lit words.json [[mot, début, fin]], recolle la ponctuation isolée, fusionne des suites de mots
+    (« slash clean up » -> « /cleanup ») et corrige l'orthographe affichée (corr={'chatgpt': 'ChatGPT'})"""
+    corr = corr or {}
+    out = []
+    for w, s, e in json.load(open(path)):
+        w = w.replace('«', '').replace('»', '').strip()
+        if not w: continue
+        if out and (w[:1] in "'-" or re.fullmatch(r'[?!.,:;]+', w)):
+            out[-1][0] += ('' if w[:1] in "'-" else ' ' if w in '?:!;' else '') + w; out[-1][2] = e; continue
+        out.append([w, s, e])
+    res, i = [], 0
+    while i < len(out):
+        for toks, disp in fusions:
+            n = len(toks)
+            if [_n(x[0]) for x in out[i:i + n]] == [_n(t) for t in toks]:
+                last = out[i + n - 1][0]; p = last[len(re.sub(r'[\s?!.,:;]+$', '', last)):]
+                res.append([disp + p, out[i][1], out[i + n - 1][2]]); i += n; break
+        else:
+            res.append(out[i]); i += 1
+    for o in res:
+        k = re.sub(r'[\s?!.,:;]+$', '', o[0]); p = o[0][len(k):]
+        if k.lower() in corr: o[0] = corr[k.lower()] + p
+    return res
+
+class T:
+    def __init__(self, W): self.W = W
+    def idx(self, word, n=1):
+        k = 0; seq = list(enumerate(self.W))
+        if n < 0: seq, n = seq[::-1], -n   # -1 : dernière occurrence
+        for i, w in seq:
+            a, b = _n(w[0]), _n(word)
+            if a == b or (a.startswith(b) and len(b) > 3):
+                k += 1
+                if k == n: return i
+        raise KeyError(f'{word} n°{n}')
+    def __call__(self, word, n=1, end=False):
+        w = self.W[self.idx(word, n)]; return round(w[2] if end else w[1], 2)
+    def last(self): return self.W[-1][2]
+
+def B(t, bg, pose, w, **k):
+    d = dict(t=round(t, 2), bg=bg, pose=pose, w=w); d.update(k); return d
+
+def fin_cta(t, mot, n=1, notifs=1):
+    """fin de vidéo : le mot se tape au début de « Commente », les notifications arrivent toutes les 0,35 s,
+    puis 1,4 s de tenue (au-delà, le contrôle « silence » échoue). Rend (durée, heure de la 1re notification)."""
+    tc = t('Commente', n); tn = tc + .3 + .12 * len(mot) + .5
+    return round(max(t.last() + 1.2, tn + .35 * (notifs - 1) + 1.4), 2), round(tn, 2)
+
+def ecrire(path, palette, W, beats, cles=(), fin=None, mascotte=None, **k):
+    t = T(W)
+    hl = sorted({t.idx(w, n) for w, n in cles})
+    cfg = dict(width=1080, height=1920, fps=30, palette=palette, duration=fin or round(t.last() + 1.5, 2),
+               words=W, hl=hl, beats=sorted(beats, key=lambda b: b['t']), mascot=mascotte or MASCOTTE)
+    cfg.update(k)
+    json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=0)
+    return cfg
+
+MASCOTTE = {'poses': {p: f'mascotte/{p}.png' for p in ['bras_croises', 'mains', 'pensive', 'pouce', 'serieuse']}}
+
+# raccourcis d'éléments
+def big(text, y=.3, size=18, **k): return dict(k='big', text=text, y=y, size=size, **k)
+def card(n, code, title, sub='', y=.27, **k): return dict(k='card', n=n, code=code, title=title, sub=sub, y=y, **k)
+def wipe(a, b, y=.27, w=.5, **k): return dict(k='wipe', a=a, b=b, y=y, w=w, **k)
+def pill(text, y=.45, **k): return dict(k='pill', text=text, y=y, **k)
+def app(glyph, y=.2, size=20, **k): return dict(k='app', glyph=glyph, y=y, size=size, **k)
+def lst(items, y=.27, **k): return dict(k='list', items=items, y=y, **k)
+def chips(items, y=.2, **k): return dict(k='chips', items=items, y=y, **k)
+def stamp(text, y=.3, **k): return dict(k='stamp', text=text, y=y, **k)
+def chat(msgs, y=.27, **k): return dict(k='chat', msgs=msgs, y=y, **k)
+def comment(word, y=.27, **k): return dict(k='comment', word=word, y=y, **k)
+def notifs(items, y=.2, **k): return dict(k='notifs', items=items, y=y, **k)
+
+def bruitages(cfg, path):
+    """bruitages posés d'après les éléments : whoosh au changement de fond, pop à l'arrivée d'un élément,
+    whoosh au volet avant/après, tic pour le mot-clé tapé, ding pour une notification ou un tampon"""
+    ev, bg = [], None
+    for b in cfg['beats']:
+        if b.get('bg') != bg and bg is not None: ev.append([b['t'], 'whoosh', -6])
+        bg = b.get('bg')
+        for w in b.get('w', []):
+            at = w.get('at', b['t']); k = w['k']
+            if k == 'wipe': ev.append([at + w.get('d', .5), 'whoosh', -4])
+            elif k == 'stamp': ev.append([at + .05, 'ding', -3])
+            elif k == 'notifs':
+                for i, it in enumerate(w['items']): ev.append([it.get('at', at + i * w.get('stagger', .3)), 'ding', -4])
+            elif k == 'comment':
+                for j in range(len(w['word'])): ev.append([at + w.get('type', .3) + .12 * j, 'tic', -8])
+            elif k == 'card': ev.append([at, 'pop', -4]); ev.append([at + .4, 'whoosh', -10])
+            else: ev.append([at, 'pop', -6])
+    ev.sort(); out = []
+    for e in ev:  # pas deux sons à moins de 0,12 s
+        if not out or e[0] - out[-1][0] > .12: out.append([round(e[0], 2)] + e[1:])
+    json.dump(out, open(path, 'w'))
+    return out

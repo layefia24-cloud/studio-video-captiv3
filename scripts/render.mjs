@@ -3,6 +3,7 @@
 // Usage (run from your project folder):
 //   node <skill>/scripts/render.mjs --config config.json --out sortie.mp4 [--audio voix.wav]
 //   node <skill>/scripts/render.mjs --config config.json --stills 0.5,2,4.2 --out apercu   (images de contrôle)
+//   --engine dyn.html : moteur « dynamique » (contenus quotidiens, mascotte, fonds qui changent)
 // Needs: Node 18+, `npm i puppeteer-core` (in this scripts folder or your project), ffmpeg, Chrome/Chromium.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import {spawn,execSync} from 'child_process'; import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -22,7 +23,7 @@ const port=srv.address().port;
 const b=await puppeteer.launch({executablePath:chrome,args:chromeArgs,headless:true});
 const p=await b.newPage();p.on('pageerror',e=>console.log('ERREUR page:',e.message));
 const cfg=JSON.parse(fs.readFileSync(cfgPath,'utf8'));await p.setViewport({width:cfg.width||1080,height:cfg.height||1920});
-await p.goto(`http://localhost:${port}/__engine/engine.html?config=/${cfgPath}`,{timeout:120000});await p.waitForFunction('window.READY',{timeout:120000});
+await p.goto(`http://localhost:${port}/__engine/${A.engine||'engine.html'}?config=/${cfgPath}`,{timeout:120000});await p.waitForFunction('window.READY',{timeout:120000});
 const grab=async t=>{const d=await p.evaluate(async t=>{await window.seek(t);return document.getElementById('c').toDataURL('image/jpeg',.92)},t);return Buffer.from(d.split(',')[1],'base64')};
 if(A.stills){for(const t of String(A.stills).split(','))fs.writeFileSync(`${out}_${t}.jpg`,await grab(+t));console.log('Images écrites :',out+'_*.jpg')}
 else{const D=await p.evaluate('window.DUR'),fps=cfg.fps||30,N=Math.round(D*fps);

@@ -44,6 +44,14 @@ Affiche à l'utilisateur les lignes ✓ / ✗ du script. Si npm ou pip sont bloq
 Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au premier usage : dans Claude, l'accès réseau doit autoriser `huggingface.co` et `*.hf.co` (ou tous les domaines), dans Paramètres → Capacités, puis une **nouvelle** session. S'il reste bloqué, propose à l'utilisateur d'enregistrer sa propre voix.
 
 ## 4. Fabriquer
+**Contenus quotidiens non publicitaires** (2 à 3 vidéos par jour pour construire l'audience : veille « Challenge IA », astuces, listes d'outils) : style **dynamique** par défaut, moteur `scripts/dyn.html` :
+- la mascotte en bas (poses dans `references/mascotte/`) ;
+- des sous-titres mot à mot, avec les mots-clés dans une boîte ;
+- une interface animée qui change toutes les 0,5 à 1 s ;
+- une fin avec le mot-clé tapé en commentaire, puis les messages qui arrivent ;
+- les palettes `neon` et `terra`, en alternance d'une vidéo à l'autre.
+
+Méthode : `references/dynamique.md`. Modèle : `references/exemple-dynamique.py`. Rendu : `bash scripts/dyn_rendu.sh <dossier> <nom>`.
 **Vidéo d'inspiration** (« je veux ce style de montage pour ma vidéo ») : suis `references/remake.md`. Par défaut, on **s'inspire** : on tire la recette de style (rythme, typo, effets signature) avec reanimate (`outils/reanimate/`), puis la scène `remake` (`scripts/remake.js`) la rejoue sur les mots de l'utilisateur, à ses couleurs (`palette.py` → `colors`), avec des effets choisis pour sa niche et ses propres images. La copie fidèle des animations reste possible s'il la demande. On vérifie toujours côte à côte avec l'inspiration.
 
 **Rendu premium à ombres** (« interface en haut, personne en bas », cartes blanches qui flottent sur un fond papier, sous-titre en pastille noire) : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`, modèle `references/exemple-ombres-9x16.json`). Plein écran de cartes 2 s maximum, puis retour à la personne. Règles de goût des ombres et des animations : skills d'Emil Kowalski dans `outils/emil-skills/`.
