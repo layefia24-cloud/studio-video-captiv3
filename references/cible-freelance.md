@@ -50,3 +50,6 @@ Beaucoup de clients refusent de se filmer : ajoute à ton offre des vidéos sans
 - **Recyclage de lives et podcasts** : 10 courts par épisode (`courts.py`), au forfait mensuel.
 - **Catalogue vidéo** pour une boutique : une vidéo par produit (`catalogue.py`), mise à jour à chaque arrivage.
 - **Tutoriels** pour un logiciel ou un service (`tutoriel.py`) : aide client, formation des équipes.
+- **Pack créateur** : la vidéo, sa miniature, sa couverture et un carrousel (`visuels.py`), à la marque du client.
+- **Version anglaise** d'une vidéo (`traduire.py`), vendue en option.
+- **Abonnement « la semaine »** : 3 à 5 vidéos par semaine préparées avec `lot.py` (planning partagé, état, livraison et lien de validation pour chaque vidéo).

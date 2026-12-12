@@ -27,6 +27,9 @@ voix, formats). Ensuite, plus jamais ces questions.
 | Une vidéo longue (live, interview, podcast) | Plusieurs courts | `courts.py` (transcrire, moments, fabriquer) |
 | Un tableau de produits (CSV) | Une vidéo par produit | `catalogue.py` (preparer, fabriquer) |
 | Une capture d'écran | Tutoriel avec zooms et étapes | `tutoriel.py` |
+| Un titre, un .md de diapos ou une ressource | Miniature + couverture, carrousel, fiche en image | `visuels.py` (miniature, carrousel, fiche) |
+| Une vidéo finie | La même vidéo dans une autre langue | `traduire.py` (preparer, fabriquer) |
+| 5 sujets pour la semaine | 5 dossiers, planning, légendes, livraison | `lot.py` (nouveau, etat, legendes, livrer) |
 
 ## 2. La seule question
 Écris le script toi-même (3 hooks notés en interne, tu gardes le meilleur ; `ig_fr.py` comme d'habitude), puis
