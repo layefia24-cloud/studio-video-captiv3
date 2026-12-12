@@ -78,6 +78,12 @@ elif a.script and has_a:
         seg, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(np.frombuffer(raw, np.float32), language=a.lang)
         n = lambda t: re.findall(r"[a-z0-9]+", ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if unicodedata.category(c) != 'Mn'))
         heard, want = n(' '.join(s.text for s in seg)), n(open(a.script).read())
+        # les nombres : Whisper écrit « 24 », le script « vingt-quatre » / « twenty-four » : on les met de côté
+        NB = set('zero un une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt trente '
+                 'quarante cinquante soixante cent cents mille million millions et one two three four five six seven eight nine ten '
+                 'eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy '
+                 'eighty ninety hundred thousand'.split())
+        heard = [w for w in heard if not w.isdigit()]; want = [w for w in want if w not in NB and not w.isdigit()]
         import difflib
         ratio = difflib.SequenceMatcher(None, heard, want).ratio()
         ok(ratio >= 0.85, f"la voix suit le script à {ratio * 100:.0f} % (noms de marque mis à part)")

@@ -293,7 +293,8 @@ def main():
         genre = voix_pretes().get(a.voix_prete, {}).get('genre')
         a.voix = preparer_voix_prete(a.voix_prete)
         a.moteur = 'voxcpm2'
-    texte = prononciation(' '.join(texte.split()), genre)
+    # les corrections de prononciation sont écrites pour le français
+    texte = prononciation(' '.join(texte.split()), genre) if a.langue == 'fr' else ' '.join(texte.split())
     if a.moteur.lower() in NON_COMMERCIAL:
         print(f'⚠ Le moteur « {a.moteur} » a des poids sous licence NON COMMERCIALE : '
               'pas pour une pub ni une vidéo qui vend. Utilise voxcpm2.', file=sys.stderr)
