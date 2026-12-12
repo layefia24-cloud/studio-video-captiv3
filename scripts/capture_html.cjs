@@ -12,6 +12,10 @@ const fs = require('fs');
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(150);
     await p.screenshot({path: t.out, fullPage: !!t.page_entiere});
+    if (t.blocs) {  // haut de chaque bloc (titre, paragraphe, ligne de liste…) pour couper les pages entre deux blocs
+      const b = await p.evaluate(s => [...document.querySelectorAll(s)].map(e => [Math.round(e.getBoundingClientRect().top + scrollY), /^H[1-4]$/.test(e.tagName) ? 1 : 0]), t.blocs);
+      fs.writeFileSync(t.out + '.blocs.json', JSON.stringify(b));
+    }
     const deb = await p.evaluate(() => [...document.querySelectorAll('[data-ajuste]')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).length);
     console.log(t.out + (deb ? `  ⚠ ${deb} bloc(s) de texte trop long(s)` : ''));
     await p.close();

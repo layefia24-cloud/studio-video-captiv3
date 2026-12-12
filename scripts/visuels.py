@@ -252,16 +252,21 @@ a{{color:{acc_clair};text-decoration:none;font-weight:700}}
 <div class=bd>{md_html(corps.replace('https://', ''))}</div><div class=ft><span>{html.escape(C['handle'] or C['nom'])}</span><span>Ressource {html.escape(a.mot.lower())}</span></div>'''
     out = os.path.abspath(a.out); os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     p = out[:-4] + '.html'; open(p, 'w').write(doc)
-    capturer([dict(html=p, out=out, w=1080, h=1350, page_entiere=True)]); os.remove(p)
+    capturer([dict(html=p, out=out, w=1080, h=1350, page_entiere=True, blocs='.bd h2,.bd h3,.bd p,.bd li,.bd pre,.card,.ft')]); os.remove(p)
     if a.pages:
         from PIL import Image
-        import numpy as np
-        im = Image.open(out).convert('RGB'); g = np.asarray(im.convert('L')).astype(int); H = im.height; k = 0; y = 0
+        im = Image.open(out).convert('RGB'); H = im.height; k = 0; y = 0
+        d = {}
+        for top, tit in json.load(open(out + '.blocs.json')): d[top] = max(d.get(top, 0), tit)
+        bl = sorted(d.items()); os.remove(out + '.blocs.json')
         while y < H - 20:
             fin = min(H, y + 1350)
-            if fin < H:  # coupe sur une ligne vide (pas au milieu d'un texte), en remontant jusqu'à 300 px
-                for c in range(fin, fin - 300, -1):
-                    if g[c - 6:c, 60:1020].std() < 2: fin = c; break
+            if fin < H:  # coupe juste au-dessus d'un bloc ; un titre reste avec ce qui le suit
+                cands = [(top, tit) for top, tit in bl if y + 300 < top - 16 <= fin]
+                if cands:
+                    top, _ = cands[-1]; idx = bl.index(cands[-1])
+                    while idx > 0 and bl[idx - 1][1] and bl[idx - 1][0] > y + 300: idx -= 1; top = bl[idx][0]
+                    fin = top - 16
             k += 1; pg = Image.new('RGB', (1080, 1350), C['clair']); pg.paste(im.crop((0, y, 1080, fin)), (0, 0))
             pg.save(out[:-4] + f'_{k}.png'); y = fin
         print(f'{k} pages 1080×1350 : {out[:-4]}_N.png')
