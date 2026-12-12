@@ -169,7 +169,12 @@ def construire(build_path):
     from dyn_lib import mots, T, B, ecrire, bruitages, photo, big, pill, lst, chat, stamp
     d = os.path.dirname(os.path.abspath(build_path)); s = os.path.basename(d)
     P = json.load(open(os.path.join(d, 'produit.json')))
-    W = mots(os.path.join(d, 'work', 'words.json'), corr={P['mot'].lower(): P['mot'], P.get('mot_voix', P['mot']).lower(): P['mot']})
+    W = mots(os.path.join(d, 'work', 'words.json'))
+    # le mot de l'appel en majuscules, seulement dans la dernière phrase (pas dans le nom du produit)
+    nu = lambda x: unicodedata.normalize('NFD', x).encode('ascii', 'ignore').decode().lower().strip('.,!?;:«» ')
+    for k in range(len(W) - 1, -1, -1):
+        if nu(W[k][0]) == nu(P['mot']):
+            W[k][0] = P['mot'] + W[k][0][len(W[k][0].rstrip('.,!?;:')):]; break
     t = T(W)
     # début de chaque phrase (ponctuation finale dans les mots alignés sur voix.txt)
     starts, nouvelle = [], True

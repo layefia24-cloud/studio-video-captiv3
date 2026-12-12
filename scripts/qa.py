@@ -65,7 +65,7 @@ else:
     ok(m['input_tp'] <= TP + 0.3, f"crête {m['input_tp']:.1f} dBTP (max {TP:g})")
     r3 = subprocess.run([FF, '-hide_banner', '-nostats', '-i', a.video, '-vn', '-af', 'silencedetect=n=-45dB:d=1.6', '-f', 'null', '-'], capture_output=True, text=True).stderr
     sil = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r3)]
-    sil = [s for s in sil if 0.5 < s < dur - 2.5]
+    sil = [s for s in sil if 0.5 < s < dur - 3.6]  # la fin (mot + récompense) dure 3 s ou plus
     ok(not sil, "aucun silence de plus de 1,6 s" + ('' if not sil else ' : à ' + ', '.join(f'{s:.1f} s' for s in sil)))
 
 if a.script and has_a and a.lang in ('wo', 'wof'):
