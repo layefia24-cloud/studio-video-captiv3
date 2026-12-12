@@ -7,6 +7,7 @@ L'utilisateur répond en touchant des choix, jamais en tapant de longues répons
 2. Plus de 4 questions : fais plusieurs écrans à la suite, les plus importantes d'abord. Ne repose jamais une question dont la réponse est déjà dans le brief.
 3. **Sans cet outil** : un mini-formulaire numéroté en une seule fois, options en lettres, recommandation marquée ★, et la consigne « Réponds en une ligne, par exemple : 1A 2C 3B 4A ». Si l'utilisateur répond « ok » ou « comme tu veux », prends toutes les recommandations.
 4. Après les réponses, demande seulement les **ressources** à joindre (photos, logo, vidéo, voix), en une liste courte.
+5. **Si `marque.json` existe** (la marque ou `clients/<nom>/marque.json`), saute toutes les questions dont il a la réponse (couleurs, logo, voix, style, sous-titres, fin, formats). En **mode express** (`express.md`), il n'y a qu'une question : « Je lance ? », avec le script.
 
 ## Première question, toujours : le type de vidéo
 Si le brief ne le dit pas clairement, commence par cette question seule, puis adapte tout le reste (questions, styles proposés, ressources demandées) à la réponse.

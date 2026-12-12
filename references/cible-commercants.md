@@ -33,7 +33,7 @@ Hook = la question telle que les clients l'écrivent (« C'est livré à Pikine 
 - **Une action** à la fin, une seule : « Écris "VENTILO" sur WhatsApp ».
 - Prénoms et lieux locaux dans les exemples (Awa, Fatou, Moussa ; ton quartier, ta ville).
 - Couleurs de la boutique partout (brand.primary), logo à la fin.
-- Format 9:16 pour statut WhatsApp, TikTok, Reels ; 4:5 pour une pub dans le fil Facebook/Instagram.
+- Format 9:16 pour statut WhatsApp, TikTok, Reels ; 4:5 pour une pub dans le fil Facebook/Instagram. `formats.py` sort les deux (et le carré) à partir de la même vidéo ; mets-les dans `formats` de `marque.json`.
 
 ## 4. Honnêteté (sinon la pub est refusée et la confiance perdue)
 - Pas de faux avis, de faux « 500 vendus », de fausse réduction ou de compte à rebours inventé.

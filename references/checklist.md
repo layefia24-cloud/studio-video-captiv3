@@ -24,6 +24,7 @@
 - [ ] Revue finale faite sur la vidéo **finie** (planche de toute la vidéo regardée image par image), défauts corrigés et rendu refait avant l'envoi.
 - [ ] `qa.py` : tous les ✓ (rythme mesuré sur la vidéo, format, yuv420p + bt709, images noires ou figées, silences, volume, voix conforme au script).
 - [ ] Démo d'écran : aucun e-mail, numéro ou nom de client visible.
+- [ ] `zones_sures.py video.mp4` : aucun texte à lire sous l'interface de Reels, TikTok ou Shorts (planche regardée ; la détection n'est qu'un repère).
 
 ## Contenu
 - [ ] Orthographe et accents vérifiés (noms, prix, FCFA avec une espace : « 6 500 FCFA »).
@@ -35,3 +36,5 @@
 - [ ] 9:16 1080×1920 pour TikTok/Reels/Shorts ; si besoin 4:5 (1080×1350) pour le fil Facebook/Instagram.
 - [ ] Moins de 60 s pour un Reel, moins de 3 min pour TikTok.
 - [ ] Nom de fichier clair : `client_sujet_v1.mp4`.
+- [ ] `livrer.py` : tous les formats de `marque.json`, aperçus de `_revue/` regardés (rien de coupé dans les cadres), `.srt` présent, couverture lisible.
+- [ ] Couleurs, logo, @compte et voix pris dans `marque.json` (pas redemandés) ; pour un client, une ligne ajoutée à `historique.md`.

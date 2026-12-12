@@ -375,7 +375,7 @@ async function seek(t){const b=beatAt(t);BG=b.bg||Object.keys(P.bgs)[0];TONE=P.t
  if(b.flash&&bl<.08){x.fillStyle=`rgba(255,255,255,${.16*(1-bl/.08)})`;x.fillRect(0,0,W,H)}}
 window.seek=seek;
 
-(async()=>{C=await (await fetch(Q.get('config')||'config.json')).json();W=C.width||1080;H=C.height||1920;u=W/100;P=PAL[C.palette||'neon'];
+(async()=>{C=await (await fetch(Q.get('config')||'config.json')).json();W=C.width||1080;H=C.height||1920;u=W/100;P=PAL[C.palette||'neon'];if(C.marque)P=Object.assign({},P,C.marque,{bgs:Object.assign({},P.bgs,C.marque.bgs||{})});
  const cv=document.getElementById('c');cv.width=W;cv.height=H;x=cv.getContext('2d');
  const FONTS=[['Inter','inter-latin-400-normal.woff2',400],['Inter','inter-latin-600-normal.woff2',600],['Inter','inter-latin-700-normal.woff2',700],['Inter','inter-latin-800-normal.woff2',800],
   ['JetBrains Mono','jetbrains-mono-latin-700-normal.woff2',700],['JetBrains Mono','jetbrains-mono-latin-800-normal.woff2',800],['Fraunces','fraunces-latin-600-normal.woff2',600]];

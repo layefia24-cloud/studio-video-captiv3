@@ -27,3 +27,5 @@ for p in range(0, len(fs), 24):
     im.save(f'planche_{n}_{p // 24}.jpg', quality=85)
 print(len(fs), 'images de revue (4 par seconde) dans', f'planche_{n}_*.jpg')
 EOF
+# texte sous l'interface des applications ? (repère ; regarder planche zones_<nom>_planche.jpg)
+python3 "$K/zones_sures.py" $n.mp4 --out zones_$n | grep -E "✗|Planche" || true

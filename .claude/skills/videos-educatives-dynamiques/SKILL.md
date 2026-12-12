@@ -52,6 +52,7 @@ b.append(B(t('Abonne') - .1, 'black', 'pouce', [follow(.6, y=.2), days(2, y=.38,
 b.append(B(t('commente') - .2, 'dark', 'pouce', [comment('MOT', y=.27, type=.3)]))
 b.append(B(tf, 'black', 'pouce', recompense('MOT', [dict(t='Le lien', icon='🔗'), dict(t='11 skills', icon='📦')], tf, y=.1, sous='les 11 skills, en DM'), flash=True))
 cfg = ecrire('<dossier>/proj/MOT.json', 'neon', W, b, fin=fin, cles=[...])
+# couleurs de la marque (si marque.json) : python3 <studio>/scripts/marque.py appliquer marque.json <dossier>/proj/MOT.json
 bruitages(cfg, '<dossier>/proj/MOT_sfx.json')
 ```
 - **Les 3 dernières secondes au moins** : le mot en très grand et des cartes illustrées de ce qu'on reçoit. Donne des noms de carte courts (10 lettres environ).
@@ -62,7 +63,9 @@ bruitages(cfg, '<dossier>/proj/MOT_sfx.json')
   - `neon` : éléments entre y = 0,1 et 0,42, sous-titres vers 0,45 ;
   - `terra` : éléments entre y = 0,15 et 0,55, tête de la mascotte vers 0,62.
 
-Rendu : `bash <studio>/scripts/dyn_rendu.sh <projets> <nom>`, qui fait le son, les bruitages, la vidéo, `qa.py --rythme dynamique` (12/12 attendu) et les planches de revue.
+Rendu : `bash <studio>/scripts/dyn_rendu.sh <projets> <nom>`, qui fait le son, les bruitages, la vidéo, `qa.py --rythme dynamique` (12/12 attendu), les planches de revue et le contrôle des zones sûres (`zones_sures.py`).
+
+Pressé ou plusieurs vidéos d'un coup : mode express (`references/express.md` du kit). Après la revue, `livrer.py` sort tous les formats de `marque.json`, les `.srt` et la couverture.
 
 ## Revue avant chaque envoi
 Regarde **toutes** les planches (4 images par seconde), puis quelques images en taille réelle, surtout la fin. Vérifie :
@@ -73,6 +76,8 @@ Regarde **toutes** les planches (4 images par seconde), puis quelques images en 
 - le bandeau « en DM » ne cache ni les cartes ni les sous-titres ;
 - aucune scène ne reste vide plus de 0,5 s ;
 - le mot à commenter est bien entendu dans la transcription et s'affiche en MAJUSCULES.
+- aucun texte à lire sous l'interface de Reels, TikTok ou Shorts (planche `zones_<nom>_planche.jpg`) ;
+- en 4:5, 1:1 et 16:9 (`_revue/` de la livraison) : rien de coupé, titre et appel lisibles.
 
 ## Variantes
 - **Éducative sans visage** (astuces, tutoriels, listes d'outils, veille du challenge IA) : tout ce qui précède. La mascotte remplace la personne.

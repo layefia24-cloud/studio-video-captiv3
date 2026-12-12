@@ -31,8 +31,10 @@ Ne publie jamais le travail d'un client sans son accord, et n'utilise pas la vid
 3. Images fixes de contrôle → envoie 3 captures au client **avant** le rendu final (ça évite les grosses retouches).
 4. Rendu final + checklist (`references/checklist.md` du moteur).
 5. Garde le `config.json` du client : c'est son modèle, les vidéos suivantes iront 3 fois plus vite.
+6. Un dossier par client : `python3 <studio>/scripts/marque.py client "<nom>"` → `clients/<nom>/marque.json` (couleurs, logo, voix, formats, `marque_blanche`), `sources/`, `videos/`, `livraisons/`, `historique.md`. Ses vidéos suivantes se font en mode express (`express.md`).
 
 ## 5. Livraison
+- `livrer.py` prépare tout le dossier : chaque format commandé, `.srt`/`.vtt`, couverture, légende, `LISEZMOI.txt` (`livraisons/<client>_<sujet>_v1/`).
 - Fichier mp4 1080×1920 nommé `client_sujet_v1.mp4` (+ 4:5 si inclus).
 - Une phrase de légende proposée + 3 hashtags.
 - Retouches : liste écrite par le client, en une fois, dans les 48 h.
