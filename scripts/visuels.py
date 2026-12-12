@@ -119,14 +119,14 @@ def miniature(a):
             cote = 'droite' if vis == 'gauche' else 'gauche'
             fond = f"background:url('file://{src}') center/cover" if src else f'background:{C["sombre"]}'
             grad = 'to right' if cote == 'gauche' else 'to left'
-            zone = f"{'left' if cote == 'gauche' else 'right'}:56px;width:{'52%' if det else '58%' if vis else '86%'}"
+            zone = f"{'left' if cote == 'gauche' else 'right'}:56px;width:{'45%' if det else '58%' if vis else '86%'}"
             corps = f'''<div class=bg style="{fond}"></div>
 <div class=voile style="background:linear-gradient({grad},{rgba(C['sombre'], .92)} 0%,{rgba(C['sombre'], .72)} 45%,{rgba(C['sombre'], 0)} 80%)"></div>
 {f'<img class=det src="file://{det}">' if det else ''}
 <div class=t data-ajuste style="{zone}"><div>{titre}</div></div>
 <div class=pied style="{zone}">{html.escape(C['handle'])}</div>'''
             css = f'''.bg,.voile{{position:absolute;inset:0}}.det{{position:absolute;right:20px;bottom:0;height:96%;filter:drop-shadow(0 18px 30px #0008)}}
-.t{{position:absolute;top:70px;height:500px;display:flex;align-items:center;font:900 112px/1.02 {C['police']};color:#fff;letter-spacing:-.01em;text-shadow:0 6px 24px #0009;text-transform:uppercase}}
+.t{{position:absolute;top:70px;height:500px;display:flex;align-items:center;font:900 112px/1.12 {C['police']};color:#fff;letter-spacing:-.01em;text-shadow:0 6px 24px #0009;text-transform:uppercase}}
 .pied{{position:absolute;bottom:42px;font:700 30px {C['police']};color:{C['acc']}}}'''
         else:
             fond = f"background:url('file://{src}') center/cover" if src else f'background:{C["sombre"]}'
