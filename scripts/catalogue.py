@@ -17,6 +17,7 @@ Colonnes du CSV (séparateur , ou ;) :
   ancien_prix                            seulement pour une vraie réduction, en cours
   livraison                              « Livraison en 24 h à Dakar »
   mot, numero                            mot à écrire sur WhatsApp (ou à commenter) et numéro affiché
+  mot_voix                               (facultatif) comment dire le mot, ex. « karité » pour KARITE
   appel                                  whatsapp (par défaut) ou commentaire
 Honnêteté : les avantages viennent de l'étiquette ou du client, l'ancien prix est réel, pas de faux avis.
 """
@@ -122,6 +123,14 @@ def preparer(a):
         avs = [x.strip().rstrip('.') for x in r.get('avantages', '').split('|') if x.strip()][:3]
         mot = (r.get('mot') or s.split('_')[0]).strip()
         appel = (r.get('appel') or 'whatsapp').lower()
+        # forme prononcée du mot : colonne mot_voix, sinon le mot accentué trouvé dans le nom ou les avantages
+        nu = lambda x: unicodedata.normalize('NFD', x).encode('ascii', 'ignore').decode().lower()
+        mv = (r.get('mot_voix') or '').strip()
+        if not mv:
+            for w in re.findall(r"[\w'-]+", r['nom'] + ' ' + ' '.join(avs)):
+                if nu(w) == nu(mot) and w.lower() != mot.lower():
+                    mv = w.lower(); break
+        mv = mv or mot.lower()
         pe, pv = prix_txt(r['prix'])
         roles, phr = [], []
         if r.get('probleme'):
@@ -138,15 +147,15 @@ def preparer(a):
         if r.get('livraison'):
             phr.append(pour_voix(r['livraison'].rstrip('.')) + '.'); roles.append('livraison')
         if appel.startswith('comment'):
-            phr.append(f'Commente {mot.lower()} pour recevoir le lien tout de suite.')
+            phr.append(f'Commente {mv} pour recevoir le lien tout de suite.')
         else:
-            phr.append(f'Écris {mot.lower()} sur WhatsApp pour commander.')
+            phr.append(f'Écris {mv} sur WhatsApp pour commander.')
         roles.append('appel')
         if not os.path.exists(os.path.join(d, 'voix.txt')):
             open(os.path.join(d, 'voix.txt'), 'w').write('\n'.join(phr) + '\n')
         info = dict(nom=r['nom'], prix=pe, ancien_prix=prix_txt(r['ancien_prix'])[0] if r.get('ancien_prix') else '',
                     photos=photos, avantages=avs, probleme=r.get('probleme', ''), livraison=r.get('livraison', ''),
-                    mot=mot.upper(), numero=r.get('numero', ''), appel=appel, roles=roles, palette=pals[i % len(pals)],
+                    mot=mot.upper(), mot_voix=mv, numero=r.get('numero', ''), appel=appel, roles=roles, palette=pals[i % len(pals)],
                     marque=os.path.abspath(a.marque) if a.marque else '')
         json.dump(info, open(os.path.join(d, 'produit.json'), 'w'), ensure_ascii=False, indent=1)
         open(os.path.join(d, 'build.py'), 'w').write(
@@ -160,7 +169,7 @@ def construire(build_path):
     from dyn_lib import mots, T, B, ecrire, bruitages, photo, big, pill, lst, chat, stamp
     d = os.path.dirname(os.path.abspath(build_path)); s = os.path.basename(d)
     P = json.load(open(os.path.join(d, 'produit.json')))
-    W = mots(os.path.join(d, 'work', 'words.json'), corr={P['mot'].lower(): P['mot']})
+    W = mots(os.path.join(d, 'work', 'words.json'), corr={P['mot'].lower(): P['mot'], P.get('mot_voix', P['mot']).lower(): P['mot']})
     t = T(W)
     # début de chaque phrase (ponctuation finale dans les mots alignés sur voix.txt)
     starts, nouvelle = [], True
@@ -214,7 +223,7 @@ def construire(build_path):
             if P['numero'] and not P['appel'].startswith('comment'):
                 fin_w.append(pill('WhatsApp ' + P['numero'], y=.48, size=4.4))
             b.append(B(tf, 'black' if P['palette'] == 'neon' else 'char', 'pouce', fin_w, flash=True))
-    fin = round(max(t.last() + 2.6, (b[-1]['t'] if b else 0) + 2.6), 2)
+    fin = round(max(t.last() + 3.4, (b[-1]['t'] if b else 0) + 3.2), 2)  # fin ≥ 3 s
     proj = os.path.join(os.path.dirname(d), 'proj')
     cles = [(P['mot'], -1)] if P['mot'].lower() in [w[0].lower().strip('.,!?') for w in W] else []
     cfg = ecrire(os.path.join(proj, f'{s}.json'), P['palette'], W, b, fin=fin, cles=cles)
@@ -222,6 +231,10 @@ def construire(build_path):
         from marque import appliquer
         appliquer(P['marque'], os.path.join(proj, f'{s}.json'), 'dyn')
         cfg = json.load(open(os.path.join(proj, f'{s}.json')))
+    if P['palette'] != 'neon':
+        # sous-titres hors de la zone du titre TikTok/Reels : entre le contenu et la mascotte
+        cfg.setdefault('marque', {})['capY'] = .555
+        json.dump(cfg, open(os.path.join(proj, f'{s}.json'), 'w'), ensure_ascii=False, indent=1)
     bruitages(cfg, os.path.join(proj, f'{s}_sfx.json'))
     print(f'{s} : {len(W)} mots, {cfg["duration"]} s, {len(b)} scènes')
 
