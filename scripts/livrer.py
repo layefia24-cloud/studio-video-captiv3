@@ -7,6 +7,7 @@
   → livraisons/<nom>_v<version>/ :
       <nom>_v<version>_9x16.mp4 (+ les autres formats de la marque : 4x5, 1x1, 16x9)
       <nom>_v<version>.srt et .vtt, couverture.jpg, legende.txt, zones_sures.txt + planche, LISEZMOI.txt
+      avec --validation 221771234567 : validation/index.html, la page où le client laisse ses retours minutés
 
 Les formats viennent de marque.json ("formats"), sinon 9:16 et 4:5. Rien n'est publié : on livre des fichiers.
 """
@@ -23,6 +24,8 @@ def main():
     ap.add_argument('--titre', default=''); ap.add_argument('--cta', default='')
     ap.add_argument('--config'); ap.add_argument('--audio'); ap.add_argument('--version', type=int, default=1)
     ap.add_argument('--couverture', type=float, default=1.0); ap.add_argument('--racine', default='livraisons')
+    ap.add_argument('--validation', nargs='?', const='', default=None, metavar='NUMERO_WHATSAPP',
+                    help='ajoute la page de validation client (validation/index.html) ; numéro qui reçoit les retours')
     a = ap.parse_args()
     m = json.load(open(a.marque)) if a.marque else {}
     nom = f'{a.nom}_v{a.version}'
@@ -62,6 +65,17 @@ def main():
         open(os.path.join(d, 'zones_sures.txt'), 'w').write(r.stdout)
         fichiers += ['zones_sures.txt', 'zones_planche.jpg']
         print(r.stdout.strip())
+    if a.validation is not None:
+        vids = [os.path.join(d, f) for f in fichiers if f.endswith('.mp4')]
+        cmd = [sys.executable, os.path.join(K, 'validation.py'), vids[0], '--nom', nom, '--out', os.path.join(d, 'validation')]
+        if len(vids) > 1:
+            cmd += ['--autres'] + vids[1:]
+        if a.marque:
+            cmd += ['--marque', a.marque]
+        if a.validation:
+            cmd += ['--whatsapp', a.validation]
+        print(subprocess.run(cmd, capture_output=True, text=True).stdout.strip())
+        fichiers.append('validation/index.html')
     # les aperçus servent à la revue, pas au client
     rev = os.path.join(d, '_revue'); os.makedirs(rev, exist_ok=True)
     for f in os.listdir(d):

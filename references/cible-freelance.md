@@ -34,6 +34,7 @@ Ne publie jamais le travail d'un client sans son accord, et n'utilise pas la vid
 6. Un dossier par client : `python3 <studio>/scripts/marque.py client "<nom>"` → `clients/<nom>/marque.json` (couleurs, logo, voix, formats, `marque_blanche`), `sources/`, `videos/`, `livraisons/`, `historique.md`. Ses vidéos suivantes se font en mode express (`express.md`).
 
 ## 5. Livraison
+- Validation sans vocaux : `livrer.py … --validation <ton numéro>` ajoute une page où le client pose ses retours au bon moment de la vidéo et te les envoie sur WhatsApp, ou valide la version en un clic.
 - `livrer.py` prépare tout le dossier : chaque format commandé, `.srt`/`.vtt`, couverture, légende, `LISEZMOI.txt` (`livraisons/<client>_<sujet>_v1/`).
 - Fichier mp4 1080×1920 nommé `client_sujet_v1.mp4` (+ 4:5 si inclus).
 - Une phrase de légende proposée + 3 hashtags.
@@ -44,3 +45,8 @@ Faux avis, faux résultats, faux comptes à rebours, logos ou visuels d'une autr
 
 ## 7. Proposer aussi le sans visage
 Beaucoup de clients refusent de se filmer : ajoute à ton offre des vidéos sans visage (texte cinétique, explicatif `graph`, grille `bento`, objets 3D, personnage illustré du client). Dans le brief, demande alors : le script ou les points clés, la voix (enregistrée ou IA), les PNG détourés (produit, personnage) et les captures d'écran. Mets 3 styles sans visage dans ton portfolio (ex. `pub`, `cream`, `studio`).
+
+## 8. Offres qui se vendent bien avec le studio
+- **Recyclage de lives et podcasts** : 10 courts par épisode (`courts.py`), au forfait mensuel.
+- **Catalogue vidéo** pour une boutique : une vidéo par produit (`catalogue.py`), mise à jour à chaque arrivage.
+- **Tutoriels** pour un logiciel ou un service (`tutoriel.py`) : aide client, formation des équipes.

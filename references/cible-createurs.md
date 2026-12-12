@@ -44,3 +44,6 @@ Si le créateur ne veut pas se filmer, utilise ce studio :
 - **Inspirant** : `kinetic` theme `dark` avec `ghost`, ou `poster` avec `circle` + photo détourée.
 - **Présence sans visage** : `avatar` avec ses propres poses illustrées (même personnage dans chaque vidéo = signature de chaîne).
 Voix : la sienne (meilleure confiance) ou voix IA `tts.py`.
+
+## 8. Une vidéo longue, dix courts
+Live, podcast, interview, formation : `courts.py transcrire` puis `courts.py fabriquer` (voir `SKILL.md` § 4). Choisis des passages qui tiennent seuls (une idée, un chiffre, une histoire avec un retournement), commence sur une phrase forte, et écris un hook à l'écran pour chacun. Pour un tutoriel d'outil : `tutoriel.py` sur la capture d'écran.

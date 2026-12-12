@@ -49,3 +49,6 @@ Pour un commerçant qui ne veut pas apparaître :
 - **Mode d'emploi** : `phoneui` (captures de l'appli ou de la commande WhatsApp, étapes) ou `avatar` avec la mascotte de la boutique.
 - **Promo** : `kinetic` theme `pub` (gros mots, prix en pastille, coche « Livré demain »).
 Voix : celle du vendeur (plus de confiance) ou voix IA `tts.py`.
+
+## 6. Tout le catalogue d'un coup
+`catalogue.py preparer produits.csv --marque marque.json` puis `catalogue.py fabriquer catalogue` : une vidéo par produit (photo, 3 avantages, prix, livraison, « Écris MOT sur WhatsApp »). Le script de chaque produit est un point de départ : réécris le hook avec les mots des clientes, garde une phrase par rôle. Les avantages et l'ancien prix doivent être vrais.

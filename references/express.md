@@ -24,7 +24,9 @@ voix, formats). Ensuite, plus jamais ces questions.
 | Un sujet, une idée, une actu, un outil | Sans visage dynamique avec la mascotte | `dyn.html` (skill `videos-educatives-dynamiques`) |
 | Des photos de produit, un prix | Produit sans visage (e-commerce) | `dyn.html` (variante e-commerce du skill) |
 | Des vidéos de démonstration | Pub rythmée | scène `ombres` |
-| Une vidéo longue (live, interview, podcast) | Plusieurs courts | `outils/video-agent-skills/skills/clips` puis le moteur |
+| Une vidéo longue (live, interview, podcast) | Plusieurs courts | `courts.py` (transcrire, moments, fabriquer) |
+| Un tableau de produits (CSV) | Une vidéo par produit | `catalogue.py` (preparer, fabriquer) |
+| Une capture d'écran | Tutoriel avec zooms et étapes | `tutoriel.py` |
 
 ## 2. La seule question
 Écris le script toi-même (3 hooks notés en interne, tu gardes le meilleur ; `ig_fr.py` comme d'habitude), puis
@@ -55,7 +57,8 @@ Pas de guide A/B/C, pas de récapitulatif séparé. Si la personne change quelqu
 4. `python3 <studio>/scripts/livrer.py video.mp4 --nom <client>_<sujet> --marque marque.json --words work/words.json
    --script voix.txt --legende legende.txt --titre "<hook>" --cta "<appel>" [--config <config> --audio <son>]`
    → `livraisons/<nom>_v1/` : tous les formats, `.srt` et `.vtt`, couverture, légende, `LISEZMOI.txt`.
-   Regarde les aperçus de `_revue/` avant d'envoyer.
+   Regarde les aperçus de `_revue/` avant d'envoyer. Pour un client : ajoute `--validation <ton numéro WhatsApp>`
+   (page où il laisse ses retours minutés).
 5. Envoie les fichiers avec, en deux lignes, ce que tu as vérifié. Pour un client, ajoute une ligne à `historique.md`.
 
 ## 5. Plusieurs vidéos d'un coup (lot)
