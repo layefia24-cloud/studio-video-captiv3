@@ -2,7 +2,8 @@
 """Le lot de la semaine : 5 sujets (ou plus) → 5 dossiers prêts à remplir, un planning, les légendes, l'état, la livraison.
 
   python3 lot.py nouveau sujets.txt --debut 2026-12-15 [--jours lun,mer,ven] [--heure 19:00] [--marque marque.json] [--out lot]
-       sujets.txt : un sujet par ligne, « sujet | MOT à commenter | ce qu'on reçoit | style » (seul le sujet est obligatoire ;
+       sujets.txt : un sujet par ligne, « sujet | MOT à commenter | ce qu'on reçoit | style | hook | texte écran | phrase d'après »
+       (seul le sujet est obligatoire ; --heure 12:30,19:00 = deux vidéos par jour ;
        style = dyn (sans visage, mascotte), face (face caméra), catalogue, tutoriel ; dyn par défaut).
        Ligne « # … » = commentaire. Jours possibles : lun mar mer jeu ven sam dim (un jour par sujet, dans l'ordre).
        → lot/<NN>_<sujet>/brief.md (sujet, date, mot, récompense, étapes) et legende.txt (à remplir),
@@ -50,9 +51,12 @@ def nouveau(a):
     out = os.path.abspath(a.out); os.makedirs(out, exist_ok=True)
     items, k = [], 0
     for i, l in enumerate(lignes):
-        c = [x.strip() for x in l.split('|')] + [''] * 4
+        c = [x.strip() for x in l.split('|')] + [''] * 7
         sujet, mot, rec, style = c[0], c[1] or cta.get('mot', ''), c[2] or cta.get('recompense', ''), (c[3] or 'dyn').lower()
-        # prochaine date sur un des jours choisis (dans l'ordre : lun, mer, ven, lun…)
+        hook, ecran, lockin = c[4], c[5], c[6]
+        heures = a.heure.split(',')
+        heure = heures[i % len(heures)]
+        # prochaine date sur un des jours choisis (dans l'ordre : lun, mer, ven, lun…) ; plusieurs heures = plusieurs vidéos le même jour
         while d.weekday() != jours[k % len(jours)]:
             d += datetime.timedelta(days=1)
         nom = f'{i + 1:02d}_{slug(sujet)}'
@@ -61,14 +65,17 @@ def nouveau(a):
                    'Fin : à choisir (commente MOT, WhatsApp ou lien).')
         if not os.path.exists(os.path.join(dd, 'brief.md')):
             open(os.path.join(dd, 'brief.md'), 'w').write(
-                f'# {sujet}\n\n- Publication : {NOMS_J[d.weekday()]} {d.strftime("%d/%m/%Y")} à {a.heure}\n- Style : {style}\n'
+                f'# {sujet}\n\n- Publication : {NOMS_J[d.weekday()]} {d.strftime("%d/%m/%Y")} à {heure}\n- Style : {style}\n'
+                + (f'- Hook (mot pour mot) : « {hook} »\n' if hook else '') + (f'- Texte à l\'écran : {ecran}\n' if ecran else '')
+                + (f'- Juste après (3 à 10 s) : « {lockin} »\n' if lockin else '') +
                 f'- Mot à commenter : {mot or "à choisir"}\n- Ce qu\'on reçoit : {rec or "à choisir"}\n- Fin : {cta_txt}\n\n## Étapes\n\n'
                 + ''.join(f'- [ ] {e}\n' for e in ETAPES.get(style, ETAPES['dyn'])) +
                 '- [ ] légende dans legende.txt (skill ig-caption)\n- [ ] livraison : python3 lot.py livrer <lot>\n')
         if not os.path.exists(os.path.join(dd, 'legende.txt')):
             open(os.path.join(dd, 'legende.txt'), 'w').write('')
-        items.append(dict(nom=nom, sujet=sujet, date=d.isoformat(), heure=a.heure, mot=mot, recompense=rec, style=style))
-        d += datetime.timedelta(days=1); k += 1
+        items.append(dict(nom=nom, sujet=sujet, date=d.isoformat(), heure=heure, mot=mot, recompense=rec, style=style, hook=hook, ecran=ecran))
+        if (i + 1) % len(heures) == 0:
+            d += datetime.timedelta(days=1); k += 1
     json.dump(dict(items=items, marque=os.path.abspath(a.marque) if a.marque else ''), open(os.path.join(out, 'lot.json'), 'w'),
               ensure_ascii=False, indent=1)
     md = ['# Planning', '', '| Jour | Heure | Sujet | Mot | Style | Dossier |', '|---|---|---|---|---|---|']
@@ -165,7 +172,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
     q = sp.add_parser('nouveau'); q.add_argument('sujets'); q.add_argument('--debut', required=True)
-    q.add_argument('--jours', default='lun,mar,mer,jeu,ven'); q.add_argument('--heure', default='19:00')
+    q.add_argument('--jours', default='lun,mar,mer,jeu,ven'); q.add_argument('--heure', default='19:00', help='une ou plusieurs heures par jour : 12:30,19:00')
     q.add_argument('--marque'); q.add_argument('--out', default='lot')
     for n in ('etat', 'legendes'):
         q = sp.add_parser(n); q.add_argument('lot')
