@@ -107,6 +107,17 @@ def bruitages(cfg, path):
                 ev.append([at, 'pop', -5])
                 if w.get('vAt') is not None: ev.append([w['vAt'] + .05, 'ding', -5])
             else: ev.append([at, 'pop', -6])
+    for e in cfg.get('scene', []):  # scène continue : pop à l'arrivée, whoosh aux déplacements, ding aux pulsations et badges
+        k = e['w']['k']
+        if k == 'link': ev.append([e['in'], 'whoosh', -14]); continue
+        ev.append([e['in'], 'ding' if k in ('tag', 'stamp') else 'pop', -5 if k in ('tag', 'stamp') else -7])
+        for kk in e.get('keys', []):
+            if kk.get('x') is not None or kk.get('y') is not None: ev.append([kk['t'], 'whoosh', -12])
+        for pt in e.get('pulse', []): ev.append([pt, 'tic', -9])
+        if k == 'notifs':
+            for i, it in enumerate(e['w']['items']): ev.append([it.get('at', e['in'] + i * e['w'].get('stagger', .3)), 'ding', -6])
+        if k == 'comment':
+            for j in range(len(e['w']['word'])): ev.append([e['in'] + e['w'].get('type', .3) + .12 * j, 'tic', -8])
     ev.sort(); out = []
     for e in ev:  # pas deux sons à moins de 0,12 s
         if not out or e[0] - out[-1][0] > .12: out.append([round(e[0], 2)] + e[1:])
@@ -138,3 +149,20 @@ def mot_cta(W, t, n=1):
     """le mot à commenter est écrit en minuscules dans voix.txt (pour que la voix le prononce comme un mot) :
     on l'affiche en MAJUSCULES dans les sous-titres"""
     i = t.idx('commente', n) + 1; W[i][0] = W[i][0].upper(); return W[i][0].strip(' .,!?')
+
+# ---------- scène continue (éléments qui restent à l'écran, bougent et pulsent) ----------
+def E(id, t_in, w, out=None, keys=(), pulse=(), pr=None):
+    """élément de scène : apparaît à t_in, part à out ; keys=[dict(t=, x=, y=, s=, a=, r=, d=)] : déplacements ;
+    pulse=[t…] : anneau lumineux quand on en parle"""
+    d = dict(id=id, w=w, keys=list(keys), pulse=list(pulse))
+    d['in'] = round(t_in, 2)
+    if out is not None: d['out'] = round(out, 2)
+    if pr: d['pr'] = pr
+    return d
+def K(t, **k): return dict(t=round(t, 2), **k)
+def lien(id, a, b, t_in, out=None, **k): return E(id, t_in, dict(k='link', **{'from': a, 'to': b}, **k), out=out)
+def ticker(b, y=.3, a=0, **k): return dict(k='ticker', a=a, b=b, y=y, **k)
+def bars(items, y=.3, mx=1, **k): return dict(k='bars', items=items, y=y, max=mx, **k)
+def tag(text, x=.5, y=.3, **k): return dict(k='tag', text=text, x=x, y=y, **k)
+def steps(items, y=.07, **k): return dict(k='steps', items=items, y=y, **k)
+def doc(title, lines, y=.3, **k): return dict(k='doc', title=title, lines=lines, y=y, **k)

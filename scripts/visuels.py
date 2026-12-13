@@ -264,7 +264,9 @@ a{{color:{acc_clair};text-decoration:none;font-weight:700}}
             if fin < H:  # coupe juste au-dessus d'un bloc ; un titre reste avec ce qui le suit
                 cands = [(top, tit) for top, tit in bl if y + 300 < top - 16 <= fin]
                 if cands:
-                    top, _ = cands[-1]; idx = bl.index(cands[-1])
+                    c = cands[-1]
+                    if H - (c[0] - 16) < 240 and len(cands) > 1: c = cands[-2]   # pas de dernière page avec seulement le pied de page
+                    top, _ = c; idx = bl.index(c)
                     while idx > 0 and bl[idx - 1][1] and bl[idx - 1][0] > y + 300: idx -= 1; top = bl[idx][0]
                     fin = top - 16
             k += 1; pg = Image.new('RGB', (1080, 1350), C['clair']); pg.paste(im.crop((0, y, 1080, fin)), (0, 0))
