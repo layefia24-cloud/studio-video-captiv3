@@ -284,7 +284,7 @@ WG.comment=(w,lt)=>{const X=PX(w),Y=PY(w),cw=W*(w.w||.84);x.save();enter(lt,X,Y)
 WG.notifs=(w,lt)=>{const X=PX(w),Y=PY(w),cw=W*(w.w||.84),nh=u*14,gap=u*2;x.save();
  w.items.forEach((it,i)=>{const k=lt-(it.at!=null?it.at-(w.at||0):i*(w.stagger??.3));if(k<0)return;const ny=Y+i*(nh+gap);x.save();enter(k,X,ny,{from:.85,dy:-u*6,d:.3});
   panel(-cw/2,-nh/2,cw,nh,u*3,{fill:onDark()||P.glow?'#1c1c1e':'#fff',hot:P.glow});const g=x.createLinearGradient(-cw/2+u*3,-u*3,-cw/2+u*9,u*3);g.addColorStop(0,'#feda75');g.addColorStop(.5,'#d62976');g.addColorStop(1,'#4f5bd5');
-  x.fillStyle=it.icon=='msg'?'#16a34a':g;rr(-cw/2+u*3,-u*3.4,u*6.8,u*6.8,u*1.8);x.fill();text(it.icon=='msg'?'✉':'◎',-cw/2+u*6.4,0,u*3.6,{w:800,col:'#fff'});
+  const IC={msg:['#16a34a','✉'],claude:['#d97757','✳'],github:['#24292f','★'],err:['#e5484d','!']}[it.icon];x.fillStyle=IC?IC[0]:g;rr(-cw/2+u*3,-u*3.4,u*6.8,u*6.8,u*1.8);x.fill();text(IC?IC[1]:'◎',-cw/2+u*6.4,0,u*3.6,{w:800,col:'#fff'});
   const dk=onDark()||P.glow;text(it.app||'Instagram',-cw/2+u*12.5,-u*3.8,u*2.6,{w:600,col:dk?'#8e8e93':'#8a8a8e',al:'left'});text(it.t,-cw/2+u*12.5,u*0,u*3.3,{w:800,col:dk?'#fff':'#111',al:'left',max:cw*.66});
   if(it.s)text(it.s,-cw/2+u*12.5,u*3.9,u*2.6,{w:500,col:dk?'#aaa':'#666',al:'left',max:cw*.66});text('maintenant',cw/2-u*3,-u*3.8,u*2.4,{w:500,col:'#8e8e93',al:'right'});x.restore()});x.restore()};
 
