@@ -7,7 +7,7 @@ mots-clés encadrés, fin avec commentaire + DM, écriture de la config.
   beats = [B(0, 'dark', 'serieuse', [big('CHALLENGE IA', y=.2)]), ...]
   ecrire('config.json', 'neon', W, beats, cles=[('photographe',1)], fin=fin_cta(t, 'PHOTO'))
 """
-import json, re, unicodedata
+import json, os, re, unicodedata
 
 def _n(s):  # minuscules, sans accents ni ponctuation, sans élision (« l'installer » -> « installer »)
     s = ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('’', "'")) if unicodedata.category(c) != 'Mn' and (c.isalnum() or c == "'"))
@@ -62,12 +62,35 @@ def fin_cta(t, mot, n=1, notifs=1):
     tc = t('Commente', n); tn = tc + .3 + .12 * len(mot) + .5
     return round(max(t.last() + 1.2, tn + .35 * (notifs - 1) + 1.4), 2), round(tn, 2)
 
+LOGOS = {'claude': 'claude.png'}  # vrais logos (scripts/logos/) : remplacent le dessin par défaut, partout
+
+
+def _logos(cfg, path):
+    """tuiles app('claude') et notifications icon='claude' → logo officiel 3D, copié à côté du config"""
+    import shutil
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logos')
+    used = set()
+    def walk(o):
+        if isinstance(o, dict):
+            g = o.get('glyph')
+            if o.get('k') in ('app',) and g in LOGOS and not o.get('img'): o['img'] = 'logo_' + LOGOS[g]; o['raw'] = True; used.add(g)
+            if o.get('icon') in LOGOS: used.add(o['icon'])
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(cfg)
+    for g in used:
+        shutil.copy(os.path.join(here, LOGOS[g]), os.path.join(os.path.dirname(os.path.abspath(path)), 'logo_' + LOGOS[g]))
+    if 'claude' in used: cfg['logoClaude'] = 'logo_claude.png'
+
+
 def ecrire(path, palette, W, beats, cles=(), fin=None, mascotte=None, **k):
     t = T(W)
     hl = sorted({t.idx(w, n) for w, n in cles})
     cfg = dict(width=1080, height=1920, fps=30, palette=palette, duration=fin or round(t.last() + 1.5, 2),
                words=W, hl=hl, beats=sorted(beats, key=lambda b: b['t']), mascot=mascotte or MASCOTTE)
     cfg.update(k)
+    _logos(cfg, path)
     json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=0)
     return cfg
 
@@ -107,6 +130,8 @@ def bruitages(cfg, path):
                 ev.append([at, 'pop', -5])
                 if w.get('vAt') is not None: ev.append([w['vAt'] + .05, 'ding', -5])
             else: ev.append([at, 'pop', -6])
+    for c in cfg.get('camkeys', []):
+        if c.get('z', 1) > 1.15: ev.append([c['t'], 'whoosh', -10])
     for e in cfg.get('scene', []):  # scène continue : pop à l'arrivée, whoosh aux déplacements, ding aux pulsations et badges
         k = e['w']['k']
         if k == 'link': ev.append([e['in'], 'whoosh', -14]); continue
@@ -114,6 +139,17 @@ def bruitages(cfg, path):
         for kk in e.get('keys', []):
             if kk.get('x') is not None or kk.get('y') is not None: ev.append([kk['t'], 'whoosh', -12])
         for pt in e.get('pulse', []): ev.append([pt, 'tic', -9])
+        for pt in e.get('burst', []): ev.append([pt, 'ding', -6])
+        if k == 'map':
+            for nd in e['w']['nodes']:
+                if nd.get('at') is not None: ev.append([nd['at'] - .3, 'whoosh', -13]); ev.append([nd['at'], 'ding', -4])
+        if k == 'odo':
+            t0 = e['in'] + e['w'].get('t0', .15); du = e['w'].get('dur', 1.6)
+            for j in range(int(du / .12)): ev.append([t0 + j * .12, 'tic', -14])
+            ev.append([t0 + du, 'ding', -3])
+        if k == 'doc':
+            for l in e['w'].get('lines', []):
+                if l.get('strike') is not None: ev.append([l['strike'], 'whoosh', -9])
         if k == 'notifs':
             for i, it in enumerate(e['w']['items']): ev.append([it.get('at', e['in'] + i * e['w'].get('stagger', .3)), 'ding', -6])
         if k == 'comment':
@@ -124,6 +160,29 @@ def bruitages(cfg, path):
     json.dump(out, open(path, 'w'))
     return out
 def shot(src, y=.3, w=.62, h=1.0, **k): return dict(k='shot', src=src, y=y, w=w, h=h, **k)
+def seq(frames, y=.3, w=.6, fps=15, d=0, **k): return dict(k='seq', seq=list(frames), y=y, w=w, fps=fps, d=d, **k)
+def bascules(items, y=.3, w=.62, **k):
+    """interrupteurs iOS qui passent au vert : items=[dict(t='Un seul clip', at=)]"""
+    return dict(k='bascules', items=items, y=y, w=w, **k)
+def checklist(items, y=.3, w=.74, title='Claude édite ta vidéo', **k):
+    """progression avec coches vertes et barre : items=[dict(t='Visage trouvé', r='0,4 s', at=)]"""
+    return dict(k='checklist', items=items, y=y, w=w, title=title, **k)
+def led(text, y=.2, w=.8, col='#ffd35a', res=11, **k):
+    """enseigne à ampoules qui s'allument (texte en majuscules, \n pour 2 lignes)"""
+    return dict(k='led', text=text, y=y, w=w, col=col, res=res, **k)
+def halo(text=None, y=.2, sz=22, n=None, sub=None, **k):
+    """gros chiffre doré italique dans un halo avec rayons et étincelles ; n= nombre qui monte"""
+    d = dict(k='halo', y=y, sz=sz, **k)
+    if text is not None: d['text'] = text
+    if n is not None: d['n'] = n
+    if sub: d['sub'] = sub
+    return d
+def murmots(txt, hl=(), y=.25, w=.9, h=.3, sz=4.2, **k):
+    """mur de mots qui défile (fond façon affiche), mots de hl surlignés en rouge"""
+    return dict(k='murmots', txt=txt, hl=list(hl), y=y, w=w, h=h, sz=sz, **k)
+def verre(cards, y=.25, **k):
+    """cartes en verre dépoli qui flottent : cards=[dict(k='stat'|'anneau'|'barres'|'courbe', v=, l=, p=, vals=, dx=, dy=, cw=, at=)]"""
+    return dict(k='verre', cards=cards, y=y, **k)
 def photo(src, y=.3, w=.6, **k): return dict(k='photo', src=src, y=y, w=w, **k)
 def days(cur, y=.3, title='CHALLENGE 21 JOURS', **k): return dict(k='days', cur=cur, y=y, title=title, **k)
 def follow(press, y=.3, name='Challenge IA', sub='21 jours pour maîtriser l’IA et ses secrets', img=None, **k):
@@ -151,10 +210,10 @@ def mot_cta(W, t, n=1):
     i = t.idx('commente', n) + 1; W[i][0] = W[i][0].upper(); return W[i][0].strip(' .,!?')
 
 # ---------- scène continue (éléments qui restent à l'écran, bougent et pulsent) ----------
-def E(id, t_in, w, out=None, keys=(), pulse=(), pr=None):
+def E(id, t_in, w, out=None, keys=(), pulse=(), pr=None, burst=()):
     """élément de scène : apparaît à t_in, part à out ; keys=[dict(t=, x=, y=, s=, a=, r=, d=)] : déplacements ;
     pulse=[t…] : anneau lumineux quand on en parle"""
-    d = dict(id=id, w=w, keys=list(keys), pulse=list(pulse))
+    d = dict(id=id, w=w, keys=list(keys), pulse=list(pulse), burst=[round(b, 2) for b in burst])
     d['in'] = round(t_in, 2)
     if out is not None: d['out'] = round(out, 2)
     if pr: d['pr'] = pr
@@ -166,3 +225,10 @@ def bars(items, y=.3, mx=1, **k): return dict(k='bars', items=items, y=y, max=mx
 def tag(text, x=.5, y=.3, **k): return dict(k='tag', text=text, x=x, y=y, **k)
 def steps(items, y=.07, **k): return dict(k='steps', items=items, y=y, **k)
 def doc(title, lines, y=.3, **k): return dict(k='doc', title=title, lines=lines, y=y, **k)
+def odo(b, y=.3, a=0, **k): return dict(k='odo', a=a, b=b, y=y, **k)
+def carte(nodes, y=.3, **k):
+    """carte façon constellation : nodes=[dict(x=, y=, t='1', s='Questions', icon=, at=)] ; « ? » tant que pas débloqué"""
+    return dict(k='map', nodes=nodes, y=y, **k)
+def cam(t, x=.5, y=.3, z=1, d=.5):
+    """clé de caméra : plonge sur le point (x, y) avec le zoom z ; cam(t) revient au plan large"""
+    return dict(t=round(t, 2), x=x, y=y, z=z, d=d)

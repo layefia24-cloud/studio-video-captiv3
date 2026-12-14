@@ -91,6 +91,30 @@ Règles :
 - un site qui bloque les robots (par exemple l'aide d'OpenAI) : n'insiste pas, prends l'image envoyée par la personne ;
 - une page qui demande un compte (claude.ai, réglages de ChatGPT) : ne te connecte pas, dessine l'interface avec `chat`, `lst` ou `term`.
 
+## Extraits vidéo et animations d'interface
+
+Une illustration animée vaut mieux qu'un texte. Le moteur n'affiche que des images, mais `seq(...)` les enchaîne comme une petite vidéo.
+
+**Extrait vidéo (`seq`).** Découper l'extrait en images, puis les poser avec `seq` :
+```
+ffmpeg -ss 11.2 -t 1.2 -i demo.mp4 -vf "fps=15,scale=432:768" -q:v 4 proj/vb_halo_%03d.jpg
+seq(sorted(fichiers), y=.23, w=.38, fps=15)   # fps plus bas = ralenti ; la dernière image reste affichée
+```
+- Un extrait qui part de l'écran Claude Code (« /effects … ») et s'ouvre sur le résultat prouve la promesse « une commande ».
+- Un seul visage à l'écran à la fois : un extrait par moment, jamais en même temps que la photo de la personne.
+- Une maquette 3D rendue image par image passe aussi par `seq`.
+
+**Animations prêtes à l'emploi (`dyn_lib.py`) :**
+
+| Fonction | Ce qu'on voit | Pour illustrer |
+|---|---|---|
+| `bascules([dict(t='Un seul clip', at=), dict(t='Chat classique', off=True)])` | interrupteurs iOS qui passent au vert | conditions, « oui / non », réglages |
+| `checklist([dict(t='Visage trouvé', r='0,4 s', at=)], title='Claude édite ta vidéo')` | liste qui se coche une ligne après l'autre, barre de progression | ce que fait l'IA, étapes |
+| `led('ZÉRO\nMONTEUR')` | enseigne à ampoules qui s'allument | phrase choc courte |
+| `halo(n=56, sub='EFFETS GRATUITS')` | gros chiffre doré dans un halo, rayons, étincelles | un chiffre clé (sur fond sombre) |
+| `murmots('texte…', hl=['Claude'])` | mur de mots qui défile, mots surlignés en rouge | fond d'affiche, mot répété |
+| `verre([dict(k='stat', v='197K', l='Vues', dx=-.2, dy=-.08), dict(k='anneau', p=.29), dict(k='barres'), dict(k='courbe', v='+31%')])` | cartes en verre dépoli qui flottent | statistiques, résultats (chiffres d'exemple marqués « Exemple ») |
+
 ## Fabriquer
 1. **Script** : comme pour toute vidéo non publicitaire (pack `ig-*`, `ig_fr.py hook / beats / human / detect`, voir SKILL.md, étape 2).
 2. **Voix** : `voix_studio.py voix.txt --voix-prete captiv_femme_pub`, puis `voix_cri.py`.
