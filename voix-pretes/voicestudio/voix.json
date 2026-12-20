@@ -74,5 +74,14 @@
   "reference": "femme_energique.wav",
   "texte_reference": "Je reviens sur le pas tout de suite, j'ai quelque chose d'incroyable à te montrer aujourd'hui.",
   "description": "jeune femme africaine, voix pétillante et enthousiaste, ton joyeux, débit vif"
+ },
+ "femme_grave_energique": {
+  "nom_voicestudio": "Kit femme grave energique",
+  "genre": "femme",
+  "ton": "grave, puissant, énergique (pub TikTok)",
+  "langue": "fr",
+  "reference": "femme_grave_energique.wav",
+  "texte_reference": "Avec Studio Captive, tu crées des vidéos qui arrêtent le scroll, juste avec ton téléphone.",
+  "description": "A young African woman with a low, powerful female voice, energetic and captivating, social media ad tone, fast lively pace"
  }
 }
