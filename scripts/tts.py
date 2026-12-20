@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Voix off IA gratuite en français ou en wolof avec OmniVoice (k2-fsa, licence Apache 2.0, plus de 600 langues).
+"""Voix off IA gratuite en français ou en wolof avec OmniVoice (k2-fsa, plus de 600 langues).
+Licence : le code est en Apache 2.0, mais le modèle pré-entraîné est en CC-BY-NC (fiche k2-fsa/OmniVoice
+sur Hugging Face) : pas d'usage commercial. Pour une pub ou une vidéo client, utilise voix_studio.py (voxcpm2).
 
 Usage :
   python3 tts.py voix.txt                       (français, voix féminine par défaut -> work/voix_ia.wav)
