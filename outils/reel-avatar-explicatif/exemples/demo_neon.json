@@ -1,0 +1,811 @@
+{
+ "duree": 21.6,
+ "look": "neon",
+ "mascotte": "neutre",
+ "phrases": "demo_neon_phrases.json",
+ "avatar": {
+  "poses": [
+   [
+    0,
+    "doute"
+   ],
+   [
+    0.63,
+    "serieux"
+   ],
+   [
+    1.07,
+    "stop"
+   ],
+   [
+    2.13,
+    "explique"
+   ],
+   [
+    3.03,
+    "presente"
+   ],
+   [
+    3.5,
+    "victoire"
+   ],
+   [
+    4.07,
+    "accueil"
+   ],
+   [
+    4.53,
+    "pouce"
+   ],
+   [
+    5.47,
+    "ecrit"
+   ],
+   [
+    6.47,
+    "lecture"
+   ],
+   [
+    7.23,
+    "presente"
+   ],
+   [
+    8,
+    "reflechi"
+   ],
+   [
+    8.87,
+    "explique"
+   ],
+   [
+    10.1,
+    "telephone"
+   ],
+   [
+    10.7,
+    "victoire"
+   ],
+   [
+    11.3,
+    "tasse"
+   ],
+   [
+    11.9,
+    "explique"
+   ],
+   [
+    12.83,
+    "accueil"
+   ],
+   [
+    13.73,
+    "doute"
+   ],
+   [
+    14.63,
+    "joue"
+   ],
+   [
+    15.23,
+    "serieux"
+   ],
+   [
+    15.97,
+    "explique"
+   ],
+   [
+    16.67,
+    "bras_croises"
+   ],
+   [
+    17.47,
+    "presente"
+   ],
+   [
+    17.9,
+    "telephone"
+   ],
+   [
+    18.97,
+    "accueil"
+   ],
+   [
+    20.2,
+    "clin"
+   ]
+  ],
+  "gros": [
+   [
+    15.2,
+    15.95,
+    1.22
+   ]
+  ]
+ },
+ "humeurs": [
+  [
+   0.63,
+   1.05,
+   "choc"
+  ],
+  [
+   2.13,
+   3.0,
+   "rayons"
+  ],
+  [
+   12.83,
+   13.7,
+   "fete"
+  ],
+  [
+   14.63,
+   15.2,
+   "dodo"
+  ],
+  [
+   15.23,
+   15.93,
+   "gouttes"
+  ],
+  [
+   19.72,
+   21.6,
+   "rayons"
+  ]
+ ],
+ "bains": [
+  {
+   "t": 13.73,
+   "type": "nuit"
+  },
+  {
+   "t": 15.97,
+   "type": "aube"
+  },
+  {
+   "t": 17.47,
+   "type": ""
+  }
+ ],
+ "plans": [
+  {
+   "t": 0,
+   "camera": [
+    {
+     "t": 0.6,
+     "z": 1.06,
+     "x": 360,
+     "y": 325,
+     "d": 0.4
+    }
+   ],
+   "objets": [
+    {
+     "type": "semaine",
+     "t": -0.3,
+     "x": 360,
+     "y": 350,
+     "titre": "Tes publications",
+     "cases": {
+      "0": "Un truc",
+      "2": "???",
+      "3": "Vite fait",
+      "5": "Rien"
+     },
+     "entree": "surgit",
+     "alerte": 0.5,
+     "fin": 1.07,
+     "sortie": "chute"
+    },
+    {
+     "type": "pastille",
+     "t": 0.17,
+     "x": 165,
+     "y": 130,
+     "titre": "idée 1 ?",
+     "style": "gris",
+     "entree": "chute",
+     "rot": -7,
+     "fin": 1.07,
+     "sortie": "gauche"
+    },
+    {
+     "type": "pastille",
+     "t": 0.3,
+     "x": 545,
+     "y": 120,
+     "titre": "idée 2 ?",
+     "style": "gris",
+     "entree": "chute",
+     "rot": 6,
+     "fin": 1.07,
+     "sortie": "droite"
+    },
+    {
+     "type": "tampon_neon",
+     "t": 0.63,
+     "x": 360,
+     "y": 390,
+     "titre": "Au hasard",
+     "couleur": "rouge_neon",
+     "taille": 70,
+     "entree": "frappe",
+     "rot": -8,
+     "fin": 1.07,
+     "sortie": "chute"
+    },
+    {
+     "type": "horloge",
+     "t": 1.07,
+     "x": 360,
+     "y": 330,
+     "w": 330,
+     "heures": 8,
+     "duree": 0.9,
+     "entree": "ressort",
+     "alerte": 1.5
+    },
+    {
+     "type": "tranche",
+     "t": 1.5,
+     "x": 360,
+     "y": 330,
+     "w": 300,
+     "h": 300,
+     "croix": true,
+     "entree": "aucune",
+     "derive": 0
+    }
+   ]
+  },
+  {
+   "t": 2.13,
+   "transition": "tessons",
+   "cx": 360,
+   "cy": 455,
+   "objets": [
+    {
+     "type": "podium",
+     "t": 2.13,
+     "x": 360,
+     "y": 330,
+     "icone": "eclair",
+     "couleur": "citron",
+     "titre": "1 idée",
+     "entree": "ressort",
+     "e": 0.95,
+     "fin": 3.03,
+     "sortie": "monte"
+    },
+    {
+     "type": "ruche",
+     "t": 2.95,
+     "x": 360,
+     "y": 300,
+     "anneaux": 1,
+     "r": 62,
+     "icone": "video",
+     "allume_onde": 0.55,
+     "entree": "aucune"
+    },
+    {
+     "type": "rouleau",
+     "t": 3.45,
+     "x": 360,
+     "y": 560,
+     "a": 7,
+     "de": 0,
+     "duree": 0.35,
+     "taille": 96,
+     "unite": " vidéos",
+     "nu": true,
+     "entree": "ressort",
+     "centre": true,
+     "w": 440
+    }
+   ]
+  },
+  {
+   "t": 4.07,
+   "transition": "pousse",
+   "objets": [
+    {
+     "type": "cadran",
+     "t": 4.07,
+     "x": 360,
+     "y": 320,
+     "etapes": [
+      [
+       "noter",
+       "crayon"
+      ],
+      [
+       "découper",
+       "ciseaux"
+      ],
+      [
+       "filmer",
+       "video"
+      ]
+     ],
+     "titre": "La méthode",
+     "actif": 3,
+     "de": 0,
+     "w": 500,
+     "entree": "surgit",
+     "vers2": {
+      "t": 5.2,
+      "d": 0.27,
+      "e": 2.4,
+      "y": 690
+     }
+    }
+   ]
+  },
+  {
+   "t": 5.47,
+   "transition": "iris",
+   "cx": 360,
+   "cy": 260,
+   "objets": [
+    {
+     "type": "rail",
+     "t": 5.47,
+     "x": 360,
+     "y": 72,
+     "etapes": [
+      "Noter",
+      "Découper",
+      "Filmer"
+     ],
+     "valide": [
+      1.95
+     ],
+     "entree": "chute"
+    },
+    {
+     "type": "liste",
+     "t": 5.6,
+     "x": 360,
+     "y": 360,
+     "titre": "Messages reçus",
+     "pastille": "questions",
+     "lignes": [
+      [
+       "Tu filmes avec quoi ?",
+       "2×"
+      ],
+      [
+       "Comment trouver des idées ?",
+       "31×"
+      ],
+      [
+       "Tu postes à quelle heure ?",
+       "9×"
+      ],
+      [
+       "Quel logiciel tu prends ?",
+       "6×"
+      ]
+     ],
+     "entree": "surgit",
+     "w": 600,
+     "barre": 1.7,
+     "garde": 1
+    },
+    {
+     "type": "viseur",
+     "t": 7.23,
+     "x": 360,
+     "y": 345,
+     "w": 610,
+     "h": 64,
+     "titre": "la plus posée",
+     "entree": "aucune",
+     "valide": 0.3,
+     "derive": 0
+    }
+   ]
+  },
+  {
+   "t": 8.0,
+   "transition": "tombe",
+   "objets": [
+    {
+     "type": "rail",
+     "t": 8.05,
+     "x": 360,
+     "y": 72,
+     "etapes": [
+      "Noter",
+      "Découper",
+      "Filmer"
+     ],
+     "valide": [
+      -1,
+      1.75
+     ],
+     "entree": "chute",
+     "e": 1
+    },
+    {
+     "type": "roue",
+     "t": 8.12,
+     "x": 360,
+     "y": 390,
+     "items": [
+      [
+       "erreur",
+       "cloche"
+      ],
+      [
+       "outil",
+       "loupe"
+      ],
+      [
+       "avant",
+       "image"
+      ],
+      [
+       "liste",
+       "document"
+      ],
+      [
+       "chiffre",
+       "graphe"
+      ],
+      [
+       "mythe",
+       "feu"
+      ],
+      [
+       "test",
+       "coeur"
+      ]
+     ],
+     "centre": "message",
+     "couleur": "citron",
+     "duree": 0.95,
+     "tourne": 1.25,
+     "w": 500,
+     "entree": "ressort"
+    }
+   ]
+  },
+  {
+   "t": 10.1,
+   "transition": "glisse",
+   "objets": [
+    {
+     "type": "rail",
+     "t": 10.1,
+     "x": 360,
+     "y": 72,
+     "etapes": [
+      "Noter",
+      "Découper",
+      "Filmer"
+     ],
+     "valide": [
+      -1,
+      -1,
+      1.15
+     ],
+     "entree": "aucune"
+    },
+    {
+     "type": "cartes",
+     "t": 10.2,
+     "x": 360,
+     "y": 390,
+     "w": 165,
+     "h": 235,
+     "cartes": [
+      [
+       "Erreur",
+       "feu",
+       "rouge_neon"
+      ],
+      [
+       "Outil",
+       "loupe",
+       "bleu"
+      ],
+      [
+       "Avant",
+       "image",
+       "violet"
+      ],
+      [
+       "Liste",
+       "document",
+       "vert"
+      ],
+      [
+       "Test",
+       "coeur",
+       "corail"
+      ]
+     ],
+     "valide": 0.9,
+     "angle": 12.5,
+     "entree": "surgit"
+    }
+   ]
+  },
+  {
+   "t": 11.9,
+   "transition": "pousse",
+   "objets": [
+    {
+     "type": "semaine",
+     "t": 11.9,
+     "x": 360,
+     "y": 325,
+     "w": 650,
+     "h": 330,
+     "titre": "Ta semaine",
+     "cases": {
+      "0": "Erreur",
+      "1": "Outil",
+      "2": "Avant après",
+      "3": "Liste",
+      "4": "Chiffre",
+      "5": "Mythe",
+      "6": "Test"
+     },
+     "entree": "surgit",
+     "allume": 12.93
+    },
+    {
+     "type": "tampon_neon",
+     "t": 12.83,
+     "x": 360,
+     "y": 370,
+     "titre": "Planifiée",
+     "sous": "7 VIDÉOS · 1 JOURNÉE",
+     "plein": true,
+     "taille": 88,
+     "entree": "frappe",
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "t": 13.73,
+   "transition": "gel",
+   "objets": [
+    {
+     "type": "course",
+     "t": 13.73,
+     "x": 360,
+     "y": 240,
+     "lignes": [
+      [
+       "Avant : une idée par jour",
+       92,
+       "rouge_neon",
+       "7 recherches"
+      ],
+      [
+       "Maintenant : une par semaine",
+       14,
+       "citron",
+       "1 recherche"
+      ]
+     ],
+     "entree": "surgit",
+     "w": 620,
+     "duree": 1.1
+    },
+    {
+     "type": "horloge",
+     "t": 14.63,
+     "x": 190,
+     "y": 500,
+     "w": 190,
+     "heures": 11,
+     "duree": 1.2,
+     "entree": "ressort"
+    },
+    {
+     "type": "suspendu",
+     "t": 14.9,
+     "x": 480,
+     "y": 500,
+     "titre": "encore ?",
+     "sous": "chaque matin",
+     "couleur": "rouge_neon",
+     "fil": 105
+    }
+   ]
+  },
+  {
+   "t": 15.97,
+   "transition": "tombe",
+   "objets": [
+    {
+     "type": "touches",
+     "t": 15.97,
+     "x": 360,
+     "y": 150,
+     "touches": [
+      "un",
+      "clic"
+     ],
+     "appui": 0.7,
+     "entree": "surgit",
+     "fin": 17.47
+    },
+    {
+     "type": "progression",
+     "t": 16.05,
+     "x": 360,
+     "y": 430,
+     "titre": "Vidéos prêtes d’avance",
+     "bascule": 0.62,
+     "entree": "surgit",
+     "w": 600,
+     "allume": 16.67
+    }
+   ]
+  },
+  {
+   "t": 17.47,
+   "transition": "pousse",
+   "objets": [
+    {
+     "type": "commentaires",
+     "t": 17.47,
+     "x": 360,
+     "y": 325,
+     "mot": "SEMAINE",
+     "attente": 0.4,
+     "entree": "surgit",
+     "vers2": {
+      "t": 18.85,
+      "d": 0.3,
+      "x": 170,
+      "y": 90,
+      "e": 0.42
+     },
+     "grise": 18.9
+    },
+    {
+     "type": "message",
+     "t": 18.97,
+     "x": 360,
+     "y": 390,
+     "mot": "SEMAINE",
+     "texte": "Voici ton plan",
+     "titre": "Plan de la semaine",
+     "sous": "7 vidéos · 1 idée",
+     "icone": "calendrier",
+     "mascotte": "neutre",
+     "entree": "surgit",
+     "allume": 20.1
+    }
+   ]
+  }
+ ],
+ "effets": [
+  {
+   "type": "onde",
+   "t": 0.63,
+   "couleur": "rouge_neon"
+  },
+  {
+   "type": "onde",
+   "t": 1.5,
+   "couleur": "rouge_neon",
+   "y": 455
+  },
+  {
+   "type": "onde",
+   "t": 3.63,
+   "y": 425
+  },
+  {
+   "type": "onde",
+   "t": 4.7
+  },
+  {
+   "type": "onde",
+   "t": 7.4,
+   "y": 470,
+   "force": 0.7
+  },
+  {
+   "type": "onde",
+   "t": 9.2,
+   "y": 515
+  },
+  {
+   "type": "onde",
+   "t": 10.7
+  },
+  {
+   "type": "onde",
+   "t": 16.67,
+   "y": 545
+  },
+  {
+   "type": "onde",
+   "t": 18.72,
+   "y": 520,
+   "force": 0.6
+  },
+  {
+   "type": "onde",
+   "t": 19.72,
+   "y": 530
+  },
+  {
+   "type": "paillettes",
+   "t": 12.93,
+   "y": 430
+  },
+  {
+   "type": "scan",
+   "t": 6.1,
+   "x": 60,
+   "y": 360,
+   "w": 600,
+   "h": 270,
+   "duree": 0.8
+  },
+  {
+   "type": "eclats",
+   "t": 3.63,
+   "y": 685,
+   "r": 150
+  },
+  {
+   "type": "vitesse",
+   "t": 15.97,
+   "sens": "gauche"
+  },
+  {
+   "type": "pointeur",
+   "t": 16.05,
+   "chemin": [
+    [
+     640,
+     700,
+     0
+    ],
+    [
+     440,
+     290,
+     0.55,
+     0.45
+    ]
+   ],
+   "clics": [
+    0.68
+   ],
+   "fin": 17.2
+  }
+ ],
+ "marque": {
+  "texte": "@ton_pseudo",
+  "places": [
+   [
+    0,
+    540,
+    56
+   ],
+   [
+    8,
+    48,
+    930
+   ],
+   [
+    15.97,
+    540,
+    56
+   ]
+  ]
+ }
+}

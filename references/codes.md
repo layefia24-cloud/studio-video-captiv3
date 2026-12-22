@@ -11,6 +11,8 @@ Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
 - Un look **face caméra** demande une vidéo de la personne (`source`) ; sans vidéo, utilise la version **sans visage** indiquée.
 
+- **Famille `R`** (Reel avec mascotte) : elle a son propre moteur, dans `outils/reel-avatar-explicatif/`. Livrée avec un personnage neutre, à remplacer par la mascotte de la personne (`outils/reel-avatar-explicatif/references/mascotte.md`). Un code `R` ne se mélange pas avec les autres familles dans une même vidéo.
+
 ## L · Format court (onglet « Format court »)
 | Code | Look | Recette | Fidélité |
 |---|---|---|---|
@@ -236,3 +238,19 @@ Tiré de l'analyse image par image d'un style de Reels éducatifs très regardé
 | M24 | Fin « commente le mot » + visuel du cadeau | `title` + `card`/`script` + `pill` | ✅ |
 
 Transitions de la famille : `tin` = `zoomblur` (le plus fréquent), `wipeup` (feuille blanche qui monte), `slideup`, `whip`, `pop`, `dip` (retour à la personne).
+
+## R · Reel avec mascotte (sans visage, 9:16, moteur à part)
+Moteur, règles et exemples : `outils/reel-avatar-explicatif/SKILL.md`. Look book animé complet : `outils/reel-avatar-explicatif/index.html` (à ouvrir depuis un petit serveur : `python3 -m http.server`). Tout y est : 7 transitions, 11 effets, 30 objets, 27 poses, bruitages, durées mesurées image par image. Réglages : `outils/reel-avatar-explicatif/references/projet-json.md`.
+R1 à R8 = style « néon citron » (`"look":"neon","mascotte":"neutre"`), modèle `outils/reel-avatar-explicatif/exemples/demo_neon.json`. R9 = style « halo bleu », modèle `outils/reel-avatar-explicatif/exemples/demo.json`.
+
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| R1 | Problème : tampon rouge et onde de choc | `tampon_neon` + `onde` `couleur:"rouge_neon"`, humeur `choc` | ✅ |
+| R2 | La scène se brise en tessons | `transition:"tessons"` | ✅ |
+| R3 | Méthode en cadran | `cadran` (`etapes`, `titre`) + `onde` | ✅ |
+| R4 | Rail d'étapes + liste scannée | `rail` + `liste` + effet `scan` | ✅ |
+| R5 | Éventail de cartes qui se cochent | `cartes` (`valide`) | ✅ |
+| R6 | Réussite : semaine remplie, tampon, paillettes | `semaine` + `tampon_neon` `plein:true` + `paillettes` | ✅ |
+| R7 | Nuit : avant / maintenant | `bains` `nuit` + `course` + `horloge` + `suspendu` | ✅ |
+| R8 | Fin « commente le mot, reçois le message » | `commentaires` puis `message`, pose `clin` | ✅ |
+| R9 | Halo bleu : scène au centre, texte en haut | `accent:"bleu"`, `decor`, `telephone`, `tampon` | ✅ |

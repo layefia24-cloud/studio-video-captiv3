@@ -1,0 +1,92 @@
+{
+ "source": "5 vidéos 720×1280 à 30 i/s, 7 131 images mesurées. 1 image = 33,3 ms.",
+ "toile": {
+  "largeur": 720,
+  "hauteur": 1280,
+  "ips": 30,
+  "fond": "#101010",
+  "fond_nuit": "#05060a",
+  "grille_px": 40
+ },
+ "zones_y": {
+  "sous_titres": [195, 300],
+  "scene": [330, 980],
+  "avatar": [960, 1280]
+ },
+ "sous_titres": {
+  "police": "Figtree",
+  "taille": 50,
+  "interligne": 55,
+  "interlettrage_em": -0.015,
+  "graisse_vif": 700,
+  "graisse_dit": 400,
+  "gris_dit": "#7d7d7d",
+  "mots_max": 5,
+  "lignes_max": 2,
+  "mots_par_s": [3.25, 3.67],
+  "entree_images": 3,
+  "cadre_retard_images": 2,
+  "cadre_fermeture_ms": 200,
+  "sortie_images": 2,
+  "vide_images": [1, 3],
+  "cadre_toutes_les_s": [1.07, 2.15]
+ },
+ "couleurs": {
+  "cadre_bleu": "#2d7aee",
+  "cadre_corail": "#e07655",
+  "rouge": "#e5484d",
+  "orange": "#f08a34",
+  "vert": "#2fbf5b",
+  "violet": "#8b5cf6",
+  "or": "#f5b301"
+ },
+ "avatar": {
+  "entree_a": "easeOutCubic 367 ms",
+  "entree_b": "ressort raideur 108, amortissement 14, masse 1 (dépasse de 5 %, repos vers 700 ms)",
+  "entree_debut_s": {
+   "v1": 0.1,
+   "v2": 0.1,
+   "v3": 2.05,
+   "v4": 3.7,
+   "v5": 4.07
+  },
+  "changement_pose": "coupe sèche, 1 image",
+  "rebond_px": [6, 10],
+  "rebond_images": 7,
+  "pose_toutes_les_s": [0.5, 1.2],
+  "gros_plan": 1.7
+ },
+ "camera": {
+  "courbe": "easeInOutCubic",
+  "duree_ms": [450, 670],
+  "zooms": [1.45, 1.9, 2.4],
+  "balayage_ms": [230, 435],
+  "panoramique": "easeInOutSine ~390 ms"
+ },
+ "son": {
+  "lufs": -14.1,
+  "crete_dbtp": [-2.2, 0.9],
+  "crete_a_viser_dbtp": -1.5,
+  "souffle_centre_hz": [1800, 3500],
+  "souffle_montee_ms": [40, 200],
+  "souffle_gain_db": [15, 24]
+ },
+ "controle": {
+  "ips": [29.9, 30.1, "images par seconde"],
+  "grands_mouvements_par_s": [0.65, 1.1, "grands mouvements par seconde"],
+  "calme_max_s": [0, 1.5, "plus longue scène calme (s)"],
+  "figees_pct": [0, 5, "images figées (%)"],
+  "luminosite": [22, 55, "luminosité médiane (0-255)"],
+  "lufs": [-14.6, -13.4, "volume (LUFS)"],
+  "crete_dbtp": [-9, -0.9, "crête (dBTP)"]
+ },
+ "controle_neon": {
+  "ips": [29.9, 30.1, "images par seconde"],
+  "grands_mouvements_par_s": [0.49, 1.2, "grands mouvements par seconde"],
+  "calme_max_s": [0, 0.7, "plus longue scène calme (s)"],
+  "figees_pct": [0, 2.1, "images figées (%)"],
+  "luminosite": [28, 48, "luminosité médiane (0-255)"],
+  "lufs": [-14.6, -13.4, "volume (LUFS)"],
+  "crete_dbtp": [-9, -0.9, "crête (dBTP)"]
+ }
+}

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Moteur reel avatar</title><link rel="stylesheet" href="moteur.css"><link rel="stylesheet" href="neon.css"><style>body{margin:0;background:#000}</style><div id="scene"></div>
+<script src="courbes.js"></script><script src="avatar.js"></script><script src="objets.js"></script><script src="decors.js"></script><script src="scene.js"></script><script src="neon-objets.js"></script><script src="neon.js"></script>
+<script>
+window.demarre = async cfg => { window.R = nouveauReel(document.getElementById('scene'), cfg); await Promise.all([400, 600, 700, 800].map(w => document.fonts.load(`${w} 40px Figtree`))); await Promise.all([...document.querySelectorAll('img')].map(i => i.decode().catch(() => {}))); R.seek(0); return R.sons(); };
+</script>

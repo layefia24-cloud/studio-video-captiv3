@@ -1,0 +1,612 @@
+{
+ "duree": 18.0,
+ "accent": "bleu",
+ "dit": "gris",
+ "phrases": "demo_phrases.json",
+ "avatar": {
+  "entree": 0.1,
+  "x": 380,
+  "poses": [
+   [
+    0.1,
+    "choc"
+   ],
+   [
+    1.13,
+    "serieux"
+   ],
+   [
+    1.77,
+    "colere"
+   ],
+   [
+    2.3,
+    "explique"
+   ],
+   [
+    3.3,
+    "telephone"
+   ],
+   [
+    4.1,
+    "bras_croises"
+   ],
+   [
+    5.03,
+    "pointe"
+   ],
+   [
+    5.6,
+    "explique"
+   ],
+   [
+    6.23,
+    "touche"
+   ],
+   [
+    7.2,
+    "telephone"
+   ],
+   [
+    7.73,
+    "pointe"
+   ],
+   [
+    8.4,
+    "doute"
+   ],
+   [
+    9.43,
+    "victoire"
+   ],
+   [
+    10.7,
+    "ok"
+   ],
+   [
+    11.7,
+    "serieux"
+   ],
+   [
+    12.7,
+    "reflechi"
+   ],
+   [
+    13.4,
+    "serieux"
+   ],
+   [
+    14.17,
+    "telephone"
+   ],
+   [
+    15.0,
+    "explique"
+   ],
+   [
+    16.0,
+    "joie"
+   ]
+  ],
+  "gros": [
+   [
+    11.7,
+    13.95,
+    1.2
+   ]
+  ]
+ },
+ "halos": [
+  {
+   "t": 0,
+   "couleur": "rouge"
+  },
+  {
+   "t": 2.3,
+   "couleur": "bleu",
+   "force": 0.16
+  },
+  {
+   "t": 9.43,
+   "couleur": "vert",
+   "force": 0.32
+  },
+  {
+   "t": 11.7,
+   "couleur": "orange"
+  },
+  {
+   "t": 14.1,
+   "couleur": "bleu",
+   "force": 0.18
+  }
+ ],
+ "plans": [
+  {
+   "t": 0,
+   "camera": [
+    {
+     "t": 0.55,
+     "z": 1.22,
+     "y": 250,
+     "d": 0.45
+    },
+    {
+     "t": 1.1,
+     "z": 1,
+     "y": 325,
+     "d": 0.4
+    }
+   ],
+   "objets": [
+    {
+     "type": "telephone",
+     "ecran": "tableau",
+     "titre": "Stockage",
+     "lignes": [
+      [
+       "Photos",
+       "71 Go"
+      ],
+      [
+       "Vidéos",
+       "38 Go"
+      ],
+      [
+       "Applis",
+       "12 Go"
+      ],
+      [
+       "Libre",
+       "0 Go"
+      ],
+      [
+       "Total",
+       "128 Go"
+      ],
+      [
+       "État",
+       "Plein"
+      ]
+     ],
+     "x": 250,
+     "y": 330,
+     "t": -0.12,
+     "entree": "montee",
+     "rot": -5,
+     "tremble": [
+      0.8,
+      1.05
+     ]
+    },
+    {
+     "type": "jauge",
+     "titre": "Stockage",
+     "de": 60,
+     "a": 98,
+     "couleur": "rouge",
+     "duree": 0.5,
+     "w": 330,
+     "x": 520,
+     "y": 240,
+     "t": 0.2,
+     "entree": "droite"
+    },
+    {
+     "type": "tampon",
+     "titre": "Plein",
+     "x": 510,
+     "y": 390,
+     "t": 0.77,
+     "entree": "tampon",
+     "rot": -8,
+     "fin": 1.15,
+     "sortie": "droite"
+    },
+    {
+     "type": "interdit",
+     "w": 170,
+     "x": 510,
+     "y": 420,
+     "t": 1.67,
+     "entree": "tampon"
+    },
+    {
+     "type": "croix",
+     "w": 190,
+     "x": 250,
+     "y": 330,
+     "t": 1.4,
+     "entree": "aucune"
+    }
+   ],
+   "decor": "tiroir"
+  },
+  {
+   "t": 2.3,
+   "transition": "balayage",
+   "camera": [
+    {
+     "t": 3.25,
+     "z": 1.16,
+     "x": 440,
+     "d": 0.45
+    }
+   ],
+   "objets": [
+    {
+     "type": "telephone",
+     "ecran": "video",
+     "x": 170,
+     "y": 340,
+     "e": 0.86,
+     "rot": -6,
+     "t": 2.3,
+     "entree": "aucune"
+    },
+    {
+     "type": "cable",
+     "d": "M285 400C360 520 400 230 500 330",
+     "couleur": "bleu",
+     "x": 0,
+     "y": 0,
+     "t": 2.75,
+     "entree": "aucune",
+     "derive": 0
+    },
+    {
+     "type": "serveur",
+     "x": 560,
+     "y": 330,
+     "t": 2.55,
+     "entree": "ressort"
+    },
+    {
+     "type": "coche",
+     "w": 110,
+     "x": 655,
+     "y": 190,
+     "t": 3.4
+    },
+    {
+     "type": "carte",
+     "icone": "wifi",
+     "titre": "Sauvegarde active",
+     "x": 470,
+     "y": 520,
+     "t": 4.0,
+     "entree": "montee"
+    }
+   ],
+   "decor": "ville"
+  },
+  {
+   "t": 5.03,
+   "transition": "recul",
+   "objets": [
+    {
+     "type": "badge",
+     "titre": "1",
+     "x": 360,
+     "y": 300,
+     "t": 5.03,
+     "vers2": {
+      "t": 5.33,
+      "x": 95,
+      "y": 120,
+      "e": 0.55
+     }
+    },
+    {
+     "type": "carte",
+     "icone": "etoile",
+     "couleur": "or",
+     "titre": "Google Photos",
+     "sous": "Ouvre l’application",
+     "x": 400,
+     "y": 330,
+     "t": 5.4,
+     "entree": "chute",
+     "e": 1.25
+    }
+   ],
+   "decor": "studio",
+   "teinte": "or"
+  },
+  {
+   "t": 6.23,
+   "transition": "reflet",
+   "camera": [
+    {
+     "t": 7.0,
+     "z": 1.3,
+     "x": 470,
+     "y": 250,
+     "d": 0.5
+    }
+   ],
+   "objets": [
+    {
+     "type": "badge",
+     "avant": "1",
+     "titre": "2",
+     "x": 95,
+     "y": 120,
+     "e": 0.55,
+     "t": 6.2,
+     "entree": "aucune"
+    },
+    {
+     "type": "navigateur",
+     "url": "photos",
+     "titre": "Tes photos",
+     "texte": "Touche *ta photo de profil*, en haut à droite de l’écran.",
+     "w": 520,
+     "x": 380,
+     "y": 310,
+     "t": 6.23,
+     "entree": "aucune",
+     "e": 1.12
+    },
+    {
+     "type": "icone",
+     "icone": "horloge",
+     "couleur": "bleu",
+     "w": 64,
+     "x": 642,
+     "y": 196,
+     "t": 6.6
+    }
+   ],
+   "decor": "bureau"
+  },
+  {
+   "t": 7.73,
+   "transition": "fouette",
+   "objets": [
+    {
+     "type": "badge",
+     "avant": "2",
+     "titre": "3",
+     "x": 95,
+     "y": 120,
+     "e": 0.55,
+     "t": 7.7,
+     "entree": "aucune"
+    },
+    {
+     "type": "boutons",
+     "titre": "Libérer de l’espace ?",
+     "choix": [
+      "Libérer",
+      "Plus tard"
+     ],
+     "choisi": 0,
+     "clic": 1.0,
+     "x": 390,
+     "y": 320,
+     "e": 1.45,
+     "t": 7.73,
+     "entree": "aucune"
+    }
+   ],
+   "decor": "bureau"
+  },
+  {
+   "t": 9.43,
+   "transition": "zoom",
+   "objets": [
+    {
+     "type": "telephone",
+     "ecran": "tableau",
+     "titre": "Stockage",
+     "lignes": [
+      [
+       "Photos",
+       "2 Go"
+      ],
+      [
+       "Vidéos",
+       "1 Go"
+      ],
+      [
+       "Applis",
+       "12 Go"
+      ],
+      [
+       "Libre",
+       "106 Go"
+      ],
+      [
+       "Total",
+       "128 Go"
+      ],
+      [
+       "État",
+       "OK"
+      ]
+     ],
+     "x": 205,
+     "y": 335,
+     "t": 9.43,
+     "entree": "aucune",
+     "rot": -4
+    },
+    {
+     "type": "compteur",
+     "de": 0,
+     "a": 106,
+     "unite": " Go",
+     "sous": "libérés (exemple)",
+     "icone": "eclair",
+     "x": 510,
+     "y": 230,
+     "t": 9.6,
+     "duree": 0.8
+    },
+    {
+     "type": "jauge",
+     "titre": "Stockage",
+     "de": 98,
+     "a": 17,
+     "couleur": "vert",
+     "duree": 0.7,
+     "w": 340,
+     "x": 520,
+     "y": 410,
+     "t": 9.75,
+     "entree": "droite"
+    }
+   ],
+   "decor": "studio",
+   "teinte": "vert"
+  },
+  {
+   "t": 11.7,
+   "transition": "bascule",
+   "objets": [
+    {
+     "type": "carte",
+     "icone": "cadenas",
+     "couleur": "orange",
+     "titre": "Vérifie d’abord",
+     "sous": "« Sauvegarde terminée »",
+     "x": 360,
+     "y": 190,
+     "t": 11.7,
+     "entree": "aucune",
+     "e": 1.25
+    },
+    {
+     "type": "loupe",
+     "w": 170,
+     "x": 130,
+     "y": 420,
+     "t": 12.4,
+     "entree": "gauche",
+     "vers2": {
+      "t": 12.75,
+      "x": 590,
+      "y": 250,
+      "d": 0.55,
+      "e": 0.7
+     }
+    },
+    {
+     "type": "interrupteur",
+     "titre": "Sauvegarde",
+     "clic": 0.45,
+     "x": 390,
+     "y": 420,
+     "t": 13.0,
+     "entree": "montee",
+     "e": 1.3
+    }
+   ],
+   "decor": "studio",
+   "teinte": "orange"
+  },
+  {
+   "t": 14.1,
+   "transition": "emboite",
+   "objets": [
+    {
+     "type": "publication",
+     "mot": "ESPACE",
+     "x": 360,
+     "y": 325,
+     "t": 14.12,
+     "entree": "aucune",
+     "fin": 15.7,
+     "sortie": "gauche"
+    },
+    {
+     "type": "telephone",
+     "ecran": "discussion",
+     "lignes": [
+      [
+       "moi",
+       "ESPACE"
+      ],
+      [
+       "lui",
+       "Voici ton guide"
+      ]
+     ],
+     "lien": "Le guide",
+     "icone": "dossier",
+     "x": 360,
+     "y": 325,
+     "e": 1.1,
+     "t": 15.75,
+     "entree": "droite"
+    },
+    {
+     "type": "main",
+     "w": 230,
+     "x": 610,
+     "y": 540,
+     "t": 15.95,
+     "entree": "droite",
+     "derive": 0
+    }
+   ],
+   "decor": "bureau"
+  }
+ ],
+ "effets": [
+  {
+   "type": "secousse",
+   "t": 0.83,
+   "force": 12
+  },
+  {
+   "type": "anneau",
+   "t": 3.45,
+   "x": 655,
+   "y": 520,
+   "r": 120,
+   "couleur": "vert"
+  },
+  {
+   "type": "curseur",
+   "t": 7.95,
+   "fin": 9.4,
+   "chemin": [
+    [
+     640,
+     900,
+     0
+    ],
+    [
+     285,
+     760,
+     0.7,
+     0.6
+    ]
+   ],
+   "clics": [
+    0.78
+   ]
+  },
+  {
+   "type": "flash",
+   "t": 9.4
+  },
+  {
+   "type": "confettis",
+   "t": 9.53,
+   "y": 640,
+   "n": 70
+  },
+  {
+   "type": "anneau",
+   "t": 10.6,
+   "r": 330
+  },
+  {
+   "type": "reflet",
+   "t": 16.6
+  }
+ ]
+}

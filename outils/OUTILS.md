@@ -7,6 +7,9 @@
 | Whisper | Sous-titres mot par mot, coupe des rushs | Version faster-whisper (même modèle Whisper), installée par pip. whisper.cpp n'est utile que pour le moteur ci-dessous, qui l'installe lui-même |
 | Moteur de rendu Chrome | Vidéos et motion design | scripts/engine.html + render.mjs |
 
+## Ajouté : reel-avatar-explicatif (STUDIO CAPTIV)
+Look book et moteur des Reels avec mascotte, en deux styles : « néon citron » et « halo bleu ». Livré avec un personnage neutre, remplaçable par la mascotte de chacun (`reel-avatar-explicatif/references/mascotte.md`). Codes R1–R9 dans `references/codes.md`, mode d'emploi dans `reel-avatar-explicatif/SKILL.md`. Il demande Node avec Playwright, ffmpeg et Python (`numpy scipy opencv-python-headless`). L'agent `reel-avatar-explicatif/agents/realisateur-reel-avatar.md` se copie dans `.claude/agents/` d'un projet Claude Code. On reprend un langage visuel, jamais la marque, le personnage ou les textes des créateurs étudiés.
+
 ## Ajouté : video-agent-skills (Melvyn Malherbe, licence MIT)
 Copie du dépôt github.com/Melvynx/video-agent-skills (version dans VERSION), sans les vidéos d'exemple de l'auteur. Licence et copyright conservés dans `video-agent-skills/LICENSE`.
 

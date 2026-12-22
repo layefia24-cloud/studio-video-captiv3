@@ -1,6 +1,6 @@
 ---
 name: studio-video-captiv
-description: Studio de montage vidéo complet (STUDIO CAPTIV) pour fabriquer des Reels, TikTok, Shorts et vidéos 16:9 face caméra ou sans visage, avec voix IA gratuite, sous-titres et motion design, en suivant le look book et ses codes (L1–L17, P1–P17, A1–A10, B1–B20, E1–E15, X1–X31, O1–O21, M1–M24, SS). À utiliser dès qu'on demande une vidéo, un montage, une animation, un code du look book (« mets du P03 »), un plan de vidéo ou un guide des références.
+description: Studio de montage vidéo complet (STUDIO CAPTIV) pour fabriquer des Reels, TikTok, Shorts et vidéos 16:9 face caméra ou sans visage, avec voix IA gratuite, sous-titres et motion design, en suivant le look book et ses codes (L1–L17, P1–P17, A1–A10, B1–B20, E1–E15, X1–X31, O1–O21, M1–M24, R1–R9, SS). À utiliser dès qu'on demande une vidéo, un montage, une animation, un code du look book (« mets du P03 »), un plan de vidéo ou un guide des références.
 ---
 
 # Studio vidéo CAPTIV
@@ -26,7 +26,7 @@ Ce skill contient tout le studio : le moteur de rendu (`scripts/`), le look book
 Pour un freelance, le plan et le guide servent à faire valider le client avant la fabrication.
 
 ## 2. Les codes du look book
-Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des 156 looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
+Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des 165 looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
 
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :
@@ -43,6 +43,8 @@ Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au prem
 **Rendu premium à ombres** (« interface en haut, personne en bas », cartes blanches qui flottent sur un fond papier, sous-titre en pastille noire) : scène `ombres` (`scripts/ombres.js`, réglages `references/ombres.md`, modèle `references/exemple-ombres-9x16.json`). Plein écran de cartes 2 s maximum, puis retour à la personne. Règles de goût des ombres et des animations : skills d'Emil Kowalski dans `outils/emil-skills/`.
 
 **Publicité rythmée à partir de vidéos de démonstration** (« monte une pub avec ces vidéos », prix de lancement, bouton) : même scène `ombres` en plein écran, avec des extraits qui jouent (`clip`, `wall`), le visuel du produit (`image`), le prix barré (`price`) et le bouton (`cta`). Extraits coupés et accélérés par `scripts/clips.py`. Un plan nouveau toutes les 1 à 1,5 s, coupes franches. Mode d'emploi : section 6 de `references/ombres.md`, modèle `references/exemple-pub-9x16.json`.
+
+**Reel avec mascotte** (vidéo sans visage où un personnage réagit en bas de l'écran, scène animée au-dessus, sous-titres mot à mot, codes R1–R9) : moteur à part dans `outils/reel-avatar-explicatif/`. Lis son `SKILL.md`, puis `references/look-book-neon.md` (style néon citron, par défaut) ou `references/look-book.md` (halo bleu) dans ce même dossier. La voix se fait avec les outils du studio (étape 1 ci-dessous).
 
 **Vidéo d'animation à recréer** (explainer, pub en motion design, vidéo sans visage, style « toile blanche » 16:9, Reel « titre en haut, animation au centre, personne en bas ») : scène `motion` (`scripts/motion.js`, codes M1–M24, réglages `references/motion.md`), méthode de décomposition dans `references/remake.md` section 7. **Pub premium** (refaire une pub avec sa voix off, montrer des démos, afficher un prix barré) : `references/motion.md` section 5 (`separe_voix.py`, clips accélérés dans les téléphones, calque `price`). Avant un Reel éducatif rythmé, lis `references/lecons-motion.md` : un changement visible toutes les 0,5 à 1 s, un seul accent de couleur, retour à la personne sur les phrases de transition.
 
