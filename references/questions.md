@@ -8,15 +8,20 @@ L'utilisateur répond en touchant des choix, jamais en tapant de longues répons
 3. **Sans cet outil** : un mini-formulaire numéroté en une seule fois, options en lettres, recommandation marquée ★, et la consigne « Réponds en une ligne, par exemple : 1A 2C 3B 4A ». Si l'utilisateur répond « ok » ou « comme tu veux », prends toutes les recommandations.
 4. Après les réponses, demande seulement les **ressources** à joindre (photos, logo, vidéo, voix), en une liste courte.
 
-## Première question, toujours : le type de vidéo
-Si le brief ne le dit pas clairement, commence par cette question seule, puis adapte tout le reste (questions, styles proposés, ressources demandées) à la réponse.
+## Première question, toujours : la famille de style
+Si le brief ne le dit pas clairement, commence par cette question seule, puis adapte tout le reste (styles proposés, ressources demandées) à la réponse. Détail, codes et planches : `familles.md`.
 
-| Type | Pour qui | Familles de styles à proposer (montre les vignettes) | Ressources à demander |
+| N° | Famille | Styles à proposer (montre les vignettes) | Ressources à demander |
 |---|---|---|---|
-| **Face caméra avec motion design** | créateurs, influenceurs, coachs qui se filment | Reels : L1 + L2 + L4 + L17 (★), L13 / L14 (variantes couleur), A2, A3, A5, un effet X derrière la personne (X1–X16) ou le style objets illustrés (O1–O6) ; YouTube 16:9 : P1 + P2 + P8 + P10 | la vidéo filmée (verticale ou 16:9) |
-| **Sans visage éducative** | ceux qui ne veulent pas se montrer, formations, explications | Éditorial crème E (★ : E2 + E3 + E5 + E9 + E15), motion design B (B4, B12, B13, B14, B15), texte plein écran P8, Reel avec mascotte R1–R9 | un personnage détouré (facultatif), le logo |
-| **Démo d'interface (application ou site web)** | SaaS, applications, boutiques en ligne, formations en ligne | Stageshow SS (★), téléphone E11, cartes d'interface L2, A10, B10, B18 | captures d'écran ou enregistrement de l'écran, liste des étapes à montrer |
-| **Pub en motion design (produit ou service)** | e-commerçants, entreprises, prestataires | Produit : P3 sans visage (★, photo dans un cadre + pastilles), P9, P16, B9, B16, E11 ; Service : E3, E4, E5, P17 ; appel à l'action L17 ou E15 | photos du produit ou du service, logo, l'offre exacte (prix seulement s'il est donné) |
+| 1 | **Face caméra** | L1 + L2 + L4 + L17 (★), L13 / L14 (variantes couleur), A2, A3, A5, un effet X derrière la personne ou les objets illustrés O | la vidéo filmée |
+| 2 | **Mascotte** | R1–R8 néon citron (★), AS halo bleu, E3 | une mascotte (facultatif, un personnage neutre est fourni) |
+| 3 | **Sans visage, éducatif** | Éditorial crème (★ : E2 + E5 + E9 + E15), motion design B (B4, B12, B13, B14, B15), texte plein écran P8 | un personnage détouré (facultatif), le logo |
+| 4 | **E-commerce, produit** | P3 sans visage (★, photo dans un cadre + pastilles), P9, P16, B9, B16, E11, L3 pour le prix | photos du produit, logo, prix seulement s'il est donné |
+| 5 | **Pub de service ou de formation** | E3, E4, E5, P17 (★), A7, B17 ; appel à l'action L17 ou E15 | l'offre exacte, preuves réelles, logo |
+| 6 | **Démo d'application ou de site** | Stageshow SS (★), téléphone E11, cartes d'interface L2, A10, B10, B18 | captures ou enregistrement de l'écran, liste des étapes |
+| 7 | **YouTube et formation, 16:9** | P1 + P2 + P8 + P10 (★), P4, P13, M19 sans visage | la vidéo en 16:9 ou la voix |
+
+L'outil de questions affiche 4 choix au plus : demande d'abord « Face caméra · Mascotte · Sans visage · Vendre ou montrer quelque chose », puis, pour le dernier, « Produit · Service ou formation · Application ou site ». Le format 16:9 se demande à la question 2.
 
 Les couleurs du style s'adaptent toujours à la marque de la personne (logo, couleurs, ou image de sa vidéo) : demande-les (question 8 bis) et applique-les avec `palette.py` (`"ed"` pour l'éditorial crème, `"palette"` pour les autres styles).
 
@@ -62,7 +67,7 @@ Après la réponse, propose **3 options de style adaptées** (la recommandée en
 Pour la question 7, montre la vignette de chaque style proposé (`vignettes/<code>.jpg`) avant ou avec la question.
 
 
-## Questions du script (après le type de vidéo)
+## Questions du script (après la famille de style)
 | # | Question | Choix (★ = recommandé) |
 |---|---|---|
 | S1 | Le but de la vidéo ? | Faire écrire sur WhatsApp ★ · Faire commenter · Faire acheter · Faire s'abonner |

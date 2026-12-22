@@ -5,7 +5,8 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`).
+- **Pour choisir un style**, pars du menu par famille : `familles.md` (face caméra, mascotte, sans visage, e-commerce, pub, démo, YouTube).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `AS` = Avatar + scène (1 look, 9:16, sans visage), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -190,6 +191,13 @@ Codes : `SS · <exemple>`, par exemple `SS · ai-chat`. Stageshow (MIT) est un p
 
 Les fausses interfaces servent à expliquer, jamais à tromper : pas de faux paiements, avis ou soldes présentés comme réels.
 
+## AS · Avatar + scène (9:16, sans visage, moteur à part)
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| AS | Personnage dessiné qui réagit en bas, scène sombre animée au centre, mots un par un en haut avec cadre de sélection, transitions liées, fin « commente MOT » | dossier `avatar-scene/` : suis `avatar-scene/MODE-EMPLOI.md` (pas de `config.json` ni de `render.mjs`) | ✅ |
+
+Look book animé (8 transitions, 18 effets, 28 objets, 25 poses, 20 bruitages) : `avatar-scene/index.html`. Règles chiffrées : `avatar-scene/references/look-book.md`. L'avatar fourni est neutre ; l'utilisateur peut mettre le sien (`avatar-scene/references/avatar.md`).
+
 ## N · La liste animée sans visage (nouvelle famille, rendu à venir)
 
 Fond noir avec sol quadrillé, barre de progression segmentée en couleurs (un segment par point), pastille numérotée, sur-titre en petites capitales, titre avec mot-clé dans une étiquette blanche, carte sombre centrale où un schéma se construit sur la voix, grand numéro pâle dans le coin de la carte, sous-titres mot par mot surlignés, mascotte Capi en bas. Un point toutes les 8 à 10 s.
@@ -241,7 +249,7 @@ Transitions de la famille : `tin` = `zoomblur` (le plus fréquent), `wipeup` (fe
 
 ## R · Reel avec mascotte (sans visage, 9:16, moteur à part)
 Moteur, règles et exemples : `outils/reel-avatar-explicatif/SKILL.md`. Look book animé complet : `outils/reel-avatar-explicatif/index.html` (à ouvrir depuis un petit serveur : `python3 -m http.server`). Tout y est : 7 transitions, 11 effets, 30 objets, 27 poses, bruitages, durées mesurées image par image. Réglages : `outils/reel-avatar-explicatif/references/projet-json.md`.
-R1 à R8 = style « néon citron » (`"look":"neon","mascotte":"neutre"`), modèle `outils/reel-avatar-explicatif/exemples/demo_neon.json`. R9 = style « halo bleu », modèle `outils/reel-avatar-explicatif/exemples/demo.json`.
+R1 à R8 = style « néon citron » (`"look":"neon","mascotte":"neutre"`), modèle `outils/reel-avatar-explicatif/exemples/demo_neon.json`. R9 = style « halo bleu », le même que `AS` avec un autre personnage, modèle `outils/reel-avatar-explicatif/exemples/demo.json`.
 
 | Code | Look | Recette | Fidélité |
 |---|---|---|---|
