@@ -27,6 +27,12 @@ Application libre de voix IA locale : voix décrite en mots, clonage d'une voix 
 ## Ajouté : gemini-api (Google, licence Apache-2.0), installé à la demande
 Outil officiel en ligne de commande de l'API Gemini (github.com/google-gemini/gemini-api-cli) : transcription en SRT, analyse d'une vidéo, voix (tts), images, courts plans vidéo, musique. Le kit n'en contient **aucune copie** : `bash outils/gemini-api/installer.sh` l'installe (version fixée v0.6.0) et pose le skill Claude Code `.claude/skills/gemini-api-cli/`. Il faut une **clé API personnelle** créée dans Google AI Studio (appels payants au-delà du quota gratuit). Outil d'appoint : le kit marche sans. Mode d'emploi : `references/gemini-api.md`.
 
+## Ajouté : vrais bruitages (UI SFX, Earshot, Openverse)
+Une seule commande pour les trois : `scripts/sons.py`. Mode d'emploi : `references/sons.md`.
+- **UI SFX** (Yuki Capital, github.com/romainsimon/uisfx, version dans `sons/uisfx/VERSION`) : 936 sons d'interface, copiés dans `outils/sons/uisfx/` en mp3 (les doublons ogg sont retirés). Code MIT, sons CC0 : usage commercial, rien à citer.
+- **Earshot** (Leon Lin, github.com/Leonxlnx/earshot, licence MIT) : fabrique un son décrit en mots, sans clé ni modèle IA. Installé à la demande par `bash outils/sons/installer.sh` (version fixée, environ 410 Mo). Les sons fabriqués appartiennent à celui qui les fabrique, usage commercial compris. Son skill est dans `.claude/skills/earshot/`. Ne fais pas `pip install earshot` : ce nom est pris par un autre projet.
+- **Openverse** (WordPress, openverse.org) : moteur de recherche en ligne de sons et d'images libres. Rien à installer, le kit utilise son API officielle.
+
 ## Optionnel, non installé : Treg (treg.to)
 Service payant en ligne, avec compte : télécharger des vidéos, auditer un compte Instagram, publier sur YouTube, Instagram et TikTok. Il demande une clé personnelle, donc chacun le connecte lui-même (`/studio-setup treg`). Télécharge seulement tes propres vidéos ou celles dont tu as l'accord.
 
