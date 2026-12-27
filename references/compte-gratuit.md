@@ -66,6 +66,10 @@ Lance `python3 $S/scripts/mots_estimes.py --sans-voix videos/riz/voix.txt --out 
 Les ✗ « volume » et « silence » du contrôle sont alors normaux : ne les corrige pas.
 Dis à la personne d'ajouter sa voix dans TikTok ou Instagram.
 
+### Un code du look book (« mets du P08 »)
+Cherche le code dans `references/codes.md` sans le zéro (P08 = `grep -n "| P8 |"`), écris un `config.json` court (10 s au plus) et rends-le par morceaux de 3 s :
+`node $S/scripts/render.mjs --config config.json --de 0 --a 3 --out m0.mp4`, puis `--de 3 --a 6`…, et assemble avec `ffmpeg -f concat`.
+
 ## Avant d'envoyer
 Regarde **toutes** les planches `videos/proj/planche_riz_*.jpg`, puis 3 images en grand (début, milieu, fin :
 `ffmpeg -ss 5 -i riz.mp4 -frames:v 1 v.jpg`). Texte coupé, texte sur un visage, écran vide, sous-titre en retard : corrige et relance.
