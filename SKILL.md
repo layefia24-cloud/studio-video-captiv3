@@ -43,6 +43,7 @@ Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et pr
 - ffmpeg : celui du système, sinon celui livré par pip (`imageio-ffmpeg`) ;
 - mots minutés (`faster-whisper`) ;
 - voix IA **française et wolof** OmniVoice (`omnivoice`, PyTorch, plusieurs Go) ; `--sans-voix` la saute si l'utilisateur enregistre sa propre voix.
+**Compte Claude gratuit** (claude.ai, huggingface.co bloqué, commandes courtes) : suis `references/compte-gratuit.md` à la place (`gratuit.sh`, `mots_estimes.py`, `rendu_gratuit.py`).
 Affiche à l'utilisateur les lignes ✓ / ✗ du script. Si npm ou pip sont bloqués, dis-lui d'activer l'accès réseau sortant dans les réglages de Claude (Paramètres → Capacités) puis d'ouvrir une **nouvelle** session : un réglage changé ne s'applique pas à une session déjà ouverte. Ne contourne jamais un blocage réseau.
 Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au premier usage : dans Claude, l'accès réseau doit autoriser `huggingface.co` et `*.hf.co` (ou tous les domaines), dans Paramètres → Capacités, puis une **nouvelle** session. S'il reste bloqué, propose à l'utilisateur d'enregistrer sa propre voix.
 
