@@ -63,6 +63,7 @@ Photos de la personne : `photo('plat.jpg', y=.2, w=.5)`. Palettes : `neon` ou `t
 ### Sans voix
 Lance `python3 $S/scripts/mots_estimes.py --sans-voix videos/riz/voix.txt --out videos/riz/work/words.json` et ne mets pas de
 `voix_finale.wav` : la vidéo sort avec les sous-titres et les bruitages seulement.
+Les ✗ « volume » et « silence » du contrôle sont alors normaux : ne les corrige pas.
 Dis à la personne d'ajouter sa voix dans TikTok ou Instagram.
 
 ## Avant d'envoyer
