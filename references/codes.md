@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`), `D` = Affiche vivante (44 looks, 9:16, objets détourés et grands titres, voir `affiche.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -288,3 +288,54 @@ Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cin
 | C43 | Les téléphones mélangés, on avance, les lumières sautent | `armee` + `eteint` | ✅ |
 | C44 | Cinq façons de faire arriver le mot-clé | `entree=` (toute scène avec un mot-clé) | ✅ |
 | C45 | Les pastilles flottent en grand, puis tombent dans le téléphone | `pastilles` + `flotte=1` | ✅ |
+
+## D · Affiche vivante : objets détourés et grands titres (moteur `affiche.html`)
+
+Une feuille de papier (ou un fond nuit, ou une couleur pleine), un objet en photo avec son ombre, un titre en escalier. Se monte avec `affiche_lib.py` : réglages dans `affiche.md`, exemples `exemple-affiche.py` et `exemple-affiche-nuit.py`. Format 9:16, sans visage, avec ou sans voix. D1 à D35 : scènes et effets. D36 à D44 : passages.
+
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| D1 | Titre en escalier (petit, géant, noir) et objet détouré qui entre avec son ombre | `affiche` | ✅ |
+| D2 | Le mot s’écrit dans un cadre de sélection tiré par le curseur | `[mot]` dans la phrase | ✅ |
+| D3 | Le mot est barré d’un trait | `~mot~` | ✅ |
+| D4 | Vieilles télés empilées qui s’allument, un mot par écran | `teles` | ✅ |
+| D5 | La loupe projette un faisceau où le texte s’écrit | `faisceau` | ✅ |
+| D6 | Les marches montent, une étape à chaque fois | `marches` | ✅ |
+| D7 | Les questions apparaissent autour de l’objet | `autour` | ✅ |
+| D8 | La loupe passe et grossit vraiment le texte | `loupe` | ✅ |
+| D9 | Un cercle se trace, les mots se posent dessus | `autour` + `cercle=1` | ✅ |
+| D10 | Des cases en pointillés se rejoignent en un seul mot | `accolade` | ✅ |
+| D11 | Le grand voyage : la caméra suit les pointillés d’une étape à l’autre | `voyage` | ✅ |
+| D12 | Les questions se déplient en bandes | `bandes` | ✅ |
+| D13 | La bascule : l’idée pèse plus lourd | `bascule` | ✅ |
+| D14 | Le ruban file derrière l’objet | `ruban` | ✅ |
+| D15 | Pastille de couleur et cercle de tirets qui tourne | `pastille` | ✅ |
+| D16 | Carte de verre, le curseur pose les boutons | `verre` | ✅ |
+| D17 | Les lettres tombent en vague | `entree='vague'` | ✅ |
+| D18 | Tes photos tournent autour de l’objet | `manege` | ✅ |
+| D19 | Le classeur : les fiches se rabattent une à une | `classeur` | ✅ |
+| D20 | Les cercles se croisent, le centre s’allume | `cercles` | ✅ |
+| D21 | Les ciseaux coupent ce qui est en trop | `ciseaux` | ✅ |
+| D22 | Le podium monte, la coupe tombe dessus | `podium` | ✅ |
+| D23 | La feuille pliée s’ouvre sur ton plan | `deplie` | ✅ |
+| D24 | Le mot dans le grand zéro, puis la caméra passe au travers | `zero` + `plonge` | ✅ |
+| D25 | Un seul objet en couleur sort du lot | `lot` | ✅ |
+| D26 | Le tampon s’écrase sur la photo | `tampon` | ✅ |
+| D27 | La flèche à boucle mène au mot | `fleche` | ✅ |
+| D28 | Le sol quadrillé en perspective, l’objet posé dessus | `sol` | ✅ |
+| D29 | La grosse touche qu’on enfonce | `bouton` | ✅ |
+| D30 | La carte de fin s’ouvre par blocs | `contact` | ✅ |
+| D31 | Le budget s’envole avec des ailes | `ailes` | ✅ |
+| D32 | La foule de dos regarde l’objet | `foule` | ✅ |
+| D33 | Le calendrier s’effeuille jusqu’au bon jour | `calendrier` | ✅ |
+| D34 | La liste s’écrit sur l’ardoise ou le bloc | `ardoise` | ✅ |
+| D35 | L’objet fait un tour complet en 3D | `O(…, tour=1)` | ✅ |
+| D36 | Passage : le fouet, l’image part vers le haut avec du flou | `tr='fouet'` | ✅ |
+| D37 | Passage : le grand chevron de couleur | `tr='chevron'` | ✅ |
+| D38 | Passage : les blocs de couleur | `tr='blocs'` | ✅ |
+| D39 | Passage : les anneaux s’ouvrent | `tr='anneaux'` | ✅ |
+| D40 | Passage : une bande s’élargit et devient la scène suivante | `tr='bande'` | ✅ |
+| D41 | Passage : le rond flou s’ouvre | `tr='iris'` | ✅ |
+| D42 | Passage : la pellicule brûle | `tr='pellicule'` | ✅ |
+| D43 | Passage : l’image tourne et plonge | `tr='vrille'` | ✅ |
+| D44 | Passage : la page pousse l’autre | `tr='pousse'` ou `tr='monte'` | ✅ |

@@ -39,6 +39,8 @@ Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des lo
 
 **Famille C « Cinéma »** (C1 à C45) : pour une pub racontée par une voix, ou le lancement d'une application, d'un site ou d'une boutique en ligne, avec des téléphones et des cartes en 3D. Lis `references/cinema.md`, puis pars de `references/exemple-cinema-voix.py`, `references/exemple-cinema-appli.py` ou `references/exemple-cinema-silence.py` (sans voix, phrases à lire).
 
+**Famille D « Affiche vivante »** (D1 à D44) : pour un conseil, une marque, une offre ou une histoire racontée avec des objets détourés, de grands titres et une caméra qui voyage sur une feuille. 49 objets prêts dans `scripts/objets`. Lis `references/affiche.md`, puis pars de `references/exemple-affiche.py` (papier) ou `references/exemple-affiche-nuit.py` (sombre et couleurs).
+
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :
 - navigateur : Chrome déjà présent, sinon Chrome téléchargé, sinon Chromium livré par npm (`@sparticuz/chromium`) ;

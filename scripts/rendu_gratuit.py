@@ -19,7 +19,7 @@ def run(c, **k):
 P = f'{d}/proj'; os.makedirs(P, exist_ok=True)
 print(run([PY, 'build.py'], cwd=f'{d}/{n}').strip()); os.chdir(P)
 cfg = json.load(open(f'{n}.json')); D = cfg['duration']
-ENG = cfg.get('engine', 'dyn.html')  # dyn.html ou cine.html (famille C)
+ENG = cfg.get('engine', 'dyn.html')  # dyn.html, cine.html (famille C) ou affiche.html (famille D)
 manque = [x for x in {v for b in cfg.get('beats', []) for w in b.get('w', []) for v in (w.get('src'), w.get('img'), w.get('a'), w.get('b')) if isinstance(v, str) and '.' in v} if not os.path.exists(x)]
 if manque: sys.exit('✗ images introuvables dans proj/ : ' + ', '.join(manque))
 h = hashlib.md5(open(f'{n}.json', 'rb').read() + open(f'{K}/{ENG}', 'rb').read()).hexdigest()[:8]; M = f'morceaux_{n}/{h}'
@@ -47,9 +47,9 @@ run([PY, f'{K}/sfx.py', f'voix_{n}_p.wav', f'{n}_sfx.json', '--out', f'son_{n}.w
 if not os.path.exists(f'{d}/{n}/voix_finale.wav'):      # bruitages seuls : remontés au volume normal, les pointes retenues
     lu = lambda f: float(subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
     g = max(0, min(24, -11.8 - lu(f'son_{n}.wav')))
-    for _ in range(2):         # les pointes retenues font perdre un peu de volume : on corrige une fois
-        run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'son_{n}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.8:level=false:attack=2:release=60,aresample=48000', f'son_{n}_f.wav'])
-        g = min(27, g + max(0, -14 - lu(f'son_{n}_f.wav')))
+    for _ in range(4):         # les pointes retenues font perdre un peu de volume : on corrige
+        run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'son_{n}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.74:level=false:attack=2:release=60,aresample=48000', f'son_{n}_f.wav'])
+        g = min(32, g + max(0, -14 - lu(f'son_{n}_f.wav')))
     os.replace(f'son_{n}_f.wav', f'son_{n}.wav')
 open(f'{M}/liste.txt', 'w').write(''.join(f"file '{p[0]:03}.mp4'\n" for p in parts))
 run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-i', f'{M}/liste.txt', '-i', f'son_{n}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',

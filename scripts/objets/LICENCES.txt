@@ -1,0 +1,4 @@
+Photos d'objets détourés, faites pour ce kit.
+Modèles 3D de Poly Haven (polyhaven.com), licence CC0 (domaine public) : usage commercial libre, sans nom à citer.
+Modélisés pour ce kit (libres aussi) : billets, cadenas, cle, cloche, engrenage, enveloppe, etoile, fleche, fusee, pieces, sablier, sac, telephone, trophee.
+tour/ : 24 vues d'un tour complet (montre, trophee, colis, telephone).
