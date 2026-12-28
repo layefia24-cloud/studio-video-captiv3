@@ -5,7 +5,7 @@ Le kit marche dans un projet claude.ai normal, avec l'exécution de code. Trois 
 | | Compte gratuit | Pourquoi |
 |---|---|---|
 | Installation | `bash <studio>/scripts/gratuit.sh` (à la place de `setup.sh`) | Chrome, FFmpeg, FFprobe et les emojis arrivent par npm, pip ou apt |
-| Voix | la personne **enregistre la sienne** (note vocale) | les voix IA et Whisper se téléchargent depuis huggingface.co, bloqué ici |
+| Voix | la sienne, une voix prête ou clonée (`voix_libre.py`), ou une voix de Google | huggingface.co est bloqué ici ; le moteur léger de Voice Studio arrive par GitHub |
 | Rendu | `rendu_gratuit.py`, par morceaux | une commande trop longue est coupée |
 
 L'usage est limité par période de quelques heures : **une vidéo de 15 à 25 s par conversation**, peu de messages, pas de
@@ -17,21 +17,42 @@ longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la pa
    photos ou logo). Envoie dans la même réponse 3 hooks notés sur 10 et le script complet avec le meilleur : 45 à 65 mots,
    **une phrase par ligne**, dernière phrase « Commente mot pour recevoir … tout de suite, si t'es abonné. »
    (le mot en minuscules ; seulement si elle enverra vraiment quelque chose).
-2. **Elle valide et envoie sa voix.** Demande une note vocale : endroit calme, téléphone à 20 cm, le texte exact, sans phrase
+2. **Elle valide et choisit la voix** (partie « La voix »). Si c'est la sienne, demande une note vocale : endroit calme, téléphone à 20 cm, le texte exact, sans phrase
    répétée. Tous les formats passent (m4a, ogg, opus, mp3, wav). Pas de voix ? Fais la vidéo sans voix : voir plus bas.
 3. **Elle regarde la vidéo** et dit ce qu'elle change, avec le moment (« à 0:08 »).
+
+## La voix : quatre choix, laisse la personne décider
+1. **Sa voix enregistrée** : une note vocale.
+2. **Une voix prête du studio** (8 voix) :
+   ```bash
+   python3 $S/scripts/voix_libre.py --installer          # une fois par conversation, 1 à 2 min
+   python3 $S/scripts/voix_libre.py --voix-pretes
+   python3 $S/scripts/voix_libre.py videos/riz/voix.txt --voix homme_grave --sortie videos/riz/voix_finale.wav
+   ```
+   Fais écouter avant : les échantillons sont dans `voix-pretes/voicestudio/<nom>.mp3`. Les plus nettes : `captiv_femme_posee`, `homme_grave`, `femme_douce`.
+3. **Sa voix clonée** : 10 à 15 s de parole au calme (note vocale), puis
+   `voix_libre.py --cloner note.ogg --nom ma_voix --genre femme --accord`, puis `--voix ma_voix`.
+   Seulement sa voix, ou celle d'une personne qui a donné son accord. Rien n'est gardé d'une conversation à l'autre : dis-lui de mettre
+   sa note vocale dans les fichiers du projet.
+4. **Une voix de Google (Gemini)** : Google n'est pas joignable d'ici. Donne-lui la page
+   https://assistant-studiocaptiv.pepites.workers.dev/voix : elle y met sa propre clé gratuite, colle le script, télécharge le son et te l'envoie.
+   Ne lui demande jamais sa clé dans la conversation.
+
+`voix_libre.py` : si « RELANCE » s'affiche, relance la même commande. Écris les nombres en lettres. **Fais écouter la voix avant de
+fabriquer la vidéo** ; un mot mal dit : `--reprise 1` (puis 2, 3…) refait une prise, `--pas 10` est plus fin et plus lent.
+Moteur Pocket TTS (Kyutai), CC-BY-4.0 : usage commercial permis, avec « Voix : Pocket TTS, Kyutai » dans la légende.
 
 ## Fabriquer
 ```bash
 S=<studio>; mkdir -p videos/riz/work videos/proj                      # « riz » = nom court de la vidéo
 bash $S/scripts/gratuit.sh                                            # une fois par conversation, environ 1 min
-ffmpeg -y -i <note vocale> -ac 1 -ar 48000 videos/riz/voix_finale.wav
+ffmpeg -y -i <note vocale ou voix Google> -ac 1 -ar 48000 videos/riz/voix_finale.wav   # inutile avec voix_libre.py
 python3 $S/scripts/mots_estimes.py videos/riz/voix_finale.wav videos/riz/voix.txt --out videos/riz/work/words.json
 # écris videos/riz/build.py (ci-dessous) ; photos de la personne dans videos/proj/
 python3 $S/scripts/rendu_gratuit.py videos riz                        # à relancer tant qu'elle affiche « RELANCE »
 ```
 `voix.txt` contient exactement ce qui est dit. Si la personne a changé un mot en parlant, corrige `voix.txt`.
-N'utilise pas `prepare.py --words`, `aligne.py`, `recale_fin.py`, `tts.py` ni `voix_studio.py` : ils ont besoin de Whisper ou d'une voix IA.
+N'utilise pas `prepare.py --words`, `aligne.py`, `recale_fin.py`, `tts.py` ni `voix_studio.py` : ils ont besoin de Whisper ou du Voice Studio complet.
 
 ### Modèle de `build.py` (testé)
 ```python

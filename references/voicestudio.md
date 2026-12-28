@@ -18,6 +18,8 @@ Le code d'OmniVoice est en Apache-2.0, mais ses **poids** sont en CC-BY-NC (fich
 
 On ne clone que **sa propre voix ou une voix dont on a l'accord écrit**.
 
+**Sans carte graphique, ou sans accès à Hugging Face (compte Claude gratuit)** : `scripts/voix_libre.py` utilise seulement le moteur Pocket TTS, avec les mêmes voix prêtes et le clonage. Voir `references/compte-gratuit.md`, partie « La voix ».
+
 ## Installer
 
 **Windows, ou si tu veux l'interface** : installe l'application depuis la page des versions (github.com/debpalash/VoiceStudio/releases), fichier `VoiceStudio-<version>-…exe`. Sur Mac Apple Silicon : `brew tap debpalash/tap && brew install --cask debpalash/tap/voicestudio`. Dans l'application, ouvre le catalogue des modèles (Model Catalogue), installe **VoxCPM2** et choisis-le comme moteur. L'application écoute sur `http://127.0.0.1:3900`, comme la version sans interface.

@@ -9,5 +9,5 @@ if curl -sI -m 8 https://huggingface.co >/dev/null 2>&1; then
   echo "MODE COMPLET : lis $K/SKILL.md. La voix IA s'installe seulement si la personne en veut une (SKILL.md, partie 4)."
   echo "Si une commande est coupée ou si l'usage est limité, passe au guide $K/references/compte-gratuit.md."
 else
-  echo "MODE LÉGER : lis $K/references/compte-gratuit.md. Pas de voix IA ici : la personne enregistre la sienne."
+  echo "MODE LÉGER : lis $K/references/compte-gratuit.md. Voix : celle de la personne, clonée, prête ou de Google (partie « La voix » du guide)."
 fi

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Installe le studio dans un compte Claude GRATUIT (claude.ai, exécution de code activée). À lancer une fois par conversation :
 #   bash <studio>/scripts/gratuit.sh
-# Ne passe que par npm, pip et apt, autorisés dans claude.ai. Rien depuis huggingface.co : pas de Whisper ni de voix IA,
-# la personne enregistre sa voix et mots_estimes.py cale les mots. Environ 1 min.
+# Ne passe que par npm, pip et apt, autorisés dans claude.ai. Rien depuis huggingface.co : pas de Whisper,
+# mots_estimes.py cale les mots. Voix IA et clonage : voix_libre.py, installé seulement si la personne en veut. Environ 1 min.
 cd "$(dirname "$0")" || exit 1
 ok(){ echo "✓ $1"; }; ko(){ echo "✗ $1"; }
 B=/usr/local/bin; [ -w "$B" ] || { B="$HOME/.local/bin"; mkdir -p "$B"; }
