@@ -3,7 +3,7 @@
 C'est le style par défaut des **2 à 3 vidéos par jour** qui construisent l'audience (veille « Challenge IA », astuces, listes d'outils), quand il n'y a ni produit à vendre ni bouton d'achat à la fin.
 
 ## À quoi ça ressemble
-- La mascotte est en bas de l'écran. Elle change de pose à chaque scène, avec un léger mouvement et un petit rebond. Elle est seule : jamais deux mascottes, ni deux fois le même visage à l'écran en même temps.
+- Le personnage de la personne, si elle en a un, est en bas de l'écran (`references/mascotte.md`) ; sinon le contenu se recentre. Il change de pose à chaque scène, avec un léger mouvement et un petit rebond. Il est seul : jamais deux personnages en même temps, ni deux fois le même visage à l'écran en même temps.
 - Les sous-titres s'affichent mot à mot. Le mot dit est en couleur pleine, les mots déjà dits sont atténués. Les mots-clés sont dans une boîte avec des poignées de sélection.
 - En haut, une interface animée change toutes les 0,5 à 1 s : cartes numérotées qui se retournent, avant/après avec volet, fenêtre de chat qui tape, liste qui se coche, réseau d'applis, terminal, compteur, courbe, tampon.
 - La fin est toujours la même :
@@ -20,20 +20,11 @@ C'est le style par défaut des **2 à 3 vidéos par jour** qui construisent l'au
 
 Change de fond à chaque scène (`bg`) : c'est la coupe franche qui donne le rythme.
 
-## La mascotte
-- Les poses sont dans `references/mascotte/` : `bras_croises`, `mains`, `pensive`, `pouce`, `serieuse`.
-- Copie ce dossier dans `proj/mascotte/`.
-- Choisis la pose selon le sens de la phrase :
-
-| Moment de la phrase | Pose |
-|---|---|
-| Ouverture, affirmation | `bras_croises` |
-| Question, secret | `pensive` |
-| Mise en garde, prix | `serieuse` |
-| Explication | `mains` |
-| Résultat, fin | `pouce` |
-
-- Pour une nouvelle pose : un autocollant sur fond blanc pur se découpe le long de son contour blanc. Ne télécharge pas de modèle de détourage.
+## Le personnage (facultatif)
+Le kit n'en fournit pas : chacun crée le sien avec ChatGPT ou Gemini, puis `mascotte.py` le découpe dans `proj/mascotte/`.
+Textes à copier, noms des 27 poses, bouche qui parle, `gestes` : `references/mascotte.md`. La pose suit le sens de la phrase
+(`pensive` pour une question, `serieuse` pour une mise en garde, `mains` pour expliquer, `pouce` pour le résultat).
+Sans `proj/mascotte/`, écris quand même une pose dans `B(…)` : elle est ignorée.
 
 ## Le script : challenge 21 jours
 Chaque vidéo quotidienne fait partie du **challenge « 21 jours pour maîtriser l'IA et ses secrets »**. Demande le numéro du jour, ne le devine pas : plusieurs vidéos peuvent partager le même jour.

@@ -49,7 +49,7 @@ Le modèle de la voix IA (~3,1 Go) se télécharge depuis huggingface.co au prem
 
 ## 4. Fabriquer
 **Contenus quotidiens non publicitaires** (2 à 3 vidéos par jour pour construire l'audience : veille « Challenge IA », astuces, listes d'outils) : style **dynamique** par défaut, moteur `scripts/dyn.html` :
-- la mascotte en bas (poses dans `references/mascotte/`) ;
+- le personnage de l'utilisateur en bas, s'il en a un (le créer, le découper, le faire parler : `references/mascotte.md`) ; sinon rien, la mise en page se recentre ;
 - des sous-titres mot à mot, avec les mots-clés dans une boîte ;
 - une interface animée qui change toutes les 0,5 à 1 s ;
 - une fin avec le mot-clé tapé en commentaire, puis les messages qui arrivent ;

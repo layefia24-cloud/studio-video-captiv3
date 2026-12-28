@@ -1,6 +1,6 @@
 ---
 name: videos-educatives-dynamiques
-description: Fabriquer des vidéos courtes 9:16 très dynamiques sans visage, avec la mascotte, pour l'éducatif (challenge IA, astuces, listes d'outils, skills et agents) et l'e-commerce (produit, offre). Elles contiennent des vraies images et preuves, l'identité de chaque outil, la photo des personnes citées, une voix IA vérifiée, des sous-titres surlignés et une fin « commente MOT » avec le mot en très grand et ce qu'on reçoit. À utiliser pour « fais la vidéo du jour », « vidéo éducative », « vidéo avec la mascotte », « refais cette vidéo dans mon style », « vidéo produit sans visage ».
+description: Fabriquer des vidéos courtes 9:16 très dynamiques sans visage, avec ou sans personnage (mascotte), pour l'éducatif (challenge IA, astuces, listes d'outils, skills et agents) et l'e-commerce (produit, offre). Elles contiennent des vraies images et preuves, l'identité de chaque outil, la photo des personnes citées, une voix IA vérifiée, des sous-titres surlignés et une fin « commente MOT » avec le mot en très grand et ce qu'on reçoit. À utiliser pour « fais la vidéo du jour », « vidéo éducative », « vidéo avec la mascotte », « refais cette vidéo dans mon style », « vidéo produit sans visage ».
 ---
 
 # Vidéos éducatives dynamiques (sans visage, mascotte, e-commerce)
@@ -21,7 +21,7 @@ Lis `references/dynamique.md` avant la première vidéo de la session.
   - un exemple inventé est toujours marqué « Exemple ».
 - **Une identité pour chaque skill, agent ou outil** : `persona(emo='🦥', name='Ponytail', role='le dev senior paresseux', r=20)`, en grand quand on le présente. Une liste (« onze skills, chacun son travail ») devient une grille de petites identités (`r=6` à `9`).
 - **La photo des personnes citées**, au moment où leur nom est dit : `persona(img='gens/hormozi.jpg', name='Alex Hormozi', role='Offres', r=21)`. Photo carrée recadrée sur le visage, environ 480 px.
-- **La mascotte en bas**, qui change de pose avec les scènes. Jamais deux fois le même visage à l'écran : l'avatar de la carte d'abonnement est le badge « IA ». Aucun texte sur un visage.
+- **Le personnage de l'utilisateur en bas, s'il en a un** (`references/mascotte.md` : création avec ChatGPT ou Gemini, découpe, bouche qui parle), qui change de pose avec les scènes. Jamais deux fois le même visage à l'écran : l'avatar de la carte d'abonnement est le badge « IA ». Aucun texte sur un visage.
 - **Sous-titres mot à mot surlignés**, mots-clés dans une boîte. Pas de musique.
 - **Palettes** `neon` et `terra`, en alternance d'une vidéo à l'autre.
 
@@ -80,8 +80,8 @@ Regarde **toutes** les planches (4 images par seconde), puis quelques images en 
 - en 4:5, 1:1 et 16:9 (`_revue/` de la livraison) : rien de coupé, titre et appel lisibles.
 
 ## Variantes
-- **Éducative sans visage** (astuces, tutoriels, listes d'outils, veille du challenge IA) : tout ce qui précède. La mascotte remplace la personne.
-- **Mascotte** : la même chose pour une marque qui a son personnage. Ses poses vont dans `proj/mascotte/` (`bras_croises`, `mains`, `pensive`, `pouce`, `serieuse`), sur fond transparent.
+- **Éducative sans visage** (astuces, tutoriels, listes d'outils, veille du challenge IA) : tout ce qui précède. Un personnage peut remplacer la personne.
+- **Mascotte** : la même chose pour une marque qui a son personnage. Ses planches de poses passent par `mascotte.py` (`references/mascotte.md`).
 - **E-commerce (produit ou offre, sans visage)** :
   - les vraies photos du produit (`photo`, `shot`) ;
   - une identité par bénéfice ou par usage (`persona` avec emoji) ;

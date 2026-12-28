@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Catalogue produits → une vidéo par produit (e-commerce, sans visage, avec la mascotte), en lot.
+"""Catalogue produits → une vidéo par produit (e-commerce, sans visage, avec ton personnage si tu en as un), en lot.
 
   1) python3 catalogue.py preparer produits.csv --marque marque.json [--out catalogue]
      → catalogue/<produit>/voix.txt (script de départ à relire), produit.json, build.py ;
-       catalogue/proj/ (photos des produits, mascotte). Relis et améliore chaque voix.txt (hook,
+       catalogue/proj/ (photos des produits, mascotte/ si tu as ton personnage). Relis et améliore chaque voix.txt (hook,
        avantages concrets) avant de fabriquer : garde une phrase par rôle (voir produit.json → roles).
   2) python3 catalogue.py fabriquer catalogue [--voix captiv_femme_pub] [--seulement slug1,slug2]
      → pour chaque produit : voix (VoiceStudio), contrôle des cris (voix_cri.py, calme.sh), mots minutés,
@@ -101,10 +101,10 @@ def preparer(a):
     rows = list(csv.DictReader(txt.splitlines(), dialect=dial))
     proj = os.path.join(a.out, 'proj')
     os.makedirs(os.path.join(proj, 'produits'), exist_ok=True)
-    masc = marque.get('mascotte') or os.path.join(K, '..', 'references', 'mascotte')
-    if not os.path.isabs(masc) and a.marque and not os.path.isdir(masc):
+    masc = marque.get('mascotte') or ''                    # dossier de poses fait avec mascotte.py ; vide = pas de personnage
+    if masc and not os.path.isabs(masc) and a.marque and not os.path.isdir(masc):
         masc = os.path.join(os.path.dirname(os.path.abspath(a.marque)), masc)
-    if os.path.isdir(masc) and not os.path.isdir(os.path.join(proj, 'mascotte')):
+    if masc and os.path.isdir(masc) and not os.path.isdir(os.path.join(proj, 'mascotte')):
         shutil.copytree(masc, os.path.join(proj, 'mascotte'))
     pals = (marque.get('style') or {}).get('palettes') or ['neon', 'terra']
     for i, r in enumerate(rows):

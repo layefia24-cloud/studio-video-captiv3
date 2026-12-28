@@ -86,6 +86,8 @@ b.append(B(f, 'black', 'pouce', [big('WhatsApp', y=.2, size=15, box=True, rays=T
 cfg = ecrire(f'{D}/proj/riz.json', 'neon', W, b, fin=round(max(t.last() + 1.2, f + 2.5), 2), cles=[('commande', 1)])
 ```
 `t('mot')` est le début du mot dans la voix, `t('mot', 2)` sa 2e apparition. Une nouvelle scène toutes les 1,5 à 2 s.
+**Son personnage** (facultatif) : elle le crée avec ChatGPT ou Gemini et t'envoie ses planches ; suis `references/mascotte.md`, `mascotte.py` marche ici.
+Sans personnage, laisse les poses dans `B(…)` : elles sont ignorées et la mise en page se recentre.
 Photos de la personne : `photo('plat.jpg', y=.2, w=.5)`. Palettes : `neon` ou `terra`.
 
 ### Sans voix

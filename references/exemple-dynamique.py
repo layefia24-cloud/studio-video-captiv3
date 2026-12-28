@@ -1,7 +1,7 @@
 # Exemple complet : la vidéo « 5 codes photo » (palette néon). Lancé par scripts/dyn_rendu.sh <dossier> photo.
 import sys; sys.path.insert(0, '<studio>/scripts')
 from dyn_lib import *
-D = '/chemin/vers/projets'  # contient photo/ (voix_finale.wav, work/words.json, build.py) et proj/ (images, mascotte/)
+D = '/chemin/vers/projets'  # contient photo/ (voix_finale.wav, work/words.json, build.py) et proj/ (images, et mascotte/ si tu as ton personnage)
 W = mots(f'{D}/photo/work/words.json', fusions=[(['slash', 'identity', 'lock'], '/identitylock'), (['slash', 'studio', 'quality'], '/studioquality'),
          (['slash', 'upscale'], '/upscale'), (['slash', 'clean', 'up'], '/cleanup'), (['slash', 'pose', 'only'], '/poseonly')],
          corr={'chatgpt': 'ChatGPT', 'ia': 'IA'})

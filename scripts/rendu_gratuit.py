@@ -4,7 +4,7 @@ Même travail que dyn_rendu.sh (son, bruitages, vidéo, contrôle qa.py, planche
 de 3 s gardés sur le disque : si la commande s'arrête, relance EXACTEMENT la même, elle reprend où elle en était.
 
   python3 rendu_gratuit.py <dossier> <nom> [--budget 100]
-<dossier>/<nom>/ : voix_finale.wav (facultatif), voix.txt, work/words.json, build.py ; <dossier>/proj/ : images citées, mascotte/.
+<dossier>/<nom>/ : voix_finale.wav (facultatif), voix.txt, work/words.json, build.py ; <dossier>/proj/ : images citées, et mascotte/ si la personne a son personnage.
 Sortie : proj/<nom>.mp4 et proj/planche_<nom>_N.jpg (4 images par seconde, à regarder toutes)."""
 import argparse, glob, hashlib, json, math, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +17,6 @@ def run(c, **k):
     if r.returncode: sys.exit(f'✗ {os.path.basename(str(c[1]))} : {(r.stderr or r.stdout)[-900:]}')
     return r.stdout
 P = f'{d}/proj'; os.makedirs(P, exist_ok=True)
-if not os.path.exists(f'{P}/mascotte'): shutil.copytree(f'{K}/../references/mascotte', f'{P}/mascotte')
 print(run([PY, 'build.py'], cwd=f'{d}/{n}').strip()); os.chdir(P)
 cfg = json.load(open(f'{n}.json')); D = cfg['duration']
 manque = [x for x in {v for b in cfg['beats'] for w in b.get('w', []) for v in (w.get('src'), w.get('img'), w.get('a'), w.get('b')) if isinstance(v, str) and '.' in v} if not os.path.exists(x)]

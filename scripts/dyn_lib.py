@@ -85,16 +85,63 @@ def _logos(cfg, path):
 
 
 def ecrire(path, palette, W, beats, cles=(), fin=None, mascotte=None, **k):
+    """mascotte=None : le personnage de <dossier de la config>/mascotte/ s'il existe, sinon aucun (la mise en page se recentre) ;
+    mascotte=False : pas de personnage même si le dossier existe"""
     t = T(W)
     hl = sorted({t.idx(w, n) for w, n in cles})
+    beats = sorted(beats, key=lambda b: b['t'])
+    if mascotte is None: mascotte = personnage(path, beats)
     cfg = dict(width=1080, height=1920, fps=30, palette=palette, duration=fin or round(t.last() + 1.5, 2),
-               words=W, hl=hl, beats=sorted(beats, key=lambda b: b['t']), mascot=mascotte or MASCOTTE)
+               words=W, hl=hl, beats=beats, mascot=mascotte or {'off': True})
+    if not mascotte: cfg['sans_perso'] = True
     cfg.update(k)
     _logos(cfg, path)
     json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=0)
     return cfg
 
-MASCOTTE = {'poses': {p: f'mascotte/{p}.png' for p in ['bras_croises', 'mains', 'pensive', 'pouce', 'serieuse']}}
+
+# si une pose demandée n'existe pas, la plus proche qui existe
+PROCHES = dict(bras_croises='serieuse mains', mains='bras_croises montre_haut', pensive='doute idee serieuse', pouce='bravo joie salut fin', serieuse='bras_croises stop',
+               montre_haut='idee mains', montre_gauche='mains', montre_droite='mains', salut='joie pouce', surprise='peur joie', joie='rire bravo pouce', colere='serieuse stop',
+               triste='doute serieuse', rire='joie', peur='surprise', doute='pensive', stop='non serieuse', chut='serieuse', telephone='mains', argent='telephone mains',
+               idee='montre_haut', coeur='joie', bravo='applaudit pouce', applaudit='bravo pouce', oui='pouce', non='stop', fin='salut pouce')
+
+def personnage(path, beats=()):
+    """lit proj/mascotte/ (images faites avec mascotte.py) : poses, bouches (<pose>__b1, <pose>__b2) et mouvement des lèvres.
+    Plusieurs personnages : un sous-dossier chacun (mascotte/awa/), et la pose s'écrit 'awa/pouce'."""
+    d = os.path.join(os.path.dirname(os.path.abspath(path)), 'mascotte')
+    F = sorted(os.path.relpath(os.path.join(r, f), d).replace(os.sep, '/')[:-4] for r, _, fs in os.walk(d) for f in fs if f.endswith('.png'))
+    poses = {f: f'mascotte/{f}.png' for f in F if '__b' not in f}
+    if not poses: return None
+    bouches = {}
+    for f in F:
+        if '__b' in f and f.split('__b')[0] in poses: bouches.setdefault(f.split('__b')[0], []).append(f'mascotte/{f}.png')
+    def proche(p):
+        if not p or p in poses: return p
+        q, n = p.rsplit('/', 1) if '/' in p else ('', p); q = q and q + '/'
+        meme = [x for x in poses if x.startswith(q)] or list(poses)
+        return next((q + x for x in PROCHES.get(n, '').split() if q + x in poses), meme[0])
+    for b in beats:
+        b['pose'] = proche(b.get('pose'))
+        if b.get('gestes'): b['gestes'] = [[g[0], proche(g[1])] for g in b['gestes']]
+    m = {'poses': poses, 'default': proche('mains')}; j = os.path.join(d, 'mascotte.json')
+    if os.path.exists(j): m.update(json.load(open(j)))
+    if bouches:
+        m['bouches'] = bouches; nom = os.path.splitext(os.path.basename(path))[0]
+        for v in ('voix_finale.wav', os.path.join(os.path.dirname(d), '..', nom, 'voix_finale.wav')):
+            if os.path.exists(v): m['levre'] = levres(v); break
+    return m
+
+def levres(wav, fps=30):
+    """ouverture de la bouche (0 fermée, 1 à moitié, 2 grande) image par image, d'après le volume de la voix"""
+    import subprocess, numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', '12000', '-f', 's16le', '-'], capture_output=True).stdout
+    a = np.frombuffer(r, np.int16).astype(float); n = 12000 // fps; e = np.sqrt((a[:len(a) // n * n].reshape(-1, n) ** 2).mean(1) + 1)
+    e = np.convolve(e, [.25, .5, .25], 'same'); e /= max(np.percentile(e, 92), 1)
+    o = np.where(e < .16, 0, np.where(e < .62, 1, 2)); out = o.copy()
+    for i in range(1, len(o)):                                                 # chaque bouche tient au moins 2 images
+        if out[i] != out[i - 1] and i > 1 and out[i - 1] != out[i - 2]: out[i] = out[i - 1]
+    return [int(x) for x in out]
 
 # raccourcis d'éléments
 def big(text, y=.3, size=18, **k): return dict(k='big', text=text, y=y, size=size, **k)
