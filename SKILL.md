@@ -37,7 +37,7 @@ Pour un freelance, le plan et le guide servent à faire valider le client avant 
 ## 2. Les codes du look book
 Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
 
-**Famille C « Cinéma »** (C1 à C31) : pour une pub racontée par une voix, ou le lancement d'une application, d'un site ou d'une boutique en ligne, avec des téléphones et des cartes en 3D. Lis `references/cinema.md`, puis pars de `references/exemple-cinema-voix.py` ou `references/exemple-cinema-appli.py`.
+**Famille C « Cinéma »** (C1 à C45) : pour une pub racontée par une voix, ou le lancement d'une application, d'un site ou d'une boutique en ligne, avec des téléphones et des cartes en 3D. Lis `references/cinema.md`, puis pars de `references/exemple-cinema-voix.py`, `references/exemple-cinema-appli.py` ou `references/exemple-cinema-silence.py` (sans voix, phrases à lire).
 
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :

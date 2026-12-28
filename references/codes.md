@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (31 looks, 9:16, pubs et lancements d'application, voir `cinema.md`).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -239,7 +239,7 @@ Transitions de la famille : `tin` = `zoomblur` (le plus fréquent), `wipeup` (fe
 
 ## C · Cinéma : pubs et lancements d'application (moteur `cine.html`)
 
-Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cine_lib.py` : réglages et méthode dans `cinema.md`, exemples `exemple-cinema-voix.py` et `exemple-cinema-appli.py`. Format 9:16, sans visage. C1 à C24 : pub racontée par une voix. C25 à C31 : lancement ou démo d'application, bruitages seulement.
+Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cine_lib.py` : réglages et méthode dans `cinema.md`, exemples `exemple-cinema-voix.py`, `exemple-cinema-appli.py` et `exemple-cinema-silence.py`. Format 9:16, sans visage. C1 à C24 : pub racontée par une voix. C25 à C31 : lancement ou démo d'application, bruitages seulement. C32 à C45 : effets forts et passages d'une scène à l'autre.
 
 | Code | Look | Recette | Fidélité |
 |---|---|---|---|
@@ -274,3 +274,17 @@ Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cin
 | C29 | Cartes de couleur empilées en 3D | `pile` (`items`, `choisi`) | ✅ |
 | C30 | Démo d'application : gestes, zooms, bouton qui charge | `demoapp` (`ecrans`, `gestes`, `zooms`) | ✅ |
 | C31 | Deux téléphones géants en biais | `duo` (`ecrans`) | ✅ |
+| C32 | Un mot seul : la couleur le balaie, ou on traverse une lettre | `mot` | ✅ |
+| C33 | Les jours ou les années défilent, le dernier arrive en géant | `annees` | ✅ |
+| C34 | La notification sort, le décor change autour d’elle, elle devient la carte de l’écran suivant | `passe` | ✅ |
+| C35 | L’illustration est seule, on recule : elle était dans le téléphone | `rentre` | ✅ |
+| C36 | La discussion : question, réflexion, réponse avec image | `discute` | ✅ |
+| C37 | Un vrai site en plein écran, puis la page défile | `page` | ✅ |
+| C38 | La carte en relief : la signature se trace, puis la coche | `signe` | ✅ |
+| C39 | Le nom sort de derrière l’emblème | `logo` + `cache=1` | ✅ |
+| C40 | La couleur part du bouton et remplit l’écran | `demoapp` + `effet` | ✅ |
+| C41 | On plonge dans une case de couleur du mur de photos | `mosaique` + `plonge` | ✅ |
+| C42 | Le code en brouillon prend ses couleurs, puis on recule sur tout le fichier | `code` + `recul` | ✅ |
+| C43 | Les téléphones mélangés, on avance, les lumières sautent | `armee` + `eteint` | ✅ |
+| C44 | Cinq façons de faire arriver le mot-clé | `entree=` (toute scène avec un mot-clé) | ✅ |
+| C45 | Les pastilles flottent en grand, puis tombent dans le téléphone | `pastilles` + `flotte=1` | ✅ |

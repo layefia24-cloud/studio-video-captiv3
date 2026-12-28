@@ -45,9 +45,11 @@ else:                          # pas de voix : bruitages seuls
     run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', D, f'voix_{n}_p.wav'])
 run([PY, f'{K}/sfx.py', f'voix_{n}_p.wav', f'{n}_sfx.json', '--out', f'son_{n}.wav'])
 if not os.path.exists(f'{d}/{n}/voix_finale.wav'):      # bruitages seuls : remontés au volume normal, les pointes retenues
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'son_{n}.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    g = max(0, min(24, -11.8 - float(r.rsplit('I:', 1)[1].split()[0])))
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'son_{n}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.8:level=false:attack=2:release=60,aresample=48000', f'son_{n}_f.wav'])
+    lu = lambda f: float(subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
+    g = max(0, min(24, -11.8 - lu(f'son_{n}.wav')))
+    for _ in range(2):         # les pointes retenues font perdre un peu de volume : on corrige une fois
+        run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'son_{n}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.8:level=false:attack=2:release=60,aresample=48000', f'son_{n}_f.wav'])
+        g = min(27, g + max(0, -14 - lu(f'son_{n}_f.wav')))
     os.replace(f'son_{n}_f.wav', f'son_{n}.wav')
 open(f'{M}/liste.txt', 'w').write(''.join(f"file '{p[0]:03}.mp4'\n" for p in parts))
 run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-i', f'{M}/liste.txt', '-i', f'son_{n}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',

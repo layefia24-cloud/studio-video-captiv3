@@ -1,15 +1,16 @@
-# Famille « Cinéma » (codes C1 à C31) : pubs et lancements d'application, sans visage
+# Famille « Cinéma » (codes C1 à C45) : pubs et lancements d'application, sans visage
 
-Moteur : `scripts/cine.html`. Aide au montage : `scripts/cine_lib.py`. Vignettes : `vignettes/C*.jpg`. Exemples complets : `exemple-cinema-voix.py` (pub avec voix, 21 scènes) et `exemple-cinema-appli.py` (lancement d'application, bruitages seulement).
+Moteur : `scripts/cine.html`. Aide au montage : `scripts/cine_lib.py`. Vignettes : `vignettes/C*.jpg`. Exemples complets : `exemple-cinema-voix.py` (pub avec voix, 21 scènes) et `exemple-cinema-appli.py` (lancement d'application, bruitages seulement) et `exemple-cinema-silence.py` (C32 à C45, sans voix, avec des phrases à lire).
 Format : **9:16**. Le style : une idée par phrase, une scène toutes les 1 à 2,5 s, du vrai relief (téléphones, cartes et ordinateur en 3D), une petite légende grise qui s'écrit mot à mot, puis **le mot-clé en très grand** lettre par lettre.
 
 ## Quand le choisir
 - **Pub d'un produit, d'une formation, d'un service** : une voix raconte, chaque phrase a sa scène (C1 à C24).
 - **Lancement ou démo d'une application, d'un site, d'une boutique en ligne** : peu ou pas de voix, des couleurs vives, des écrans qui bougent, des bruitages (C25 à C31).
+- **Effets forts et passages** pour les deux (C32 à C45).
 On peut mélanger les deux.
 
 ## Fabriquer la vidéo
-1. **Voix** : écris `voix.txt`, génère la voix, puis transcris-la : `work/words.json` (liste `[mot, début, fin]`). Range tout comme pour les vidéos dynamiques : `<dossier>/film/` contient `voix.txt`, `voix_finale.wav`, `work/words.json` et `build.py`. Vérifie qu'aucun mot n'a été avalé. Sans voix : `Film()` et un temps `t=` dans chaque scène, ou `Film(estime='texte')` pour des temps de lecture estimés.
+1. **Voix** : écris `voix.txt`, génère la voix, puis transcris-la : `work/words.json` (liste `[mot, début, fin]`). Range tout comme pour les vidéos dynamiques : `<dossier>/film/` contient `voix.txt`, `voix_finale.wav`, `work/words.json` et `build.py`. Vérifie qu'aucun mot n'a été avalé. Sans voix : `Film()` et un temps `t=` dans chaque scène (la phrase, si tu en mets une, s’écrit au rythme de la lecture ; `attend=0.5` la retarde), ou `Film(estime='texte')` pour des temps de lecture estimés.
 2. **Images** dans `<dossier>/proj/i/` : photos du client, ou photos libres (crédite l'auteur). Jamais le visage d'une personne sans son accord.
 3. **`build.py`** : une ligne par phrase.
 ```python
@@ -37,7 +38,7 @@ F.ecrire('../proj/film.json')                            # écrit aussi ../proj/
 | C5 | `demande` | `app`, `texte` (la demande), `clic`, puis le résultat : `site=dict(nom, menu, titre, sous, bouton, apres, img, cartes=[[img, titre, sous]])` ou `img` ; `presse` (le doigt touche le bouton) |
 | C6 | `armee` | `a` et `b` : ce qu'on voit avant et après (`dict(g='▶', bg=)` ou `dict(img=, plein=1)`), `flip` (la vague les retourne), `arrive` |
 | C7 | `viseur` | `img`, `clic` (la photo), `recul`, `mur` (images des autres téléphones) |
-| C8 | `photo` | `img`, ou `film=[images]` + `ips` (vraie vidéo découpée en images), `flash`, `tirage=1` (photo tirée posée de biais) |
+| C8 | `photo` | `img`, ou `film=[images]` + `ips` (vraie vidéo découpée en images), `flash` (un moment, ou plusieurs `[2.1, 2.4, 2.7]` = rafale), `tirage=1` (photo tirée posée de biais) |
 | C9 | `lampe` | `img`, `allume` (moment), `lx` (position de la lampe, 0 à 1) |
 | C10 | `cadre` | `img`, `boite=[x, y, l, h]` (0 à 1, autour du sujet), `serre` |
 | C11 | `ligne` | `mots=[dict(s=, t=)]` : le mot sort de la ligne |
@@ -55,12 +56,26 @@ F.ecrire('../proj/film.json')                            # écrit aussi ../proj/
 | C23 | `code` + `cases` | `cases=dict(n=5, t0=, t1=)` : jours ou étapes qui se remplissent |
 | C24 | `fiche` | `g` ou `logo`, `lignes=[…, dict(s=, gros=1), dict(s=, col='acc')]` |
 | C25 | `sort` | `ecran`, `bloc` (numéro de l'élément qui sort), `sort` (moment), `range` (il rentre) |
-| C26 | `pop` | `lignes` (titre géant sur 1 ou 2 lignes), `ecrans=[dict(t=, ecran=, couleur=)]` |
+| C26 | `pop` | `lignes` (titre géant sur 1 ou 2 lignes, qui monte de derrière le téléphone), `temps=[…]` (moment de chaque ligne), `ecrans=[dict(t=, ecran=, couleur=)]` |
 | C27 | `pastilles` | `ecran`, `items=[dict(s=, g=, bg=)]`, `tombe` |
 | C28 | `logo` | `nom`, `g` (emblème) ou `img`, `sous`, `col` |
 | C29 | `pile` | `items=[dict(s=petit texte, t=titre, g=, bg=)]`, `choisi=dict(i=, t=)` |
 | C30 | `demoapp` | `ecrans`, `gestes=[dict(t=, sur=bloc, vers=écran, effet='monte')]`, `zooms=[dict(t=, sur=bloc, z=1.5)]` (`z=1` pour reculer) |
-| C31 | `duo` | `ecrans` (deux), `part` (les téléphones repartent) |
+| C31 | `duo` | `ecrans` (deux), `part` (les téléphones repartent). **Boucle parfaite** : 1re scène `pose=1`, dernière scène les mêmes `ecrans` avec `boucle=1` : la fin retombe sur la première image |
+| C32 | `mot` | `texte`, `balaye=[couleur, couleur]` (la couleur traverse le mot), `plonge` (moment où la caméra entre dans une lettre : la scène suivante commence dans cette couleur, avec `tr='coupe'`), `col`, `taille` |
+| C33 | `annees` | `mots` (jours, années, prix qui montent et s’éloignent), `grand` (le dernier, géant), `arrive` |
+| C34 | `passe` | `ecrans` (deux), `de` et `a` (numéro du bloc dans le 1er puis dans le 2e écran), `sort`, `passe`, `pose` (moments), `fonds=[couleur 1, couleur 2]` |
+| C35 | `rentre` | `ecran`, `bloc` (numéro du bloc `grand`), `rentre` (moment du recul), `seul` et `fond2` (couleurs avant et après), `suite=[dict(g= ou img=, bg=, t=, s=)]` + `nomBloc` (bloc `texte` qui change en même temps) |
+| C36 | `discute` | `app`, `messages=[dict(moi=1, s=, t=), dict(s=, img=, t=)]`, `haut` (hauteur), `sombre=False` |
+| C37 | `page` | `img`, `nom`, `menu`, `sur`, `titre`, `champs=[[nom, valeur]]` (2), `bouton`, `chiffres=[[valeur, nom]]`, puis `defile` (moment) et `bas=dict(titre=, cartes=[[img, titre, sous]])` |
+| C38 | `signe` | `titre`, `montant`, `sous`, `nom`, `note`, `signe` et `fini` (moments), `bg` |
+| C39 | `logo` + `cache=1` | `nom`, `g` ou `img`, `tuile` (couleur de l’emblème), `fond`, `sous` |
+| C40 | `demoapp` + `effet` | dans un geste : `effet='plein'` (la couleur part du bouton et remplit l’écran, avec confettis) ou `effet='garde', de=, a=` (la ligne touchée reste et glisse à sa nouvelle place) |
+| C41 | `mosaique` + `plonge` | `toi='Toi'` (la case colorée), `plonge` (moment où on y entre) |
+| C42 | `code` + `recul` | `recul` (on recule : tout le fichier apparaît), `dessous=[lignes]` (sinon un exemple) ; dans une ligne : `ok=` (elle s’écrit en gris penché, puis prend ses couleurs à ce moment) |
+| C43 | `armee` + `eteint` | `a=[…]` avec plusieurs faces mélangées, `avance=1` (on descend vers un téléphone), `eteint` (les lumières sautent) |
+| C44 | `entree=` (toute scène avec un mot-clé) | `'arc'` (les lettres sautent par-dessus la légende), `'flou'` (géant et flou, puis net), `'serre'` (lettres écartées qui se rejoignent), `'colle'` (lettres superposées qui s’ouvrent), `'tombe'` (elles tombent et rebondissent) |
+| C45 | `pastilles` + `flotte=1` | les pastilles flottent en grand, puis `tombe` dans le téléphone ; `vrac` (degrés de désordre) |
 
 ### Dessiner un écran (C25 à C31)
 `dict(fond=, col=, blocs=[…])`, ou `dict(img='capture.png')` pour une vraie capture. Les blocs, de haut en bas :
@@ -70,6 +85,8 @@ Un écran tient environ 5 blocs. Texte trop long = il est coupé : raccourcis-le
 ## Les règles du style
 - **1 à 2,5 s par scène** (5 s au plus, sauf une démo d'application pleine de gestes). Change de fond entre deux scènes : clair, sombre, photo.
 - **Un seul mot-clé géant par scène**, deux au plus. Mets la fin de la phrase en mot-clé : c'est elle qu'on retient.
+- **Relie les scènes** : un élément qui survit à la coupe (C34, C35, C40, C45) ou une couleur qu’on traverse (C32, C41) vaut mieux qu’une simple coupe. Une fois toutes les 3 ou 4 scènes suffit.
+- Change aussi l’arrivée du mot-clé (`entree=`, C44) une scène sur trois.
 - Alterne les effets : jamais deux fois le même code de suite.
 - Garde un seul accent de couleur pour les pubs (C1 à C24) ; trois ou quatre couleurs vives pour les lancements (C25 à C31).
 - Chiffres d'un écran inventé : écris « exemple ». Chiffres d'un client : les siens.

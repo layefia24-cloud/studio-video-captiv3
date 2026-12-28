@@ -18,23 +18,29 @@ from dyn_lib import mots, _n
 CLAIRS = {'espace': 'creme', 'mosaique': 'blanc', 'demande': 'degrade', 'armee': 'nuit', 'viseur': 'photo', 'photo': 'photo', 'lampe': 'photo',
           'cadre': 'photo', 'ligne': 'blanc', 'egal': 'creme', 'ordi': 'nuit', 'chute': 'noir', 'retourne': 'creme', 'plan': 'points', 'appli': 'creme',
           'badge': 'creme', 'epingle': 'creme', 'seul': 'photo', 'fiche': 'blanc', 'code': 'code', 'vide': 'blanc',
-          'sort': 'pop', 'pop': 'pop', 'pastilles': 'pop', 'logo': 'pop', 'pile': 'pop', 'demoapp': 'ciel', 'duo': 'ciel'}
-TR = {'code': 'zoom', 'lampe': 'coupe', 'cadre': 'coupe', 'chute': 'coupe', 'ligne': 'flou', 'ordi': 'cote', 'photo': 'fouet', 'badge': 'coupe', 'fiche': 'flash', 'pop': 'coupe', 'logo': 'coupe', 'demoapp': 'flou', 'duo': 'flou'}
+          'sort': 'pop', 'pop': 'pop', 'pastilles': 'pop', 'logo': 'pop', 'pile': 'pop', 'demoapp': 'ciel', 'duo': 'ciel',
+          'mot': 'noir', 'annees': 'creme', 'passe': 'pop', 'rentre': 'pop', 'discute': 'creme', 'page': 'photo', 'signe': 'degrade'}
+TR = {'code': 'zoom', 'lampe': 'coupe', 'cadre': 'coupe', 'chute': 'coupe', 'ligne': 'flou', 'ordi': 'cote', 'photo': 'fouet', 'badge': 'coupe', 'fiche': 'flash', 'pop': 'coupe', 'logo': 'coupe', 'demoapp': 'flou', 'duo': 'flou', 'mot': 'coupe', 'rentre': 'coupe', 'page': 'zoom'}
 NU = lambda s: re.sub(r'[bovrgcx]\[((?:[^\]]|\](?=\]))*)\]', r'\1', s)
 MOTS = lambda s: [w for w in s.split() if re.search(r'[^\W_]', w)]
 
 class Film:
     def __init__(self, words=None, acc='#f5911e', estime=None, corr=None, fusions=()):
-        self.acc, self.S, self.i = acc, [], 0
+        self.acc, self.S, self.i, self.libre = acc, [], 0, not (words or estime)
         if estime:                       # sans voix : temps de lecture estimés
             t = .3; self.W = []
             for w in MOTS(estime):
                 d = .16 + .055 * len(w); self.W.append([w, round(t, 2), round(t + d, 2)]); t += d + (.35 if w[-1] in '.?!' else .15 if w[-1] in ',:;' else .03)
-        elif not words: self.W = []      # sans texte ni voix : on donne t= à chaque scène
+        elif not words: self.W = []      # sans voix : on donne t= à chaque scène, et sa phrase (s'il y en a une) s'écrit au rythme de la lecture
         else: self.W = mots(words, fusions, corr)
     def scene(self, phrase, k, th=None, tr=None, legende=True, **r):
         """phrase : les mots dits pendant la scène, dans l'ordre de la voix ; legende=False : ils ne s'affichent pas en haut"""
         caps, i0 = [], self.i
+        if self.libre and MOTS(phrase):
+            if 't' not in r: sys.exit(f'✗ scène « {k} » sans voix : donne son début avec t=')
+            z = r['t'] + r.pop('attend', .15)
+            for w in MOTS(re.sub(r'[*|]', ' ', phrase)):
+                d = .14 + .045 * len(w); self.W.append([w, round(z, 2), round(z + d, 2)]); z += d + (.25 if w[-1] in '.?!,:' else .02)
         for bloc in phrase.split('|'):
             g = dict(p=[], g=[]); gros = False
             for part in re.split(r'(\*)', bloc):
@@ -53,7 +59,7 @@ class Film:
             if g['p'] or g['g']: caps.append(g)
         for g in caps:
             m = (g['g'] or g['p'])[-1]; m[0] = re.sub(r'[.,;]+$', '', m[0])
-            for c in ('col', 'serif', 'taille'):
+            for c in ('col', 'serif', 'taille', 'entree'):
                 if g['g'] and c in r: g[c] = r[c]
         ws = self.W[i0:self.i]
         t = r.pop('t', None)
@@ -61,7 +67,7 @@ class Film:
             if not ws: sys.exit(f'✗ scène « {k} » sans phrase : donne son début avec t=')
             t = ws[0][1] - .14
         for c in ('col', 'serif', 'taille'):
-            if caps and any(g['g'] for g in caps) and k not in ('appli', 'badge', 'egal'): r.pop(c, None)
+            if caps and any(g['g'] for g in caps) and k not in ('appli', 'badge', 'egal', 'mot', 'annees', 'page', 'logo'): r.pop(c, None)
         s = dict(t=round(max(0, t), 2) if self.S else 0, k=k, th=th or CLAIRS[k], tr=tr or TR.get(k, 'fouet'), caps=caps if legende else [], _w=ws, **r)
         self.S.append(s); return s
     def _t(self, v, s):
@@ -141,6 +147,7 @@ def sons(S):
                 n = max(1, min(len(NU(l['s'])), int((l['t1'] - l['t0']) / .085)))
                 for q in range(n): a(l['t0'] + (l['t1'] - l['t0']) * q / n, 'tic', -11)
                 if l.get('faute'): a(l['faute']['t'], 'clic', -2); a(l['faute']['t'] + .1, 'ding', -7)
+            if s.get('recul'): a(s['recul'], 'whoosh', -3); [a(s['recul'] + q * .07, 'tic', -9) for q in range(10)]
             if s.get('terminal'): a(s['terminal']['t'], 'ding', -6)
             if s.get('cases'):
                 c = s['cases']; [a(c['t0'] + (c['t1'] - c['t0']) * q / c['n'], 'pop', -6) for q in range(c['n'])]
@@ -148,9 +155,11 @@ def sons(S):
             n = max(1, int((s['clic'] - .4 - s['t']) / .09)); [a(s['t'] + .15 + q * .09, 'tic', -12) for q in range(n)]
             a(s['clic'], 'clic', 0); a(s['clic'] + .15, 'whoosh', -6)
             if s.get('presse'): a(s['presse'], 'clic', 0); a(s['presse'] + .1, 'ding', -5)
-        elif k == 'armee' and s.get('flip'): [a(s['flip'] + q * .11, 'whoosh', -7 - q) for q in range(3)]
+        elif k == 'armee':
+            s.get('flip') and [a(s['flip'] + q * .11, 'whoosh', -7 - q) for q in range(3)]
+            s.get('eteint') and [a(s['eteint'] + q, 'clic', -2) for q in (0, .09, .18)]
         elif k == 'viseur': a(s.get('clic', t + 1), 'ui:mechanical/press', 3); s.get('recul') and a(s['recul'] + .1, 'whoosh', -4)
-        elif k == 'photo' and s.get('flash'): a(s['flash'], 'ui:mechanical/press', 3)
+        elif k == 'photo' and s.get('flash'): [a(x, 'ui:mechanical/press', 3) for x in (s['flash'] if isinstance(s['flash'], list) else [s['flash']])]
         elif k == 'lampe': a(s['allume'], 'ui:mechanical/press', 4); a(s['allume'] + .13, 'clic', -4)
         elif k == 'cadre': a(s.get('serre', t + .35), 'whoosh', -8); a(s.get('serre', t + .35) + .5, 'clic', -4)
         elif k == 'ligne':
@@ -163,7 +172,7 @@ def sons(S):
         elif k == 'chute': [a(s['tombe'] + q * .07, 'tic', -4) for q in range(8)]; a(s['tombe'], 'whoosh', -6)
         elif k == 'retourne': a(s['flip'] + .1, 'whoosh', -4); s.get('plonge') and a(s['plonge'] + .1, 'whoosh', -4)
         elif k == 'plan': [a(t + .15 + q * .22, 'tic', -8) for q in range(7)]; [a(s['remplit'] + q * .22 + .25, 'pop', -3) for q in range(3)]
-        elif k == 'mosaique': a(t + .3, 'whoosh', -4); s.get('retour') and a(s['retour'] + .1, 'whoosh', -4)
+        elif k == 'mosaique': a(t + .3, 'whoosh', -4); a(s.get('arrive', t + .95), 'clic', -6); s.get('retour') and a(s['retour'] + .1, 'whoosh', -4); s.get('plonge') and a(s['plonge'] + .2, 'whoosh', -1)
         elif k == 'appli': [a(t + .35 + q * .12, 'tic', -8) for q in range(7)]; a(s.get('plein', t + 1.5), 'ding', -5)
         elif k == 'badge': a(t + .1, 'whoosh', -4); a(t + .42, 'pop', -4)
         elif k == 'epingle': a(t + .05, 'pop', -4); a(s['clic'], 'clic', 1)
@@ -177,11 +186,20 @@ def sons(S):
         elif k == 'demoapp':
             a(t + .1, 'whoosh', -5); _champs(a, s['ecrans'])
             for g in s.get('gestes', []):
+                if g.get('effet') == 'plein': a(g['t'] + .3, 'ding', 1)
                 if g.get('sur') is not None: a(g['t'], 'clic', 0)
                 if g.get('vers') is not None: a(g['t'] + .16, 'whoosh', -11)
             [a(z['t'] + .1, 'whoosh', -12) for z in s.get('zooms', [])]
         elif k == 'duo': a(t + .12, 'whoosh', -3); s.get('part') and a(s['part'] + .1, 'whoosh', -4)
         elif k == 'seul': a(s['isole'], 'whoosh', -7)
+        elif k == 'mot': a(t + .15, 'whoosh', -8); s.get('plonge') and a(s['plonge'] + .25, 'whoosh', 0)
+        elif k == 'annees': [a(t + .1 + q * (s['arrive'] - t) / len(s['mots']), 'tic', -3) for q in range(len(s['mots']))]; a(s['arrive'], 'pop', 2)
+        elif k == 'passe': a(s['sort'] + .05, 'pop', 0); a(s['passe'] + .05, 'whoosh', -3); a((s.get('pose') or s['passe'] + 1) + .35, 'clic', -2); _champs(a, s['ecrans'])
+        elif k == 'rentre': a(t + .1, 'pop', 0); a(s['rentre'] + .1, 'whoosh', -3); [a(x['t'], 'clic', -3) for x in s.get('suite', [])]; _champs(a, [s['ecran']])
+        elif k == 'discute':
+            for m in s['messages']: a(m['t'], 'pop' if m.get('moi') else 'ding', -3)
+        elif k == 'page': [a(t + .3 + q * .15, 'tic', -7) for q in range(4)]; s.get('defile') and [a(s['defile'] + .15, 'whoosh', -4)] + [a(s['defile'] + .8 + q * .3, 'pop', -9) for q in range(min(4, len(s.get('bas', {}).get('cartes', []))))]
+        elif k == 'signe': b = s.get('fini') or s['signe'] + 1.1; [a(s['signe'] + q * .08, 'tic', -12) for q in range(int((b - s['signe']) / .08))]; a(b + .15, 'ding', 1)
     ev.sort(key=lambda e: e[0]); out = []
     for e in ev:
         if not out or e[0] - out[-1][0] > .05: out.append(e)
