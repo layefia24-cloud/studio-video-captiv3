@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (31 looks, 9:16, pubs et lancements d'application, voir `cinema.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -236,3 +236,41 @@ Tiré de l'analyse image par image d'un style de Reels éducatifs très regardé
 | M24 | Fin « commente le mot » + visuel du cadeau | `title` + `card`/`script` + `pill` | ✅ |
 
 Transitions de la famille : `tin` = `zoomblur` (le plus fréquent), `wipeup` (feuille blanche qui monte), `slideup`, `whip`, `pop`, `dip` (retour à la personne).
+
+## C · Cinéma : pubs et lancements d'application (moteur `cine.html`)
+
+Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cine_lib.py` : réglages et méthode dans `cinema.md`, exemples `exemple-cinema-voix.py` et `exemple-cinema-appli.py`. Format 9:16, sans visage. C1 à C24 : pub racontée par une voix. C25 à C31 : lancement ou démo d'application, bruitages seulement.
+
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| C1 | Code qui se tape au rythme de la voix, vu de biais | `code` (`lignes`) | ✅ |
+| C2 | Mots suspendus que la caméra traverse | `espace` (`mots`) | ✅ |
+| C3 | Nombre ou mot géant formé de photos | `mosaique` (`texte`, `imgs`) | ✅ |
+| C4 | Panneau de terminal qui monte avec le résultat | `code` + `terminal` | ✅ |
+| C5 | Demande écrite à une IA, clic, le résultat se dresse en 3D | `demande` (`texte`, `site`) | ✅ |
+| C6 | Armée de téléphones qui se retournent en vague | `armee` (`a`, `b`, `flip`) | ✅ |
+| C7 | Viseur d'appareil photo, puis mur de téléphones | `viseur` (`img`, `mur`) | ✅ |
+| C8 | Photo ou vidéo plein écran, flash, photo tirée | `photo` (`img`, `film`, `flash`, `tirage`) | ✅ |
+| C9 | La lumière s'allume | `lampe` (`img`, `allume`) | ✅ |
+| C10 | Le cadre se resserre sur le sujet | `cadre` (`img`, `boite`) | ✅ |
+| C11 | Le mot sort de la ligne | `ligne` (`mots`) | ✅ |
+| C12 | Tuiles alignées : A + B = C | `egal` (`items`) | ✅ |
+| C13 | Ordinateur dans le noir, les écrans défilent | `ordi` (`ecrans`) | ✅ |
+| C14 | La phrase s'écroule lettre par lettre | `chute` (`texte`, `tombe`) | ✅ |
+| C15 | La carte se retourne : son plan est derrière | `retourne` (`site`, `code`) | ✅ |
+| C16 | Faute soulignée, puis corrigée par un curseur | `code` + `faute` | ✅ |
+| C17 | Le plan se dessine, des curseurs posent les blocs | `plan` (`site`, `aides`) | ✅ |
+| C18 | L'application se remplit de données | `appli` (`titre`, `valeur`, `lignes`) | ✅ |
+| C19 | La ligne s'ouvre et découvre une image | `ligne` + `ouvre` | ✅ |
+| C20 | Badge qui se balance au bout du cordon | `badge` (`nom`, `sous`, `g`) | ✅ |
+| C21 | Commentaire épinglé qu'on touche | `epingle` (`texte`, `lien`) | ✅ |
+| C22 | Un seul reste en couleur dans la foule | `seul` (`img`, `masque`) | ✅ |
+| C23 | Cases des jours qui se remplissent | `code` + `cases` | ✅ |
+| C24 | Fiche finale sobre | `fiche` (`g`, `lignes`) | ✅ |
+| C25 | Une notification sort de l'écran et flotte | `sort` (`ecran`, `bloc`) | ✅ |
+| C26 | Titre géant, le fond change de couleur à chaque temps | `pop` (`lignes`, `ecrans`) | ✅ |
+| C27 | Pastilles qui tombent et s'empilent dans le téléphone | `pastilles` (`items`) | ✅ |
+| C28 | Nom en arc, l'emblème saute dedans | `logo` (`nom`, `g`) | ✅ |
+| C29 | Cartes de couleur empilées en 3D | `pile` (`items`, `choisi`) | ✅ |
+| C30 | Démo d'application : gestes, zooms, bouton qui charge | `demoapp` (`ecrans`, `gestes`, `zooms`) | ✅ |
+| C31 | Deux téléphones géants en biais | `duo` (`ecrans`) | ✅ |

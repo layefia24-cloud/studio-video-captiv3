@@ -35,7 +35,9 @@ Ce skill contient tout le studio : le moteur de rendu (`scripts/`), le look book
 Pour un freelance, le plan et le guide servent à faire valider le client avant la fabrication.
 
 ## 2. Les codes du look book
-Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des 156 looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
+Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
+
+**Famille C « Cinéma »** (C1 à C31) : pour une pub racontée par une voix, ou le lancement d'une application, d'un site ou d'une boutique en ligne, avec des téléphones et des cartes en 3D. Lis `references/cinema.md`, puis pars de `references/exemple-cinema-voix.py` ou `references/exemple-cinema-appli.py`.
 
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :

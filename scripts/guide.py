@@ -42,7 +42,7 @@ def norm(code):
     c = (code or '').strip().upper().replace(' ', '')
     if c.startswith('SS'):
         return 'SS'
-    m = re.match(r'^([LPAB])0*(\d+)', c)
+    m = re.match(r'^([A-Z])0*(\d+)', c)
     return f'{m.group(1)}{m.group(2)}' if m else c
 
 

@@ -4,6 +4,7 @@
 //   node <skill>/scripts/render.mjs --config config.json --out sortie.mp4 [--audio voix.wav]
 //   node <skill>/scripts/render.mjs --config config.json --stills 0.5,2,4.2 --out apercu   (images de contrôle)
 //   --engine dyn.html : moteur « dynamique » (contenus quotidiens, mascotte, fonds qui changent)
+//   --engine cine.html : moteur « cinéma » (famille C : 3D, flou de mouvement ; config écrite par cine_lib.py)
 // Needs: Node 18+, `npm i puppeteer-core` (in this scripts folder or your project), ffmpeg, Chrome/Chromium.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import {spawn,execSync} from 'child_process'; import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -21,10 +22,11 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':
 const srv=http.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);const f=u.startsWith('/__engine/')?path.join(here,u.slice(10)):path.join(root,u);try{const b=fs.readFileSync(f);s.writeHead(200,{'content-type':types[path.extname(f).toLowerCase()]||'application/octet-stream'});s.end(b)}catch{s.writeHead(404);s.end()}}).listen(0);
 const port=srv.address().port;
 const b=await puppeteer.launch({executablePath:chrome,args:chromeArgs,headless:true});
-const p=await b.newPage();p.on('pageerror',e=>console.log('ERREUR page:',e.message));
+const p=await b.newPage();let pret=false;p.on('pageerror',e=>{console.log('ERREUR page:',e.message);if(!pret)process.exit(1)});
 const cfg=JSON.parse(fs.readFileSync(cfgPath,'utf8'));await p.setViewport({width:cfg.width||1080,height:cfg.height||1920});
-await p.goto(`http://localhost:${port}/__engine/${A.engine||'engine.html'}?config=/${cfgPath}`,{timeout:120000});await p.waitForFunction('window.READY',{timeout:120000});
-const grab=async t=>{const d=await p.evaluate(async t=>{await window.seek(t);return document.getElementById('c').toDataURL('image/jpeg',.92)},t);return Buffer.from(d.split(',')[1],'base64')};
+await p.goto(`http://localhost:${port}/__engine/${A.engine||'engine.html'}?config=/${cfgPath}`,{timeout:120000});await p.waitForFunction('window.READY',{timeout:120000});pret=true;
+const DOM=await p.evaluate('!!window.DOM');
+const grab=async t=>{if(DOM){await p.evaluate(t=>window.seek(t),t);return Buffer.from(await p.screenshot({type:'jpeg',quality:92,optimizeForSpeed:true}))}const d=await p.evaluate(async t=>{await window.seek(t);return document.getElementById('c').toDataURL('image/jpeg',.92)},t);return Buffer.from(d.split(',')[1],'base64')};
 if(A.stills){for(const t of String(A.stills).split(','))fs.writeFileSync(`${out}_${t}.jpg`,await grab(+t));console.log('Images écrites :',out+'_*.jpg')}
 else{// --de / --a (secondes) : ne rend qu'un morceau, sans son (rendu_gratuit.py les assemble)
  const D0=await p.evaluate('window.DUR'),fps=cfg.fps||30,I0=Math.round((+A.de||0)*fps),N1=Math.min(Math.round(D0*fps),A.a?Math.round(+A.a*fps):1e9),N=N1-I0,D=N/fps;
