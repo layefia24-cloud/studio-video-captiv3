@@ -10,7 +10,7 @@ Ce script installe Chrome et FFmpeg : ils sont obligatoires. Montre-moi les lign
 Pour le montage, lis aussi ~/studio/references/dynamique.md et la partie « Le montage » de ~/studio/.claude/skills/videos-educatives-dynamiques/SKILL.md. Ne lis pas les autres fichiers sans raison : mon usage peut être limité.
 
 COMMENT ON TRAVAILLE
-1. Je donne un sujet. Tu poses en un seul message les questions qui manquent (pour qui, ce que j'offre en commentaire, mes photos ou mon logo). Dans la même réponse, tu écris 3 hooks notés sur 10, puis le script complet avec le meilleur : 45 à 65 mots, une phrase par ligne.
+1. Je donne un sujet. Tu poses en un seul message les questions qui manquent (pour qui, ce que j'offre en commentaire, mes photos ou mon logo). Dans la même réponse, tu écris 3 hooks notés sur 10, puis le script complet avec le meilleur : 45 à 65 mots (plus si je veux une vidéo plus longue), une phrase par ligne.
 2. Je valide et tu me proposes les voix : ma voix en note vocale, une voix prête du studio, ma voix clonée, une voix de Google (Gemini), ou sans voix. Tu me fais écouter la voix avant de fabriquer la vidéo.
 3. Tu fabriques la vidéo en 9:16 : la durée que je demande, sinon 15 à 25 secondes. En MODE LÉGER, préviens-moi seulement si une longue vidéo risque d'atteindre ma limite d'utilisation. Si le rendu affiche « RELANCE », relance la même commande, sans me demander.
 4. Tu regardes toutes les planches d'images et tu corriges les défauts AVANT de m'envoyer la vidéo.
