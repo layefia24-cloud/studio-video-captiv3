@@ -21,9 +21,10 @@ PASSAGES = 'coupe fouet flou zoom pousse monte vrille chevron blocs anneaux band
 AVANCE = dict(coupe=0, eclair=0, pousse=.3, monte=.3, iris=.3, anneaux=.3, bande=.3, vrille=.25, flou=.25, chevron=.3, blocs=.25, pellicule=.3)   # les objets partent un peu avant le passage : jamais d'image vide
 
 def O(n, x=None, y=None, s=None, **k):
-    """un objet : O('fusee', x, y (centre, de 0 à 1), s (taille en pixels), r=angle, de='gauche|droite|haut|bas|coin', zoom=1, tour=1, t='@mot', couleur=1, dessous=1)"""
-    if not re.search(r'[./]', n) and n not in OBJETS: sys.exit(f'✗ objet inconnu : {n} (voir references/affiche.md : {", ".join(OBJETS)})')
+    """un objet : O('fusee', x, y (centre, de 0 à 1), s (taille en pixels), r=angle, de='gauche|droite|haut|bas|coin', zoom=1, tour=1, t='@mot', couleur=1 ou 'marque', dessous=1)"""
+    if not re.search(r'[./]', n) and n not in OBJETS: sys.exit(f'✗ objet inconnu : {n} (cherche avec : python3 scripts/objets.py {n})')
     if k.get('tour') and n not in TOURS: sys.exit(f'✗ tour=1 marche seulement avec : {", ".join(TOURS)}')
+    if n.startswith('i-'): k.setdefault('couleur', 1)   # une icône garde ses couleurs
     return dict(n=n, **{a: b for a, b in dict(x=x, y=y, s=s).items() if b is not None}, **k)
 
 class Affiche(Film):

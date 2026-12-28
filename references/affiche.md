@@ -25,10 +25,15 @@ F.ecrire('../proj/affiche.json')
 Trois lignes au plus, un seul mot géant. `legende=False` : la voix parle mais rien ne s'écrit. Pour toute scène : `y` (hauteur du titre, 0 à 1), `x`, `aligne='gauche'`, `large`, `gros`, `entree='vague'` (D17).
 
 ## Les objets : `O('nom', …)`
-ampoule, appareil-photo, ardoise, arrosoir, ballon, billets, bloc, bouee, boussole, cadenas, caisse, caisse-bois, camera-film, camera-surveillance, canard, cible, cle, cloche, coffre, colis, coussins, engrenage, enveloppe, escabeau, etoile, fauteuil, fleche, fusee, horloge, jumelles, lampe, loupe, magneto, megaphone, metre, montre, ordi, pieces, piege, poste, poubelle, reveil, sablier, sac, tele, telephone, telephone-fixe, trophee, valise.
-Domaine public (CC0) ou faits pour le kit : usage commercial libre.
+439 illustrations sont déjà dans le kit : 145 grands objets détourés et 294 icônes colorées (noms en `i-`). Ne cherche rien sur Pinterest ou Google.
+```
+python3 scripts/objets.py restaurant livraison              # par métier, idée ou objet
+python3 scripts/objets.py beaute --planche work/choix.jpg   # tout voir en une image, puis la regarder
+```
+Droits : `scripts/objets/LICENCES.txt` (usage commercial libre).
 - `x`, `y` : le centre (0 à 1) ; `s` : taille en pixels ; `r` : angle ; `t` : son moment (`'@mot'`).
-- `couleur=1` : garde ses couleurs. Sans ça, il est en noir et blanc (le plus élégant : **un seul objet en couleur par vidéo ou par scène**).
+- `couleur=1` : garde ses couleurs. Sans ça, il est en noir et blanc (le plus élégant : **un seul objet en couleur par vidéo ou par scène**). `couleur='marque'` : les objets orange du kit (boutique, caddie, ebook, cadeau, bulle, etiquette, graphique, dossier, tshirt…) prennent la couleur `acc` de la marque. Une icône `i-` garde toujours ses couleurs.
+- Un grand objet au centre (700 à 900) et 1 à 4 icônes autour (180 à 240) avec `zoom=1`, chacune sur son mot : l'image se remplit sans se charger.
 - Arrivée : `de='gauche'`, `'droite'`, `'haut'`, `'bas'`, `'coin'`, ou `zoom=1`, ou `tour=1` (D35 : montre, trophee, colis, telephone).
 - `dessous=1` : le titre passe devant lui. Sans ça, c'est l'objet qui passe devant le titre. `flou=6` : au loin. `sort=` : il s'en va.
 - **Ton propre produit** : `O('i/monproduit.png', …)`, une photo détourée (PNG transparent) dans `proj/i/`.

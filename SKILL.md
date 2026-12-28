@@ -39,7 +39,9 @@ Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des lo
 
 **Famille C « Cinéma »** (C1 à C45) : pour une pub racontée par une voix, ou le lancement d'une application, d'un site ou d'une boutique en ligne, avec des téléphones et des cartes en 3D. Lis `references/cinema.md`, puis pars de `references/exemple-cinema-voix.py`, `references/exemple-cinema-appli.py` ou `references/exemple-cinema-silence.py` (sans voix, phrases à lire).
 
-**Famille D « Affiche vivante »** (D1 à D44) : pour un conseil, une marque, une offre ou une histoire racontée avec des objets détourés, de grands titres et une caméra qui voyage sur une feuille. 49 objets prêts dans `scripts/objets`. Lis `references/affiche.md`, puis pars de `references/exemple-affiche.py` (papier) ou `references/exemple-affiche-nuit.py` (sombre et couleurs).
+**Famille D « Affiche vivante »** (D1 à D44) : pour un conseil, une marque, une offre ou une histoire racontée avec des objets détourés, de grands titres et une caméra qui voyage sur une feuille. 439 illustrations prêtes (voir plus bas). Lis `references/affiche.md`, puis pars de `references/exemple-affiche.py` (papier) ou `references/exemple-affiche-nuit.py` (sombre et couleurs).
+
+**Illustrations déjà prêtes, pour tous les styles** : avant de chercher ou de fabriquer une image, lance `python3 scripts/objets.py <métier ou mots du script>` (e-commerce, boutique, logiciel, produit digital, freelance, restaurant, beaute, mode, artisan, maison, sante, argent, livraison, idee, probleme…). 145 grands objets détourés et 294 icônes, libres pour un usage commercial. `--planche work/choix.jpg` les montre en une image ; `--copier proj/i nom…` les copie en PNG transparent pour n'importe quel moteur. Mets une illustration sur chaque idée forte du script, sans que la personne ait à en fournir. Ne prends jamais une image sur Pinterest ou Google Images : elle appartient à quelqu'un. Pour le produit de la personne, demande sa vraie photo.
 
 ## 3. Installer le moteur (une fois par session)
 Lance `bash <studio>/scripts/setup.sh`. Il passe seulement par npm et pip, et prévoit des solutions de secours :
