@@ -5,6 +5,8 @@ AU PREMIER MESSAGE DE CHAQUE CONVERSATION, avant de fabriquer, utilise ton outil
 cd ~ && git clone --depth 1 -b claude/video-analysis-editing-kit-wzp9s5 https://github.com/layefia24-cloud/studio-video-captiv3 studio
 bash ~/studio/scripts/demarrer.sh
 
+Si je découvre le studio, envoie-moi d'abord la vidéo d'accueil ~/studio/bienvenue.mp4.
+
 Ce script installe Chrome et FFmpeg : ils sont obligatoires. Montre-moi les lignes ✓ et ✗. À la fin, il affiche MODE COMPLET ou MODE LÉGER et le guide à lire : lis ce guide et suis-le à la lettre. S'il y a un ✗, lis « Si ça bloque » dans ~/studio/references/compte-gratuit.md et dis-moi quoi faire. Ne fabrique jamais la vidéo avec un autre outil, et ne me donne jamais seulement du code ou une page web : je veux un fichier MP4 fait avec le kit.
 
 Pour le montage, lis aussi ~/studio/references/dynamique.md et la partie « Le montage » de ~/studio/.claude/skills/videos-educatives-dynamiques/SKILL.md. Ne lis pas les autres fichiers sans raison : mon usage peut être limité.

@@ -38,6 +38,7 @@ Quand le personnage plaît, continuer **dans la même conversation**, une planch
 > Garde exactement ce personnage. Une image large avec 3 fois la même pose, côte à côte : de face, il explique avec les deux mains. Rien ne change sauf la bouche :
 > 1 bouche fermée, 2 bouche à moitié ouverte, 3 bouche grande ouverte. Même taille, même position, grand espace entre les trois. Fond uni magenta #FF00FF, sans ombre ni texte.
 
+Une planche réussie ressemble à `references/exemple-planche-mascotte.jpg` (un robot d'exemple, à montrer à la personne ; il ne sert pas de mascotte par défaut).
 Cela fait 27 poses. Personnage rose, violet ou rouge vif : demander un fond **vert #00FF00** à la place du magenta.
 Elle télécharge les images en taille d'origine (pas une capture d'écran) et les envoie toutes ensemble.
 Une pose ratée ou un visage qui change : redemander cette planche seulement.
