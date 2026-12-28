@@ -13,10 +13,10 @@ longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la pa
 `.claude/skills/videos-educatives-dynamiques/SKILL.md`. Le reste (`codes.md`, `lookbook.md`…) seulement si on te le demande.
 
 ## Le déroulé (3 messages de la personne, pas plus)
-1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (pour qui, ce qu'elle offre en commentaire,
+1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (pour qui, quelle fin elle veut,
    photos ou logo). Envoie dans la même réponse 3 hooks notés sur 10 et le script complet avec le meilleur : 45 à 65 mots,
-   **une phrase par ligne**, dernière phrase « Commente mot pour recevoir … tout de suite, si t'es abonné. »
-   (le mot en minuscules).
+   **une phrase par ligne**, avec la fin qu'elle a choisie :
+   WhatsApp, page à visiter, abonnement, question, phrase forte, ou « Commente mot pour recevoir … » (mot en minuscules). Aucune n'est obligatoire.
 2. **Elle valide et choisit la voix** (partie « La voix »). Si c'est la sienne, demande une note vocale : endroit calme, téléphone à 20 cm, le texte exact, sans phrase
    répétée. Tous les formats passent (m4a, ogg, opus, mp3, wav). Pas de voix ? Fais la vidéo sans voix : voir plus bas.
 3. **Elle regarde la vidéo** et dit ce qu'elle change, avec le moment (« à 0:08 »).
@@ -77,6 +77,13 @@ b.append(B(t('commente') - .2, 'dark', 'pouce', [comment('MENU', y=.27, type=.3)
 b.append(B(tf, 'black', 'pouce', recompense('MENU', [dict(t='10 phrases', icon='💬'), dict(t='À copier', icon='📋')], tf, y=.1, dw=.23), flash=True))
 cfg = ecrire(f'{D}/proj/riz.json', 'neon', W, b, fin=fin, cles=[('commande', 1), ('seconde', 1), ('vapeur', 1), ('prix', 1), ('livres', 1), ('MENU', -1)])
 bruitages(cfg, f'{D}/proj/riz_sfx.json'); print(len(W), 'mots', cfg['duration'], 's', len(b), 'scènes')
+```
+**Autre fin que « commente »** : enlève `mot_cta(W, t)` et les trois lignes `fin, tf`, `comment(…)` et `recompense(…)`, puis `fin=fin` et
+`('MENU', -1)`. Mets à la place une dernière scène sur la phrase de fin, et laisse-la au moins 2 s :
+```python
+f = t('Écris') - .15      # premier mot de la phrase de fin
+b.append(B(f, 'black', 'pouce', [big('WhatsApp', y=.2, size=15, box=True, rays=True), pill('77 000 00 00', y=.36, at=f + .4, size=6)], flash=True))
+cfg = ecrire(f'{D}/proj/riz.json', 'neon', W, b, fin=round(max(t.last() + 1.2, f + 2.5), 2), cles=[('commande', 1)])
 ```
 `t('mot')` est le début du mot dans la voix, `t('mot', 2)` sa 2e apparition. Une nouvelle scène toutes les 1,5 à 2 s.
 Photos de la personne : `photo('plat.jpg', y=.2, w=.5)`. Palettes : `neon` ou `terra`.
