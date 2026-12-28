@@ -8,7 +8,7 @@ Le kit marche dans un projet claude.ai normal, avec l'exécution de code. Trois 
 | Voix | la sienne, une voix prête ou clonée (`voix_libre.py`), ou une voix de Google | huggingface.co est bloqué ici ; le moteur léger de Voice Studio arrive par GitHub |
 | Rendu | `rendu_gratuit.py`, par morceaux | une commande trop longue est coupée |
 
-L'usage est limité par période de quelques heures : **une vidéo de 15 à 25 s par conversation**, peu de messages, pas de
+L'usage est limité par période de quelques heures : **une vidéo par conversation, 15 à 25 s si la personne ne demande rien d'autre**, peu de messages, pas de
 longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la partie « Le montage » de
 `.claude/skills/videos-educatives-dynamiques/SKILL.md`. Le reste (`codes.md`, `lookbook.md`…) seulement si on te le demande.
 
@@ -16,7 +16,7 @@ longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la pa
 1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (pour qui, ce qu'elle offre en commentaire,
    photos ou logo). Envoie dans la même réponse 3 hooks notés sur 10 et le script complet avec le meilleur : 45 à 65 mots,
    **une phrase par ligne**, dernière phrase « Commente mot pour recevoir … tout de suite, si t'es abonné. »
-   (le mot en minuscules ; seulement si elle enverra vraiment quelque chose).
+   (le mot en minuscules).
 2. **Elle valide et choisit la voix** (partie « La voix »). Si c'est la sienne, demande une note vocale : endroit calme, téléphone à 20 cm, le texte exact, sans phrase
    répétée. Tous les formats passent (m4a, ogg, opus, mp3, wav). Pas de voix ? Fais la vidéo sans voix : voir plus bas.
 3. **Elle regarde la vidéo** et dit ce qu'elle change, avec le moment (« à 0:08 »).
@@ -79,7 +79,7 @@ cfg = ecrire(f'{D}/proj/riz.json', 'neon', W, b, fin=fin, cles=[('commande', 1),
 bruitages(cfg, f'{D}/proj/riz_sfx.json'); print(len(W), 'mots', cfg['duration'], 's', len(b), 'scènes')
 ```
 `t('mot')` est le début du mot dans la voix, `t('mot', 2)` sa 2e apparition. Une nouvelle scène toutes les 1,5 à 2 s.
-Photos de la personne : `photo('plat.jpg', y=.2, w=.5)`. Palettes : `neon` ou `terra`. Un exemple inventé porte le mot « Exemple ».
+Photos de la personne : `photo('plat.jpg', y=.2, w=.5)`. Palettes : `neon` ou `terra`.
 
 ### Sans voix
 Lance `python3 $S/scripts/mots_estimes.py --sans-voix videos/riz/voix.txt --out videos/riz/work/words.json` et ne mets pas de
