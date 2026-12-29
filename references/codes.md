@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`), `D` = Affiche vivante (44 looks, 9:16, objets détourés et grands titres, voir `affiche.md`).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `K` = Studio premium (35 looks, 16:9 et 9:16, voir `studio.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`), `D` = Affiche vivante (44 looks, 9:16, objets détourés et grands titres, voir `affiche.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -368,3 +368,45 @@ Une feuille de papier (ou un fond nuit, ou une couleur pleine), un objet en phot
 | D71 | Le profil se construit : compteurs et publications | `profil` | ✅ |
 | D72 | Passage ou ouverture : la caméra part de tout près et recule | `tr='recul'` (très bon en première scène) | ✅ |
 | D73 | Passage : la scène file en diagonale | `tr='diagonale'` | ✅ |
+
+## K · Studio premium : longues 16:9 et courtes 9:16 (moteur `studio.html`)
+
+Fond calme, une seule couleur déclinée, textes fins avec un mot fort. Se monte avec `studio_lib.py` : réglages dans `studio.md`, règles dans `conseils-premium.md`, exemples `exemple-studio-long.py` et `exemple-studio-court.py`. Vignettes `K1.jpg` (9:16) et `K1-long.jpg` (16:9).
+
+| Code | Look | Recette | Fidélité |
+|---|---|---|---|
+| K1 | La phrase sort du flou, un trait fin se tire dessous | `titre` | ✅ |
+| K2 | Un numéro géant qui s'efface, le titre, des photos floues aux coins | `chapitre` | ✅ |
+| K3 | Des volets s'allument un par un | `parcours` | ✅ |
+| K4 | Les cartes des parties défilent | `carrousel` | ✅ |
+| K5 | Une photo annotée à la main, flèches fines | `schema` | ✅ |
+| K6 | Des cubes de verre lumineux | `cles` | ✅ |
+| K7 | Des images rondes tournent autour d'un objet ou d'un mot | `anneau` | ✅ |
+| K8 | Des colonnes de verre montent, la valeur compte | `colonnes` | ✅ |
+| K9 | Des jetons montent et passent la ligne | `seuil` | ✅ |
+| K10 | Des disques posés, longue ombre en diagonale | `jetons` | ✅ |
+| K11 | Ce qui entre, le cœur, ce qui sort, des points voyagent | `reseau` | ✅ |
+| K12 | Une fenêtre, ses dossiers, le curseur clique | `fenetre` | ✅ |
+| K13 | Les lignes s'écrivent, le total tombe | `recu` | ✅ |
+| K14 | L'ancien prix est barré, le vrai arrive | `prix` | ✅ |
+| K15 | La barre avance, chaque phase reçoit sa coche | `phases` | ✅ |
+| K16 | La courbe avance, la phrase en cours s'éclaire | `courbe` | ✅ |
+| K17 | Une répartition en blocs | `parts` | ✅ |
+| K18 | Un cadre trouve le sujet dans la photo, une flèche le nomme | `cible` | ✅ |
+| K19 | Photo plein écran assombrie, phrase en escalier, arc fin, nom | `cinema` | ✅ |
+| K20 | Les mots d'un côté, la personne de l'autre | `citation` | ✅ |
+| K21 | La personne filmée ; une moitié s'assombrit pour le texte | `visage` | ✅ |
+| K22 | Un mur d'images défile derrière la phrase | `mur` | ✅ |
+| K23 | Noir et blanc découpé, contour de couleur, mot géant derrière | `collage` | ✅ |
+| K24 | Un mot seul, l'un remplace l'autre | `eclats` | ✅ |
+| K25 | Le chiffre et ses petits carrés | `compte` | ✅ |
+| K26 | Fond : barres de lumière verticales | `fond=` ou `th=` `rideau` | ✅ |
+| K27 | Fond : nuit et lueurs douces | `fond=` ou `th=` `nuages` | ✅ |
+| K28 | Fond : gris foncé, grille à peine visible | `fond=` ou `th=` `charbon` | ✅ |
+| K29 | Fond : blanc chaud, formes floues dans deux coins | `fond=` ou `th=` `creme` | ✅ |
+| K30 | Fond : blanc et grille fine | `fond=` ou `th=` `blanc` | ✅ |
+| K31 | Fond : la couleur de la marque, rayons doux | `fond=` ou `th=` `plein` | ✅ |
+| K32 | Passage : on avance dans l'image, elle se floute, la suivante arrive nette | `tr=` `zoom` | ✅ |
+| K33 | Passage : la scène se ramasse en un point de lumière, puis un éclair doux : pour un chapitre ou un prix | `tr=` `lumiere` | ✅ |
+| K34 | Passage : la suivante pousse par la droite | `tr=` `glisse` | ✅ |
+| K35 | Passage : la caméra plonge vers la suivante | `tr=` `plonge` | ✅ |

@@ -6,6 +6,7 @@
 //   --engine dyn.html : moteur « dynamique » (contenus quotidiens, mascotte, fonds qui changent)
 //   --engine cine.html : moteur « cinéma » (famille C : 3D, flou de mouvement ; config écrite par cine_lib.py)
 //   --engine affiche.html : moteur « affiche vivante » (famille D : objets détourés ; config écrite par affiche_lib.py)
+//   --engine studio.html : moteur « studio premium » (famille K : 16:9 et 9:16 ; config écrite par studio_lib.py)
 // Needs: Node 18+, `npm i puppeteer-core` (in this scripts folder or your project), ffmpeg, Chrome/Chromium.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import {spawn,execSync} from 'child_process'; import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));

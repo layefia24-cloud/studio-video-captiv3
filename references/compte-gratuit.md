@@ -51,6 +51,7 @@ python3 $S/scripts/mots_estimes.py videos/riz/voix_finale.wav videos/riz/voix.tx
 # écris videos/riz/build.py (ci-dessous) ; photos de la personne dans videos/proj/
 python3 $S/scripts/rendu_gratuit.py videos riz                        # à relancer tant qu'elle affiche « RELANCE »
 ```
+**Style premium ou vidéo longue 16:9** : `build.py` part de `references/exemple-studio-court.py` ou `references/exemple-studio-long.py` (réglages dans `studio.md`) ; `rendu_gratuit.py` reconnaît le format tout seul. Une longue se fait par parties d'une minute environ.
 `voix.txt` contient exactement ce qui est dit. Si la personne a changé un mot en parlant, corrige `voix.txt`.
 N'utilise pas `prepare.py --words`, `aligne.py`, `recale_fin.py`, `tts.py` ni `voix_studio.py` : ils ont besoin de Whisper ou du Voice Studio complet.
 

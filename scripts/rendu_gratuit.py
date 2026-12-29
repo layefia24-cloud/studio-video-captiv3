@@ -19,7 +19,8 @@ def run(c, **k):
 P = f'{d}/proj'; os.makedirs(P, exist_ok=True)
 print(run([PY, 'build.py'], cwd=f'{d}/{n}').strip()); os.chdir(P)
 cfg = json.load(open(f'{n}.json')); D = cfg['duration']
-ENG = cfg.get('engine', 'dyn.html')  # dyn.html, cine.html (famille C) ou affiche.html (famille D)
+ENG = cfg.get('engine', 'dyn.html')  # dyn.html, cine.html (famille C), affiche.html (famille D) ou studio.html (famille K)
+L, H = cfg.get('width', 1080), cfg.get('height', 1920); FMT = {(1920, 1080): '16:9', (1080, 1920): '9:16', (1080, 1350): '4:5', (1080, 1080): ''}.get((L, H), ''); LONG = L > H
 manque = [x for x in {v for b in cfg.get('beats', []) for w in b.get('w', []) for v in (w.get('src'), w.get('img'), w.get('a'), w.get('b')) if isinstance(v, str) and '.' in v} if not os.path.exists(x)]
 if manque: sys.exit('✗ images introuvables dans proj/ : ' + ', '.join(manque))
 h = hashlib.md5(open(f'{n}.json', 'rb').read() + open(f'{K}/{ENG}', 'rb').read()).hexdigest()[:8]; M = f'morceaux_{n}/{h}'
@@ -54,13 +55,14 @@ if not os.path.exists(f'{d}/{n}/voix_finale.wav'):      # bruitages seuls : remo
 open(f'{M}/liste.txt', 'w').write(''.join(f"file '{p[0]:03}.mp4'\n" for p in parts))
 run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-i', f'{M}/liste.txt', '-i', f'son_{n}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
      '-af', 'apad', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', D, '-movflags', '+faststart', f'{n}.mp4'])
-q = subprocess.run([PY, f'{K}/qa.py', f'{n}.mp4', '--format', '9:16', '--rythme', 'dynamique'], capture_output=True, text=True)
+q = subprocess.run([PY, f'{K}/qa.py', f'{n}.mp4', *(['--format', FMT] if FMT else []), '--rythme', 'dynamique', *(['--cible', 'youtube'] if LONG else [])], capture_output=True, text=True)
 print('\n'.join(l for l in q.stdout.splitlines() if '✗' in l or '/12' in l) or 'qa.py : ' + q.stderr[-300:])
 from PIL import Image
+w, h, c, r = (320, 180, 5, 5) if LONG else (180, round(180 * H / L), 8, 3)      # planches : taille d'une image, colonnes, lignes
 shutil.rmtree(f'rv_{n}', ignore_errors=True); os.makedirs(f'rv_{n}'); [os.remove(x) for x in glob.glob(f'planche_{n}_*.jpg')]
-run(['ffmpeg', '-loglevel', 'error', '-i', f'{n}.mp4', '-vf', 'fps=4,scale=180:320', f'rv_{n}/%04d.jpg']); fs = sorted(glob.glob(f'rv_{n}/*.jpg'))
-for p in range(0, len(fs), 24):
-    im = Image.new('RGB', (1440, 960), 'white')
-    for i, f in enumerate(fs[p:p + 24]): im.paste(Image.open(f), ((i % 8) * 180, (i // 8) * 320))
-    im.save(f'planche_{n}_{p // 24}.jpg', quality=85)
-print(f'✓ {P}/{n}.mp4 ({D} s). Regarde maintenant toutes les planches : planche_{n}_0.jpg à planche_{n}_{(len(fs) - 1) // 24}.jpg')
+run(['ffmpeg', '-loglevel', 'error', '-i', f'{n}.mp4', '-vf', f'fps=4,scale={w}:{h}', f'rv_{n}/%04d.jpg']); fs = sorted(glob.glob(f'rv_{n}/*.jpg'))
+for p in range(0, len(fs), c * r):
+    im = Image.new('RGB', (c * w, r * h), 'white')
+    for i, f in enumerate(fs[p:p + c * r]): im.paste(Image.open(f), ((i % c) * w, (i // c) * h))
+    im.save(f'planche_{n}_{p // (c * r)}.jpg', quality=85)
+print(f'✓ {P}/{n}.mp4 ({D} s). Regarde maintenant toutes les planches : planche_{n}_0.jpg à planche_{n}_{(len(fs) - 1) // (c * r)}.jpg')
