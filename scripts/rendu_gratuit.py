@@ -23,7 +23,13 @@ ENG = cfg.get('engine', 'dyn.html')  # dyn.html, cine.html (famille C), affiche.
 L, H = cfg.get('width', 1080), cfg.get('height', 1920); FMT = {(1920, 1080): '16:9', (1080, 1920): '9:16', (1080, 1350): '4:5', (1080, 1080): ''}.get((L, H), ''); LONG = L > H
 manque = [x for x in {v for b in cfg.get('beats', []) for w in b.get('w', []) for v in (w.get('src'), w.get('img'), w.get('a'), w.get('b')) if isinstance(v, str) and '.' in v} if not os.path.exists(x)]
 if manque: sys.exit('✗ images introuvables dans proj/ : ' + ', '.join(manque))
-h = hashlib.md5(open(f'{n}.json', 'rb').read() + open(f'{K}/{ENG}', 'rb').read() + (open(f'{K}/studio_plus.js', 'rb').read() if ENG == 'studio.html' else b'')).hexdigest()[:8]; M = f'morceaux_{n}/{h}'
+def etat(x):                                     # une image ou un extrait remplacé sous le même nom relance aussi le rendu
+    if isinstance(x, dict): return b''.join(map(etat, x.values()))
+    if isinstance(x, list): return b''.join(map(etat, x))
+    if not isinstance(x, str) or not x or len(x) > 300 or '\n' in x: return b''
+    f = f'{x}/ok.txt' if os.path.isfile(f'{x}/ok.txt') else x
+    return f'{f} {os.path.getsize(f)} {os.path.getmtime(f)}'.encode() if os.path.isfile(f) else b''
+h = hashlib.md5(open(f'{n}.json', 'rb').read() + open(f'{K}/{ENG}', 'rb').read() + (open(f'{K}/studio_plus.js', 'rb').read() if ENG == 'studio.html' else b'') + etat(json.load(open(f'{n}.json')))).hexdigest()[:8]; M = f'morceaux_{n}/{h}'
 for v in glob.glob(f'morceaux_{n}/*'):
     if v != M: shutil.rmtree(v)
 os.makedirs(M, exist_ok=True)
