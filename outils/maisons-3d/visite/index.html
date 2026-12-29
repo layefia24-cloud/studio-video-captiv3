@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Visite des maisons 3D</title>
+<meta name="claude:search" content="Visite virtuelle de cinq maisons meublées construites à partir de plans au sol. On choisit une maison, on marche dedans au doigt ou au clavier, on saute d'une pièce à l'autre et on regarde la maquette sans toit. Rendu 3D clair en plein écran avec un petit plan. Proche d'une visite immobilière ou d'une maison de poupée 3D.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--v:#24473a;--p:#fff;--o:#f0b04a;--i:#1c2a24}
+html,body{height:100%;margin:0;overflow:hidden;background:#b9d6ea;color:var(--i);font:500 16px/1.3 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas#vue{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:12px;padding:0 16px;background:var(--p);white-space:nowrap}
+button[aria-pressed=true],button[aria-current=true]{background:var(--v);color:#fff}
+button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+header>*{pointer-events:auto}
+#choix{position:relative;flex:1}
+#maison{max-width:100%;display:flex;align-items:center;gap:10px;font-weight:600;box-shadow:0 2px 14px #1233}
+#maison span{overflow:hidden;text-overflow:ellipsis}
+#maison svg{width:12px;flex:none}
+#liste{position:absolute;top:52px;left:0;background:var(--p);border-radius:14px;padding:6px;display:grid;gap:2px;box-shadow:0 8px 30px #1234}
+#liste[hidden]{display:none}
+#liste button{text-align:left;border-radius:9px}
+#plan{flex:none;background:#fffffff0;border-radius:14px;box-shadow:0 2px 14px #1233;display:block;cursor:pointer}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 0 max(12px,env(safe-area-inset-bottom));pointer-events:none}
+#piece{margin:0 16px 12px;color:#fff;font-size:34px;font-weight:600;line-height:1.05;text-shadow:0 1px 3px #0009,0 2px 18px #0008}
+#bas{display:flex;gap:8px;overflow-x:auto;padding:4px 16px;pointer-events:auto;scrollbar-width:none}
+#bas::-webkit-scrollbar{display:none}
+#bas button{flex:none;box-shadow:0 2px 10px #1233}
+#manche{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:#ffffff59;border:2px solid #ffffffc0;touch-action:none}
+#manche i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0005}
+#aide{position:fixed;left:16px;right:16px;top:44%;text-align:center;pointer-events:none;transition:opacity .4s}
+#aide span{display:inline-block;background:var(--v);color:#fff;border-radius:14px;padding:12px 18px;max-width:360px}
+#attente{position:fixed;inset:0;background:var(--v);color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s}
+#attente h1{font-size:clamp(34px,9vw,52px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
+#attente p{margin:0;font-weight:400}
+#attente div{width:min(280px,70vw);height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}
+#attente b{display:block;height:100%;width:0;background:var(--o)}
+#attente.fini{opacity:0;pointer-events:none}
+.maquette #manche,.maquette #piece{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="vue" tabindex="0" aria-label="Vue 3D de la maison"></canvas>
+<header>
+ <div id="choix"><button id="maison" aria-expanded="false" aria-controls="liste"><span></span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1.5l5 5 5-5"/></svg></button><div id="liste" hidden></div></div>
+ <canvas id="plan" role="img" aria-label="Plan de la maison avec ta position"></canvas>
+</header>
+<div id="aide" hidden><span></span></div>
+<div id="manche" aria-hidden="true"><i></i></div>
+<footer><p id="piece" aria-live="polite"></p><nav id="bas" aria-label="Pièces"></nav></footer>
+<div id="attente"><h1>Visite des maisons 3D</h1><p id="etat">Ouverture de la maison…</p><div><b></b></div></div>
+<script type="module" src="./visite.js"></script>
+</body></html>

@@ -45,6 +45,8 @@ Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des lo
 
 **Avant tout montage, dans n'importe quel style**, applique `references/conseils-premium.md` : quoi montrer selon la phrase, couleurs, textes, placement, rythme, bruitages, relecture.
 
+**Deux montages sur mesure** : pour une **face caméra premium** (le décor change derrière la personne), lis `outils/facecam-premium/LISEZMOI.md` ; pour **montrer une maison en 3D** depuis un plan (immobilier, architecte, constructeur), lis `outils/maisons-3d/README.md`. Les deux demandent Claude Code.
+
 **Illustrations déjà prêtes, pour tous les styles** : avant de chercher ou de fabriquer une image, lance `python3 scripts/objets.py <métier ou mots du script>` (e-commerce, boutique, logiciel, produit digital, freelance, restaurant, beaute, mode, artisan, maison, sante, argent, livraison, idee, probleme…). 396 vrais objets détourés, qualité photo, et 63 personnages (homme et femme) dans toutes les positions : `python3 scripts/objets.py personnage`. Libres pour un usage commercial. N'utilise jamais d'emoji ni d'autocollant à la place. `--planche work/choix.jpg` les montre en une image ; `--copier proj/i nom…` les copie en PNG transparent pour n'importe quel moteur. Mets une illustration sur chaque idée forte du script, sans que la personne ait à en fournir. Ne prends jamais une image sur Pinterest ou Google Images : elle appartient à quelqu'un. Pour le produit de la personne, demande sa vraie photo.
 
 ## 3. Installer le moteur (une fois par session)
