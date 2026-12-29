@@ -291,7 +291,7 @@ Du relief, une scène par phrase, le mot-clé en très grand. Se monte avec `cin
 
 ## D · Affiche vivante : objets détourés et grands titres (moteur `affiche.html`)
 
-Une feuille de papier (ou un fond nuit, ou une couleur pleine), un objet en photo avec son ombre, un titre en escalier. Se monte avec `affiche_lib.py` : réglages dans `affiche.md`, exemples `exemple-affiche.py` et `exemple-affiche-nuit.py`. Format 9:16, sans visage, avec ou sans voix. D1 à D35 : scènes et effets. D36 à D44 : passages.
+Une feuille de papier (ou un fond nuit, ou une couleur pleine), un objet en photo avec son ombre, un titre en escalier. Se monte avec `affiche_lib.py` : réglages dans `affiche.md`, exemples `exemple-affiche.py` et `exemple-affiche-nuit.py`. Format 9:16, sans visage, avec ou sans voix. D1 à D35 : scènes et effets. D36 à D44 : passages. D45 à D73 : décors, écriture magazine, croquis, bonhomme, tableaux (exemples `exemple-affiche-magazine.py` et `exemple-affiche-bonhomme.py`).
 
 | Code | Look | Recette | Fidélité |
 |---|---|---|---|
@@ -339,3 +339,32 @@ Une feuille de papier (ou un fond nuit, ou une couleur pleine), un objet en phot
 | D42 | Passage : la pellicule brûle | `tr='pellicule'` | ✅ |
 | D43 | Passage : l’image tourne et plonge | `tr='vrille'` | ✅ |
 | D44 | Passage : la page pousse l’autre | `tr='pousse'` ou `tr='monte'` | ✅ |
+| D45 | L’ombre d’une fenêtre (ou de feuilles) glisse sur le mur | `ombre='fenetre'` ou `'feuilles'` | ✅ |
+| D46 | La soie noire, lumière qui ondule | `th='nuit'` + `ombre='soie'` | ✅ |
+| D47 | Astérisques noirs découpés, ils tournent dans les coins | `coin='asterisque'` | ✅ |
+| D48 | Étoiles en papier plié | `coin='origami'` | ✅ |
+| D49 | De gros traits flous se tracent en haut et en bas | `coin='courbes'` | ✅ |
+| D50 | Fleurs floues ou soleils à pointes, couleur de la marque | `coin='fleur'` ou `'soleil'` | ✅ |
+| D51 | Écriture de magazine : italique élégant, mots à la main, étiquette noire, lettres qui s’effacent | `police='magazine'`, `&à la main&`, `{étiquette}` | ✅ |
+| D52 | Le mot se répète et s’efface vers le bas | `echo` | ✅ |
+| D53 | Un trait passe derrière l’objet : pinceau, ruban fin, cercle de tirets, lignes croisées | `affiche` + `trait=` | ✅ |
+| D54 | Photo en carte arrondie, un objet déborde devant | `photo` | ✅ |
+| D55 | Photos en bandeaux arrondis, l’une après l’autre | `bandeaux` | ✅ |
+| D56 | Photo plein écran sous un voile, le texte respire | `voile` | ✅ |
+| D57 | Le viseur : quatre coins, le produit change à chaque mot | `viseur` | ✅ |
+| D58 | Un seul mot à la fois, le dernier surligné | `mots` | ✅ |
+| D59 | Le croquis se dessine tout seul | `croquis` | ✅ |
+| D60 | Les personnages à la tête en bloc jouent la phrase (41 poses d’homme, 22 de femme) | `bonhomme` | ✅ |
+| D61 | La barre de recherche reliée à tes cartes par des fils | `relie` | ✅ |
+| D62 | La boucle d’objets et ses flèches | `boucle` | ✅ |
+| D63 | La chaîne d’étapes, la lumière passe de l’une à l’autre | `chaine` | ✅ |
+| D64 | Les cases du plan se remplissent de haut en bas | `cases` | ✅ |
+| D65 | Avant / après avec un volet qui glisse | `volet` | ✅ |
+| D66 | Un objet, un fil en pointillés, les résultats en liste | `releve` | ✅ |
+| D67 | On tape une recherche sur le téléphone, les propositions tombent | `recherche` | ✅ |
+| D68 | Le tableau de bord penché, chiffres et barres montent | `tableau` | ✅ |
+| D69 | Le chiffre géant et ses deux mots | `chiffre` | ✅ |
+| D70 | La coche se pose, des ronds s’ouvrent | `valide` | ✅ |
+| D71 | Le profil se construit : compteurs et publications | `profil` | ✅ |
+| D72 | Passage ou ouverture : la caméra part de tout près et recule | `tr='recul'` (très bon en première scène) | ✅ |
+| D73 | Passage : la scène file en diagonale | `tr='diagonale'` | ✅ |

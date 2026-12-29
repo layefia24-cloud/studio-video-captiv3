@@ -8,3 +8,5 @@ JetBrains Mono (The JetBrains Mono Project Authors) est sous SIL Open Font Licen
 Merriweather (Sorkin Type, Google Fonts) est sous SIL Open Font License 1.1 : usage commercial autorisé, la police ne peut pas être vendue seule. Sert au style de sous-titres « surligne » (serif gras blanc, mot dit surligné en orange).
 
 Montserrat (The Montserrat Project Authors) est sous SIL Open Font License 1.1 (fichiers issus de Fontsource, sous-ensemble latin) : usage commercial autorisé, la police ne peut pas être vendue seule.
+
+Playfair Display (The Playfair Display Project Authors) est sous SIL Open Font License 1.1 (fichiers issus de Fontsource, sous-ensemble latin) : usage commercial autorisé, la police ne peut pas être vendue seule.

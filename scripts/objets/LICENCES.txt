@@ -4,16 +4,67 @@ Illustrations du kit : usage commercial libre, sans nom à citer dans les vidéo
 
 2. Grands objets modélisés pour ce kit (libres aussi) : billets, boutique, bulle, caddie, cadeau, cadenas, calculatrice, carte, cle, cloche, code, coeur, contrat, dossier, ebook, engrenage, enveloppe, etiquette, etoile, fenetre, flacon, fleche, fusee, graphique, lecture, ordi-portable, pieces, pot, rouge, sablier, sac, tablette, telephone, trophee, tshirt.
 
-3. Icônes (noms en « i- ») : Fluent Emoji de Microsoft (github.com/microsoft/fluentui-emoji), prises dans le paquet npm fluentui-emoji, licence MIT :
+3. Objets modélisés pour ce kit, 2e série (libres aussi) : aimant, ambulance, attention, baguette-magique, ballon-fete, banque, barres, batterie, bobine-fil, boite-mail, bouclier, briques, bulle-pensee, bus, calendrier, camion, cargo, carte-identite, casque-audio, casque-chantier, casquette, cible-fleche, ciseaux, clap, coche, coco, cookie, courbe-baisse, courbe-hausse, couronne, cravate, crayon-bois, croix, cuisse-poulet, cupcake, diamant, diplome, disquette, donut-rose, eclair, eponge, equipe, etincelles, exclamation, fcfa, fer-repasser, flamme, fleche-bas, fleche-droite, fleche-haut, fourgon, fraise, frites, goutte, haltere, hopital, immeuble, imprimante, interdit, jus, lien, machine-laver, mais, maison-moderne, mallette, mangue, medaille-argent, medaille-bronze, medaille-or, micro-studio, miel, miroir-main, nuage, palette-peinture, panneau-bois, panneau-ouvert, panneau-solde, pansement, parapluie, pasteque, peigne, personne, pilules, piment, pizza, play, poisson, pourcent, prise, puzzle, question, recu, recyclage, refrigerateur, refuse, reglages, repere, riz, rouge-levres, sac-argent, sac-main, savon, scooter, seau, seringue, stethoscope, stop, taxi, ticket, toque-diplome, usine, valide, vernis, voiture, wifi.
 
-MIT License
-Copyright (c) Microsoft Corporation.
-Copyright (c) 2022 Mohammad Abu Mattar (paquet npm)
+4. Objets d'après des modèles 3D de BlenderKit (blenderkit.com), licence CC0 (domaine public), avec leurs auteurs :
+- (anonymous) : train-jouet
+- 1 2 : peluche
+- 3D Modeler : bouteille, creme, parfum-luxe
+- 3dquads blender : robot
+- ALEX SAMUSENKO : avion
+- Adam Kersley : machine-coudre
+- Akan Brown : vase-orange
+- Alexander Handjiev : balance-medicale
+- Amanpreet Bajwa : tournesol
+- Blendkit Community : cable-usb
+- Christian Hubert : sucette
+- Flareworks Studio : balle-tennis, bouteille-eau, clavier-souris, commode, fauteuil-moderne, roue
+- Free poly : basket-enfant, basket-rouge, burger, cahier, carottes, carton, chariot-menage, cocotte, fauteuil-cuir, lampe-bureau, moulin-cafe, ordi-ancien, porte, sac-voyage, scooter-electrique, seau-bois
+- FriskyTater : coupe-ongles
+- Gabriel Mensah : echarpe, pantalon, sandales
+- GenPolygon : classeur, mannequin-couture
+- Gilang Max : parfum
+- Guillermo.papa Papa : brioche, pain
+- Introspective Mnisi : tshirt-blanc
+- JBRO SP : tomate
+- Jan Holinka : clavier, maison
+- Joachim Bornemann : baignoire, baskets-femme, gants-boxe, mure
+- John Carlo : palette-bois
+- Jonathan Ramos : bocal
+- Julia : coussin
+- Kin Chen : balle-golf, ballon-basket, chaise-pliante, claquettes, cuiseur-riz, mannequin-bois, mug, oeuf-casse, oeufs, piece-or, transat, velo, ventilateur-table
+- LifeLike3D : encrier, seche-cheveux, stylo
+- Liuuzaki Ken : echographe
+- Lucas Paludo : ananas
+- Lucas allvs : pinceau-peinture
+- Mad Lobster Workshop Dolzall : pile-papiers
+- Marek Buczma : bague
+- Muhammed Ismayil : canape-bois
+- Nicușor Vatră : bureau-moderne, lunettes-soleil
+- Nik Kottmann : cactus, corbeille, corde, liasse, melon, papaye, potiron, tranche-melon
+- Omar Acosta : cone
+- OuterSpaceSimon : pirogue
+- PBRPX : ail, extincteur, figue, glace, goyave, moteur, orange, plantain, poire, poivron
+- Poly Haven : coffre-outils, coffre-tresor, cuillere-bois, fauteuil-roulant, manette, montre-digitale, montre-gousset, plat-bois, sol-mouille
+- Rafael Miranda Mota : tabouret-bar
+- Ramprasath Kochi Dilipkumar : saturne
+- ReWork3D ㅤ : panneau-solaire
+- Rinkesh Purohit : canape-blanc
+- Rohma Ansari : fauteuil-gris, lit, plante-interieur
+- SaschQuasch a.k.a Pawel Fieduna : boite-carton
+- Seatla Morake : banc, theiere
+- Sepple : skateboard
+- Shabbir Merchant : lampe-chevet
+- Slinc_HD Janzen : fourche
+- The Doctor By Design : bouteilles-gaz, caisson
+- Tomasz Bartkowiak-Ketzler : canape-bleu
+- Vilém Duha : cle-usb
+- Yasin Gohary : cadeaux
+- Zack hough : banane
+- Zoltán Péter Fáth : ballon-foot, etagere-bois
+- abd3d : chaise-bois, chaise-bureau, gourde, verre
+- dleon3D : agenda-cuir, bouilloire-moderne, livre-ouvert
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+5. Personnages « homme-… » et « femme-… » (images et dossier gestes/) : créés pour ce kit, libres aussi.
 
 tour/ : 24 vues d'un tour complet (montre, trophee, colis, telephone).

@@ -6,34 +6,37 @@
   F.ecrire('../proj/affiche.json')                      # écrit aussi ../proj/affiche_sfx.json (bruitages)
 
 Dans une phrase :  / = à la ligne.  texte simple = petit ;  *géant* ;  +gros et noir+ ;  #couleur de la marque# ;  [encadré, avec le curseur] ;
-=surligné= ;  ~barré~ ;  ^en contour^ ;  _italique_.   '@mot' dans un réglage = le moment où ce mot est dit (comme cine_lib).
+=surligné= ;  {étiquette noire} ;  &écriture à la main& ;  ~barré~ ;  ^en contour^ ;  _italique_.   '@mot' dans un réglage = le moment où ce mot est dit (comme cine_lib).
 Toutes les scènes, les objets et les passages : references/affiche.md
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cine_lib import Film, MOTS, _n, mots
+GESTES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'objets', 'gestes', 'gestes.json')))
 OBJETS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'objets', 'tailles.json')))
-SIGNES = {'*': 'g', '+': 'n', '#': 'a', '=': 's', '~': 'b', '^': 'o', '_': 'i'}
+SIGNES = {'*': 'g', '+': 'n', '#': 'a', '=': 's', '~': 'b', '^': 'o', '_': 'i', '&': 'v'}
 TOURS = ('montre', 'trophee', 'colis', 'telephone')
-CHOSES = 'affiche teles faisceau marches autour loupe accolade voyage bandes bascule ruban pastille verre manege classeur cercles ciseaux podium deplie zero lot tampon fleche sol bouton contact ailes foule calendrier ardoise'.split()
-PASSAGES = 'coupe fouet flou zoom pousse monte vrille chevron blocs anneaux bande iris pellicule eclair'.split()
+CHOSES = 'affiche teles faisceau marches autour loupe accolade voyage bandes bascule ruban pastille verre manege classeur cercles ciseaux podium deplie zero lot tampon fleche sol bouton contact ailes foule calendrier ardoise echo photo bandeaux voile viseur mots croquis bonhomme relie boucle chaine cases volet releve recherche tableau chiffre valide profil'.split()
+PASSAGES = 'coupe fouet flou zoom pousse monte vrille chevron blocs anneaux bande iris pellicule eclair recul diagonale'.split()
 
-AVANCE = dict(coupe=0, eclair=0, pousse=.3, monte=.3, iris=.3, anneaux=.3, bande=.3, vrille=.25, flou=.25, chevron=.3, blocs=.25, pellicule=.3)   # les objets partent un peu avant le passage : jamais d'image vide
+AVANCE = dict(coupe=0, eclair=0, recul=0, diagonale=.3, pousse=.3, monte=.3, iris=.3, anneaux=.3, bande=.3, vrille=.25, flou=.25, chevron=.3, blocs=.25, pellicule=.3)   # les objets partent un peu avant le passage : jamais d'image vide
+
+GARDE = set('valide coche croix refuse attention interdit stop question exclamation fleche-haut fleche-bas fleche-droite eclair flamme etincelles courbe-hausse courbe-baisse barres medaille-or medaille-argent medaille-bronze couronne fcfa pourcent recyclage goutte'.split())
 
 def O(n, x=None, y=None, s=None, **k):
     """un objet : O('fusee', x, y (centre, de 0 à 1), s (taille en pixels), r=angle, de='gauche|droite|haut|bas|coin', zoom=1, tour=1, t='@mot', couleur=1 ou 'marque', dessous=1)"""
     if not re.search(r'[./]', n) and n not in OBJETS: sys.exit(f'✗ objet inconnu : {n} (cherche avec : python3 scripts/objets.py {n})')
     if k.get('tour') and n not in TOURS: sys.exit(f'✗ tour=1 marche seulement avec : {", ".join(TOURS)}')
-    if n.startswith('i-'): k.setdefault('couleur', 1)   # une icône garde ses couleurs
+    if n in GARDE: k.setdefault('couleur', 1)   # un signe garde ses couleurs
     return dict(n=n, **{a: b for a, b in dict(x=x, y=y, s=s).items() if b is not None}, **k)
 
 class Affiche(Film):
-    def __init__(self, words=None, acc='#f0642b', acc2='#0d4aa6', fond='papier', police=None, marque=None, coin=None, entree=None, couleurs=False, estime=None, **k):
+    def __init__(self, words=None, acc='#f0642b', acc2='#0d4aa6', fond='papier', police=None, marque=None, coin=None, entree=None, couleurs=False, ombre=None, sortie=None, estime=None, **k):
         super().__init__(words, acc, estime, **k); self.fond = fond
-        self.opt = {a: b for a, b in dict(acc2=acc2, police=police, marque=marque, coin=coin, entree=entree, couleurs=couleurs).items() if b}
+        self.opt = {a: b for a, b in dict(acc2=acc2, police=police, marque=marque, coin=coin, entree=entree, couleurs=couleurs, ombre=ombre, sortie=sortie or ('efface' if police == 'magazine' else None)).items() if b}
     def lignes(self, phrase, k, r):
         """découpe la phrase en lignes et en morceaux stylés, et prend leurs temps dans la voix"""
-        nu = re.sub(r'[*+#=~^_\[\]|]', ' ', phrase).replace(' / ', ' ').replace('/', ' ')
+        nu = re.sub(r'[*+#=~^_&{}\[\]|]', ' ', phrase).replace(' / ', ' ').replace('/', ' ')
         if self.libre and MOTS(nu):
             if 't' not in r: sys.exit(f'✗ scène « {k} » sans voix : donne son début avec t=')
             z = r['t'] + r.pop('attend', .05)
@@ -42,9 +45,9 @@ class Affiche(Film):
         L, i0 = [], self.i
         for lg in re.split(r'\s*/\s*', phrase):
             out = []; st = 'p'
-            for part in re.split(r'([*+#=~^_\[\]])', lg):
+            for part in re.split(r'([*+#=~^_&{}\[\]])', lg):
                 if part in SIGNES: st = 'p' if st == SIGNES[part] else SIGNES[part]; continue
-                if part in ('[', ']'): st = 'c' if part == '[' else 'p'; continue
+                if part in ('[', ']', '{', '}'): st = {'[': 'c', '{': 'e'}.get(part, 'p'); continue
                 m = []
                 for w in part.split():
                     if not re.search(r'[^\W_]', w):
@@ -87,7 +90,7 @@ class Affiche(Film):
         return super()._res(o, s)
     def ecrire(self, path, fin=1.6, bruits=True, **k):
         if self.i < len(self.W): print(f'⚠ {len(self.W) - self.i} mots de la voix sans scène, à partir de « {self.W[self.i][0]} »')
-        D = round(max(self.W[-1][2] if self.W else 0, self.S[-1]['t']) + fin, 2); out = []
+        D = round(max(self.W[-1][2] if self.W else 0, self.S[-1]['t']) + fin + .049, 1); out = []
         for i, s in enumerate(self.S):
             w = s['_w']; s = {a: (self._res(b, dict(k=s['k'], _w=w)) if a not in ('lignes', '_w') else b) for a, b in s.items()}
             s['e'] = self.S[i + 1]['t'] if i + 1 < len(self.S) else D + .1
@@ -101,6 +104,11 @@ class Affiche(Film):
                 elif c in ('n', 'objet') and o not in OBJETS: sys.exit(f'✗ objet inconnu : {o} ({", ".join(OBJETS)})')
             elif isinstance(o, dict): [voir(x, y) for y, x in o.items()]
             elif isinstance(o, list): [voir(x, c) for x in o]
+        for s in out:
+            if s['k'] == 'bonhomme' and s.get('pose') != 'serre':
+                for b in (s.get('qui') or [s]):
+                    q = b.get('pose', 'repos'); q = q if re.match('(homme|femme)-', q) else ('femme-' if b.get('femme') else 'homme-') + q
+                    if q not in GESTES: sys.exit(f"✗ pose inconnue : {q} ({', '.join(x for x in GESTES if x[:5] == q[:5])})")
         voir(out); voir(self.opt.get('marque') or {}, '')
         if manque: sys.exit('✗ images introuvables dans proj/ : ' + ', '.join(sorted(manque)))
         cfg = dict(engine='affiche.html', width=1080, height=k.pop('height', 1920), fps=30, duration=D, acc=self.acc, **self.opt, scenes=out, **k)
@@ -166,6 +174,25 @@ def sons(S):
         elif k == 'foule': a(t + .15, 'whoosh', -7); [a(t + .4 + q * .13, 'pop', -12) for q in range(6)]
         elif k == 'calendrier': z = s.get('fin', e - .8); n = min(9, abs(s.get('a', 30) - s.get('de', 1)) + 1); [a(t + .55 + (z - t - .55) * (q + .5) / max(1, n - 1), 'tic', -1) for q in range(n - 1)]; a(z, 'ding', -1)
         elif k == 'ardoise': it(s, 1.05, .55, 'clic', -2); [a(x.get('t', t + .7 + q * .55) + z * .1 if isinstance(x, dict) else t + .7 + q * .55 + z * .1, 'tic', -8) for q, x in enumerate(s['items']) for z in range(4)]
+        elif k == 'echo': [a(s.get('moment', t + .15) + q * .11, 'pop', -4 - q * 3) for q in range(s.get('fois', 4))]
+        elif k == 'photo': a(t + .1, 'whoosh', -4); s.get('soleil', 1) and not s.get('plein') and a(t + .4, 'pop', -5)
+        elif k == 'bandeaux': it(dict(s, items=s['images']), .25, .42, 'whoosh', -5)
+        elif k == 'viseur': d = (e - s['t'] - .4) / len(s['items']); it(s, .1, d, 'ui:mechanical/press', 1)
+        elif k == 'mots': d = (e - s['t'] - .7) / len(s['items']); it(s, .1, d, 'clic', -3)
+        elif k == 'croquis':
+            for q, x in enumerate(s['dessin'] if isinstance(s['dessin'], list) else [s['dessin']]): z = x.get('t', t + .15 + q * .5) if isinstance(x, dict) else t + .15 + q * .5; [a(z + w * .12, 'tic', -5 - w % 3) for w in range(10)]
+        elif k == 'bonhomme': a(t + .1, 'whoosh', -4); a(t + .5, 'pop', -4); s.get('panneau') and a(s['panneau'].get('t', t + .5) + .1, 'ding', -3)
+        elif k == 'relie': [a(t + .4 + q * .07, 'tic', -6) for q in range(8)]; it(s, .75, .28)
+        elif k == 'boucle': it(s, .3, .45)
+        elif k == 'chaine': it(s, .2, .55, 'clic', -1)
+        elif k == 'cases': a(t + .1, 'whoosh', -6); it(s, .45, .5, 'clic', -1)
+        elif k == 'volet': z = s.get('bouge', t + .6); a(z - .2, 'whoosh', -2); a(z + .3, 'clic', -2); s.get('fin') and a(s['fin'], 'whoosh', -2)
+        elif k == 'releve': a(t + .5, 'whoosh', -7); it(s, .85, .5, 'ding', -5)
+        elif k == 'recherche': z = s.get('tape', t + .5); n = len(s['mot']); d = min(2, .075 * n + .35); a(t + .1, 'whoosh', -5); [a(z + d * q / n, 'tic', -2) for q in range(n)]; a(z + d, 'pop', -4); s.get('choix') is not None and a(z + d + 1.35, 'clic', 0)
+        elif k == 'tableau': a(t + .1, 'whoosh', -4); [a(t + .5 + q * .09, 'tic', -4) for q in range(len(s.get('barres', [0] * 6)))]; a(t + 1.5, 'ding', -4)
+        elif k == 'chiffre': z = s.get('moment', t + .1); a(z + .08, 'ui:mechanical/press', 5); [a(z + .45 + q * .28, 'pop', -4) for q in range(len(s.get('mots', [])))]
+        elif k == 'valide': z = s.get('coche', t + .6); a(t + .1, 'pop', -4); a(z, 'whoosh', -5); a(z + .2, 'ding', 1)
+        elif k == 'profil': a(t + .1, 'pop', -4); [a(t + .5 + q * .16, 'clic', -4) for q in range(len(s['images']))]; [a(t + .5 + q * .12, 'tic', -7) for q in range(int((e - t - 1) / .12))]
     T = sorted(x[0] for x in ev) + [S[-1]['e']]      # l'image bouge encore mais plus rien ne sonne : un petit tic discret
     for x, y in zip([0] + T, T):
         if y - x > 1.15: n = int((y - x) / .75); [a(x + (y - x) * (q + 1) / (n + 1), 'tic', -3) for q in range(n)]
