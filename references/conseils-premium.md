@@ -27,6 +27,14 @@ Lis ce fichier avant d'écrire un montage. Le but : simple, classe, une idée à
 | une émotion, une ambiance | la photo plein écran, assombrie | `cinema` |
 | une phrase d'une autre personne | ses mots, et elle à côté | `citation` |
 | un mot à retenir | un mot seul, ou un titre | `eclats`, `titre` |
+| « choisis », « garde la meilleure » | une image sort du lot, deux versions face à face | `isole`, `compare`, `classement` |
+| « range », « organise », « tout est là » | des colonnes, un dossier | `tableau`, `aspire`, `dossier` |
+| « demande », « écris » | la fenêtre où le texte s'écrit | `demande`, `corrige`, `document` |
+| ce que disent les clients | leurs messages qui montent | `messages`, `telephone` |
+| « ceci plus cela » | une addition | `equation` |
+| « d'abord, ensuite, enfin » (avec des images) | une frise, un grand plan de travail | `frise`, `plan`, `liste` |
+| « avant, après » | le trait qui passe sur la photo | `avantapres` |
+| une date, une régularité, une fin d'offre | un calendrier, un compte à rebours | `calendrier`, `decompte` |
 Une image doit **soutenir la phrase**. Si elle ne l'explique pas et ne la prouve pas, enlève-la.
 
 ## 3. Couleurs : une seule, bien déclinée
@@ -68,6 +76,18 @@ Une image doit **soutenir la phrase**. Si elle ne l'explique pas et ne la prouve
 - **Longue** : annonce les parties au début (`carrousel`), puis reprends la même image à chaque chapitre (`chapitre`). On sait toujours où on en est.
 - Les bons moments au bon endroit : la preuve au moment où on doute, le prix après la valeur.
 - **Mouvement** : tout bouge un peu (zoom très lent), rien ne saute. Entrées de 0,3 à 0,5 s, passages de 0,2 à 0,4 s. Deux sortes de passages au plus dans une vidéo.
+
+### Les durées qui font « pro » (mesurées image par image)
+| Ce qui bouge | Durée | Comment |
+|---|---|---|
+| un mot qui apparaît | 0,3 à 0,4 s | du flou au net, sans rebond |
+| une série de cartes | une nouvelle toutes les 0,03 à 0,1 s | chacune met 0,4 s à se poser |
+| une carte qui s'ouvre | 0,55 à 0,8 s | la moitié du trajet dans les 0,15 premières secondes, puis très doucement |
+| le fond qui se floute derrière elle | 0,1 à 0,15 s | avant qu'elle ait fini de grandir |
+| une sortie | 0,2 à 0,3 s | plus rapide que l'entrée |
+| un grand passage de lumière | 1,3 s en tout | l'écran reste blanc 0,1 à 0,2 s |
+| une image qui « attend » | toute la scène | elle grossit de 3 %, jamais immobile |
+Entre deux animations, laisse du calme : même dans un montage très animé, l'image ne bouge vraiment qu'un quart à un tiers du temps.
 
 ## 8. Les bruitages (sans musique)
 1. Écris la liste : le moment, ce qui bouge, le son.

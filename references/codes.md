@@ -5,7 +5,7 @@ L'utilisateur choisit souvent une animation par son **code** (« mets du P03 »,
 Chaque code a sa vignette dans `vignettes/<code>.jpg` (ex. `vignettes/P3.jpg`, `vignettes/P3-produit.jpg`, `vignettes/L4.jpg`) : montre-la à l'utilisateur quand tu proposes ce code.
 
 ## Lire un code
-- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `K` = Studio premium (35 looks, 16:9 et 9:16, voir `studio.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`), `D` = Affiche vivante (44 looks, 9:16, objets détourés et grands titres, voir `affiche.md`).
+- **Lettre = onglet du look book** : `L` = Format court (17 looks), `P` = Premium 16:9 (17 looks), `A` = Face caméra verticale (10 looks), `B` = Motion design éducatif (20 looks), `E` = Éditorial crème (15 looks, sans visage), `X` = Effets derrière toi (31 looks, face caméra), `O` = Objets illustrés (21 looks, face caméra), `SS` = interfaces Stageshow, `M` = Motion explicatif (24 looks, 9:16 et 16:9, scène `motion`, voir `motion.md`), `K` = Studio premium (88 looks, 16:9 et 9:16, voir `studio.md`), `C` = Cinéma (45 looks, 9:16, pubs et lancements d'application, voir `cinema.md`), `D` = Affiche vivante (44 looks, 9:16, objets détourés et grands titres, voir `affiche.md`).
 - **Numéro** : `P3`, `P03` et `p3` désignent le même look. Dans le look book, l'onglet Format court numérote ses fiches sans lettre (« 4. Badge d'étape ») : c'est `L4`.
 - **Fidélité** : ✅ le moteur refait le look ; ≈ le moteur s'en approche (dis-le à l'utilisateur) ; ↪ le moteur ne sait pas le faire, propose le remplacement indiqué et demande s'il convient avant de fabriquer.
 - Les looks premium (`P`) marchent en 16:9 comme en 9:16. Les looks `L` et `A` sont pensés pour le 9:16.
@@ -410,3 +410,56 @@ Fond calme, une seule couleur déclinée, textes fins avec un mot fort. Se monte
 | K33 | Passage : la scène se ramasse en un point de lumière, puis un éclair doux : pour un chapitre ou un prix | `tr=` `lumiere` | ✅ |
 | K34 | Passage : la suivante pousse par la droite | `tr=` `glisse` | ✅ |
 | K35 | Passage : la caméra plonge vers la suivante | `tr=` `plonge` | ✅ |
+| K36 | Chapitre : deux grands arcs de couleur entrent en haut et en bas | `arcs` | ✅ |
+| K37 | Une vignette sort de la grille, le reste se floute | `isole` | ✅ |
+| K38 | La pile se distribue dans des colonnes | `tableau` | ✅ |
+| K39 | Un mur d’images aspiré dans un dossier qui compte | `aspire` | ✅ |
+| K40 | Des images flottent autour de la phrase, nettes devant, floues derrière | `flotte` | ✅ |
+| K41 | Les plans se posent un par un sur une ligne, puis on recule pour tout voir | `frise` | ✅ |
+| K42 | La demande s’écrit dans une fenêtre, le curseur l’envoie | `demande` | ✅ |
+| K43 | La loupe prend les vraies couleurs dans la photo | `palette` | ✅ |
+| K44 | Le trait passe de l’avant à l’après | `avantapres` | ✅ |
+| K45 | Des messages montent, le centre s’assombrit pour la phrase | `messages` | ✅ |
+| K46 | Une fenêtre en perspective, bord lumineux, la page défile | `ecran` | ✅ |
+| K47 | Le mois, les jours cochés un par un | `calendrier` | ✅ |
+| K48 | Un texte : les mots en trop barrés, les bons surlignés | `corrige` | ✅ |
+| K49 | Deux cartes, l’une s’éteint, l’autre gagne | `compare` | ✅ |
+| K50 | Le banc de montage, les pistes se remplissent | `pistes` | ✅ |
+| K51 | Trois marches de verre, la première s’allume en dernier | `podium` | ✅ |
+| K52 | La caméra va d’une zone à l’autre d’un grand tableau, puis recule | `plan` | ✅ |
+| K53 | Des cercles partent du centre, les mots se posent autour | `ondes` | ✅ |
+| K54 | Une chose + une autre = le résultat | `equation` | ✅ |
+| K55 | Un téléphone, le fil défile et s’arrête | `telephone` | ✅ |
+| K56 | Un compte à rebours lumineux | `decompte` | ✅ |
+| K57 | Des outils sur un rail de lumière, allumés un par un | `rampe` | ✅ |
+| K58 | Une silhouette de lumière devient la personne, le cadre se trace | `decoupe` | ✅ |
+| K59 | Le programme : ce qui est fait se coche, la ligne en cours s’éclaire | `liste` | ✅ |
+| K60 | Le dossier s’ouvre, les fichiers en sortent | `dossier` | ✅ |
+| K61 | On lit la page : la ligne en cours est nette, les autres s’effacent | `document` | ✅ |
+| K62 | Le début de la phrase reste, le dernier mot tourne | `roue` | ✅ |
+| K63 | Des rangées, chaque image vole vers la sienne | `classement` | ✅ |
+| K64 | Fond : noir doux, grille de points qui avance lentement | `fond=` ou `th=` `nuit` | ✅ |
+| K65 | Fond : brume de la couleur en haut, blanc en bas | `fond=` ou `th=` `brume` | ✅ |
+| K66 | Passage : la scène se ramasse, des rayons fins, l’écran devient blanc, la suivante sort de la lumière | `tr=` `rayons` | ✅ |
+| K67 | Passage : un disque blanc part d’un point et remplit l’écran | `tr=` `cercle` | ✅ |
+| K68 | Passage : une brume claire recouvre tout, puis se lève | `tr=` `voile` | ✅ |
+| K69 | Passage : deux arcs de la couleur se ferment puis s’ouvrent | `tr=` `paupiere` | ✅ |
+| K70 | Passage : la suivante recouvre par le bas, l’ancienne ne bouge pas | `tr=` `store` | ✅ |
+| K71 | Passage : pareil, par la droite | `tr=` `cote` | ✅ |
+| K72 | Passage : tout monte, une bande de couleur passe entre les deux | `tr=` `degrade` | ✅ |
+| K73 | Passage : le contenu file à gauche, le fond reste | `tr=` `pousse` | ✅ |
+| K74 | Passage : le contenu file vers le haut, le fond reste | `tr=` `monte` | ✅ |
+| K75 | Passage : la suivante est une petite carte qui grandit jusqu’au bord | `tr=` `ouvre` | ✅ |
+| K76 | Passage : l’écran devient une carte qui rapetisse et disparaît dans un point | `tr=` `reduit` | ✅ |
+| K77 | Effet : Une lumière douce traverse la scène | `fuite=1` | ✅ |
+| K78 | Effet : Des poussières de lumière montent | `poussiere=1` | ✅ |
+| K79 | Effet : Un éclair doux au moment d’un mot | `eclat='@mot'` | ✅ |
+| K80 | Effet : L’image tremble 0,4 s, pour un mot fort | `choc='@mot'` | ✅ |
+| K81 | Effet : Tout passe en noir et blanc : phrase négative | `gris='@mot'` | ✅ |
+| K82 | Effet : La caméra zoome sur un point de la scène | `loupe=[x, y, 1.8, '@mot']` | ✅ |
+| K83 | Effet : La caméra : `avance` (par défaut), `recule`, `gauche`, `droite`, `monte`, `descend`, `fixe` | `cam='recule'` | ✅ |
+| K84 | Effet : Le texte arrive en couleur vive, puis prend sa couleur | `entree='lumiere'` | ✅ |
+| K85 | Effet : Les lettres se posent en dansant | `entree='danse'` | ✅ |
+| K86 | Effet : Le texte s’écrit à la machine | `entree='machine'` | ✅ |
+| K87 | Effet : Le texte monte de derrière une ligne | `entree='monte'` | ✅ |
+| K88 | Effet : Scène `visage` : des photos flottent autour de la personne | `autour=[images]` | ✅ |
