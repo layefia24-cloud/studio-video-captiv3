@@ -75,7 +75,7 @@ Montre ce dont on parle avec de vraies images, pas seulement des interfaces dess
 1. `node images_web.cjs pinterest "<requête>" <nom>` donne une planche numérotée.
 2. Regarde la planche et choisis.
 3. `node images_web.cjs telecharger <nom> 3,7 <dossier>` télécharge les images choisies.
-4. Affiche-les avec `photo(...)`, ou en haut d'une carte avec `card(..., img=...)`.
+4. Affiche-les avec `photo(...)`, ou en haut d'une carte avec `card(..., img=...)`, 1 à 3 secondes chacune. Règles complètes : `conseils-premium.md`, « Images et extraits d'illustration ».
 
 Règles :
 - pas de visage de tiers : prends des objets, des écrans, des mains ;

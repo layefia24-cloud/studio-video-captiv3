@@ -108,3 +108,23 @@ Trois notes sur 10 : **l'idée** (ça surprend ?), **l'animation** (c'est fluide
 - [ ] Pas deux scènes du même type à la suite.
 - [ ] Une respiration après chaque explication difficile.
 - [ ] Le volume des bruitages ne gêne jamais la voix.
+
+## Images et extraits d'illustration (Pinterest et autres)
+Une vidéo captivante montre ce que la voix dit. Dans une vidéo face caméra, la personne quitte l'écran 1 à 3 secondes pour laisser la place à une illustration, puis revient dans un autre plan (large, moyen, serré).
+
+**Où chercher, dans l'ordre** : les photos et vidéos de la personne, les 396 objets du kit, une banque libre (Pexels, Pixabay), puis Pinterest quand c'est plus juste ou plus beau :
+```
+node scripts/images_web.cjs pinterest "african boutique owner aesthetic" boutique   # une planche numérotée, à regarder
+node scripts/images_web.cjs telecharger boutique 2,8 proj/i                         # les images choisies
+```
+Une recherche précise en anglais, avec le lieu et l'ambiance (« african », « warm light », « aesthetic »), donne de bien meilleures images.
+
+**Les règles**
+- **Court** : 1 à 3 secondes par illustration, 5 au plus. Jamais la vidéo entière de quelqu'un, jamais son montage recopié.
+- **Au service de la phrase** : elle illustre ou prouve ce qui est dit. Sinon, on l'enlève.
+- **Jamais** une image avec un filigrane ou un logo de banque d'images (Adobe Stock, Shutterstock…), et on ne l'efface pas : on en prend une autre.
+- **Pas le visage d'un inconnu dans une pub** : il aurait l'air de recommander le produit. Mains, objets, lieux, silhouettes, personnes de dos.
+- **Regarde les détails** en grand avant de monter : textes, marques, billets, alcool, symboles.
+- **Largeur d'au moins 700 pixels**, en vertical si possible.
+
+**À dire à la personne, une fois** : une image vue sur Pinterest appartient toujours à son auteur, même pour 3 secondes. Une durée courte réduit le risque, elle ne donne pas un droit. Pour une publicité payante ou la vidéo d'un client, le plus sûr reste une image libre, achetée, créée par IA ou fournie par le client. La décision lui revient. Garde les liens dans `sources.txt`, et retire une image si son auteur le demande.

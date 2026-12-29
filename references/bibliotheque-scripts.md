@@ -299,7 +299,7 @@ Ces 8 scripts vendent la nouvelle promesse : Claude, branché au kit STUDIO CAPT
 
 Important pour les hooks 10, 11 et 16 : ils sont à la 1re personne. Les vidéos montrées doivent vraiment avoir été montées par Claude avec le kit, et l'outil doit vraiment faire ce qui est annoncé (voix off, illustrations Pinterest). C'est ce qui les rend forts, et c'est aussi ce qui les rendrait trompeurs s'ils étaient faux.
 
-À vérifier pour le hook 16 : le kit actuel ne contient pas de récupération d'images depuis Pinterest. Si l'outil final ne le fait pas, remplace par « et même trouver les illustrations » ; s'il le fait, n'utilise que des images libres de droits ou celles du client, pour la pub comme pour les clients.
+Pour le hook 16 : le kit sait chercher des images sur Pinterest (`scripts/images_web.cjs pinterest`), dans un environnement où Pinterest est accessible. Règles d'usage : `conseils-premium.md`, « Images et extraits d'illustration ».
 
 ## Hook 9 · Pub — « Tous ces styles, un seul téléphone »
 
@@ -448,7 +448,7 @@ Durée : environ 50 s. Méthodes : hook annonce (nouveauté + effort de l'équip
 
 Pourquoi ça marche : l'annonce et l'effort de l'équipe donnent de la valeur à l'outil ; la liste des styles, montrée en même temps qu'elle est dite, prouve l'étendue de ce qu'il fait ; « et le meilleur » puis « et même » relancent l'attention deux fois avant le CTA.
 
-À vérifier : le kit actuel ne récupère pas d'images depuis Pinterest. J'ai donc écrit « aller chercher les illustrations » sans citer Pinterest. Si l'outil final le fait vraiment, tu peux dire « y compris sur Pinterest », mais les images de Pinterest appartiennent à leurs auteurs : pour une pub ou un client, utilise des images libres de droits ou fournies par le client.
+Tu peux dire « y compris sur Pinterest » : le kit sait le faire (`scripts/images_web.cjs pinterest`), si Pinterest est accessible dans l'environnement. Les images appartiennent toujours à leurs auteurs : règles dans `conseils-premium.md`, « Images et extraits d'illustration ».
 
 CTA alternatifs : « Clique sur le bouton : branche Claude, et lance ta première vidéo. » • « Clique sur le bouton et découvre l'outil que j'aurais voulu avoir dès le début. »
 

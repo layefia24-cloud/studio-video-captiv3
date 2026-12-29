@@ -66,7 +66,7 @@ Pour la vérification automatique, écris aussi `script.txt` avec les balises `[
 ## 5. Honnêteté (non négociable, une pub peut être refusée sinon)
 - **Hooks à la 1re personne** (« J'utilise… », « toutes mes vidéos… ») : seulement si c'est vrai pour la personne dont c'est la voix.
 - **Aucun résultat garanti** (ventes, vues, revenus), aucun chiffre inventé ; un ordre de grandeur est signalé « À vérifier ».
-- **Fonctionnalités** : n'annonce que ce que l'outil fait vraiment (ex. ne pas promettre des images Pinterest si l'outil ne les récupère pas ; et les images trouvées en ligne appartiennent à leurs auteurs : pour une pub ou un client, images libres de droits ou fournies par le client).
+- **Fonctionnalités** : n'annonce que ce que l'outil fait vraiment (les images trouvées en ligne, Pinterest compris, appartiennent à leurs auteurs : règles dans `conseils-premium.md`, « Images et extraits d'illustration »).
 - **Histoires clients** (« le lendemain, il y avait la queue ») : seulement si c'est arrivé ; sinon une formulation prudente.
 - Pas de fausse urgence (« plus que 3 places ») ni de prix barré inventé.
 

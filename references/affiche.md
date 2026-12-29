@@ -25,7 +25,7 @@ F.ecrire('../proj/affiche.json')
 Trois lignes au plus, un seul mot géant. `legende=False` : la voix parle mais rien ne s'écrit. Pour toute scène : `y` (hauteur du titre, 0 à 1), `x`, `aligne='gauche'`, `large`, `gros`, `entree='vague'` (D17).
 
 ## Les objets : `O('nom', …)`
-396 illustrations réalistes (qualité photo, fond transparent) sont déjà dans le kit. **Jamais d'emoji ni d'autocollant** : ça fait amateur. Ne cherche rien sur Pinterest ou Google.
+396 illustrations réalistes (qualité photo, fond transparent) sont déjà dans le kit. **Jamais d'emoji ni d'autocollant** : ça fait amateur. Cherche d'abord ici. Pour une photo de décor qui manque : règles Pinterest dans `conseils-premium.md`.
 ```
 python3 scripts/objets.py restaurant livraison              # par métier, idée ou objet
 python3 scripts/objets.py beaute --planche work/choix.jpg   # tout voir en une image, puis la regarder
