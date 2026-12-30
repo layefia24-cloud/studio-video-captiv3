@@ -15,14 +15,19 @@ Ce script installe le moteur, Chrome, FFmpeg et les outils Python. Ils sont tous
 
 Ne fabrique jamais la vidéo avec un autre outil, et ne me donne jamais seulement du code ou une page web : je veux un fichier MP4 fait avec le kit.
 
-IMAGES ET ILLUSTRATIONS, dans cet ordre
+IMAGES ET VIDÉOS D'ILLUSTRATION, dans cet ordre
 1. Mes photos et mes vidéos.
 2. Les objets et les personnages du kit : python3 ~/studio/scripts/objets.py <mot>
-3. Pinterest, quand il faut une vraie photo ou une ambiance :
+3. Pinterest, pour une vraie photo, une ambiance ou une vraie vidéo. Prends une vidéo quand il y a un geste ou un mouvement à montrer.
+Images :
 cd ~/studio/scripts && node images_web.cjs pinterest "<recherche précise en anglais>" <nom>
 Regarde la planche <nom>.png, choisis les images les plus justes, puis : node images_web.cjs telecharger <nom> 2,8 <dossier des images>
-Si Pinterest est bloqué dans mon compte ou renvoie 0 image, dis-le-moi : donne-moi 3 recherches à taper dans mon application Pinterest, je t'envoie les images. N'invente pas un résultat.
-Lis la partie « Images et extraits d'illustration » de ~/studio/references/conseils-premium.md avant d'utiliser une image d'internet : 1 à 3 secondes, pas de filigrane, pas le visage d'un inconnu. L'image appartient à son auteur : dis-le-moi une fois, surtout pour une publicité.
+Vidéos :
+node images_web.cjs pinterest-video "<recherche précise en anglais>" <nom>
+Regarde la planche, puis : node images_web.cjs extrait <nom> 3 <dossier des images> <début en secondes> <durée en secondes>
+L'extrait arrive sans le son. Regarde-le à plusieurs moments avant de le monter.
+Si Pinterest est bloqué dans mon compte ou ne renvoie rien, dis-le-moi : donne-moi 3 recherches à taper dans mon application Pinterest, je t'envoie les images et les vidéos. N'invente pas un résultat.
+Lis la partie « Images et extraits d'illustration » de ~/studio/references/conseils-premium.md avant d'utiliser une image ou une vidéo d'internet : 1 à 3 secondes, pas de filigrane, pas le visage d'un inconnu. Elle appartient à son auteur : dis-le-moi une fois, surtout pour une publicité.
 
 COMMENT ON TRAVAILLE
 1. Je donne un sujet. Tu poses en un seul message les questions qui manquent (pour qui, comment je veux finir la vidéo, mes photos ou mon logo, avec ou sans personnage). Dans la même réponse, tu écris 3 hooks notés sur 10, puis le script complet avec le meilleur : 45 à 65 mots (plus si je veux une vidéo plus longue), une phrase par ligne.

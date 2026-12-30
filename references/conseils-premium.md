@@ -116,7 +116,10 @@ Une vidéo captivante montre ce que la voix dit. Dans une vidéo face caméra, l
 ```
 node scripts/images_web.cjs pinterest "african boutique owner aesthetic" boutique   # une planche numérotée, à regarder
 node scripts/images_web.cjs telecharger boutique 2,8 proj/i                         # les images choisies
+node scripts/images_web.cjs pinterest-video "sewing workshop hands" atelier          # des vidéos : numéro et durée sur chaque vignette
+node scripts/images_web.cjs extrait atelier 3 proj/i 4 3                            # la n° 3 : 3 s à partir de la 4e seconde, sans le son
 ```
+**Image ou vidéo ?** Une vidéo quand il y a un geste (coudre, verser, emballer, marcher) ; une image quand un objet ou un lieu suffit. Regarde plusieurs moments de l'extrait avant de le monter : la vignette ne montre que le début.
 Une recherche précise en anglais, avec le lieu et l'ambiance (« african », « warm light », « aesthetic »), donne de bien meilleures images.
 
 **Les règles**
@@ -127,4 +130,4 @@ Une recherche précise en anglais, avec le lieu et l'ambiance (« african », «
 - **Regarde les détails** en grand avant de monter : textes, marques, billets, alcool, symboles.
 - **Largeur d'au moins 700 pixels**, en vertical si possible.
 
-**À dire à la personne, une fois** : une image vue sur Pinterest appartient toujours à son auteur, même pour 3 secondes. Une durée courte réduit le risque, elle ne donne pas un droit. Pour une publicité payante ou la vidéo d'un client, le plus sûr reste une image libre, achetée, créée par IA ou fournie par le client. La décision lui revient. Garde les liens dans `sources.txt`, et retire une image si son auteur le demande.
+**À dire à la personne, une fois** : une image ou une vidéo vue sur Pinterest appartient toujours à son auteur, même pour 3 secondes. Une durée courte réduit le risque, elle ne donne pas un droit. Pour une publicité payante ou la vidéo d'un client, le plus sûr reste une image libre, achetée, créée par IA ou fournie par le client. La décision lui revient. Garde les liens dans `sources.txt`, et retire une image si son auteur le demande.
