@@ -25,7 +25,7 @@ FORMATS = {'16:9': (1920, 1080), '9:16': (1080, 1920), '4:5': (1080, 1350), '1:1
 BESOIN = dict(parcours='items', carrousel='items', schema='image items', cles='items', anneau='images', colonnes='items', seuil='items', jetons='items', reseau='coeur', fenetre='items', recu='items total', prix='prix',
               phases='items', courbe='points', parts='items', cible='image', cinema='image', citation='qui', mur='images', collage='sujet mot', eclats='items', compte='n',
               isole='items', tableau='colonnes', aspire='images', flotte='images', frise='items', demande='texte', palette='image points', avantapres='avant', messages='messages', calendrier='jours', corrige='texte', compare='items', pistes='items',
-              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs', offre='image prix', tourne='sujet')
+              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs', offre='prix', tourne='sujet')
 LIM = dict(parcours=(2, 7), cles=(2, 6), colonnes=(2, 5), seuil=(2, 4), jetons=(2, 4), phases=(2, 4), schema=(1, 4), fenetre=(2, 8), recu=(2, 8), parts=(2, 3), carrousel=(2, 8), isole=(4, 12), frise=(2, 7), compare=(2, 2), pistes=(2, 5), podium=(3, 3), plan=(2, 6), equation=(2, 3), rampe=(2, 6), liste=(2, 7), dossier=(2, 6))
 MEDIAS = ('page', 'texte', 'video', 'graphe')
 

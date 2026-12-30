@@ -73,7 +73,7 @@ K.classement=(sc,p,th)=>{const l=haut(sc,p,th),[a,b]=zone(sc),R=sc.rangs,n=R.len
 
 /* K89 offre : la fin d'une pub. Le produit, le prix barré puis le vrai, la garantie, le bouton et la flèche */
 K.offre=(sc,p,th)=>{const l=T(sc,p,th,{y:.075}),t0=sc.t,tb=sc.barreT??t0+.7,tp=sc.prixT??tb+.35,tg=sc.garantieT??tp+.9,bt=sc.boutonT??tg+1,w=V?900:760,x=V?W/2-w/2:W*.52,
- im=obj(p,{n:sc.image,x:V?.5:.26,y:V?.235:.5,s:V?600:680,t:t0+.02,ombre:0},th,t0),h=sc.note?340:300,y=V?H*.405:H*.2,c=carte(p,x,y,w,h,{r:34,ombre:.13}),
+ im=sc.photo?(()=>{const [L0,T0,w0,h0]=V?[W/2-w/2,H*.035,w,H*.35]:[W*.06,H*.14,W*.4,H*.72],g=E(p,`left:${L0}px;top:${T0}px;width:${w0}px;height:${h0}px;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.28)`),m=E(g,`inset:0;background:url('${chem(sc.photo)}') ${sc.cadre||'50% 40%'}/cover`);return t=>{ap(g,t,t0+.02,{y:60,s:.94});m.style.transform=`scale(${1.02+(t-t0)*.018})`}})():obj(p,{n:sc.image,x:V?.5:.26,y:V?.235:.5,s:V?600:680,t:t0+.02,ombre:0},th,t0),h=sc.note?340:300,y=V?H*.405:H*.2,c=carte(p,x,y,w,h,{r:34,ombre:.13}),
  an=sc.ancien?E(c.b,`left:0;right:0;top:34px;text-align:center;font-weight:600;font-size:52px;color:#a2a2a8;letter-spacing:-.03em`,`<span style="position:relative">${esc(sc.ancien)}<i style="position:absolute;left:-4%;width:108%;top:52%;height:6px;border-radius:4px;background:${P.acc};transform-origin:0 50%"></i></span>`):null,
  pr=E(c.b,`left:0;right:0;top:${sc.ancien?98:64}px;text-align:center;font-weight:700;line-height:1.15;letter-spacing:-.045em;white-space:nowrap;font-size:${Math.min(138,(w-90)/large(sc.prix,1,700,'Out',-.045))}px`,esc(sc.prix)),
  no=sc.note?E(c.b,`left:0;right:0;bottom:30px;text-align:center;font-weight:400;font-size:33px;color:#77777d`,esc(sc.note)):null,

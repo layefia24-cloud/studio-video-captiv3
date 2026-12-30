@@ -92,7 +92,7 @@ Réglages communs : `x`, `y` (0 à 1), `aligne` (`centre`, `gauche`, `droite`, `
 | K61 | `document` | On lit la page : la ligne en cours est nette, les autres s’effacent | `texte=['ligne', dict(s='titre', g=1)]`, `nom` |
 | K62 | `roue` | Le début de la phrase reste, le dernier mot tourne | phrase courte + `mots=['parfum', 'tissu']` (l’avant-dernier défile, le dernier reste) |
 | K63 | `classement` | Des rangées, chaque image vole vers la sienne | `rangs=[dict(s='À garder', items=[images])]` (2 à 4 rangées de 6 au plus) |
-| K89 | `offre` | La fin d’une pub : produit, prix barré puis vrai prix, garantie, bouton, flèche | `image`, `prix`, `ancien`, `reduc`, `note`, `garantie`, `garantie2`, `bouton`, `fleche=0` (voir `pub-offre.md`) |
+| K89 | `offre` | La fin d’une pub : produit, prix barré puis vrai prix, garantie, bouton, flèche | `image` ou `photo`, `prix`, `ancien`, `reduc`, `note`, `garantie`, `garantie2`, `bouton`, `fleche=0` (voir `pub-offre.md`) |
 | K90 | `numero` | Un chiffre géant plein écran | `n=1` |
 | K91 | `tourne` | Le produit tourne sous un projecteur, un reflet le traverse (fond `nuages`) | `sujet='i/produit.png'` ou `dict(n, s, x, y)` ; tour complet avec `tour=1` pour `montre`, `trophee`, `colis`, `telephone` (`vitesse`, `depart`) ; `refletT` |
 
