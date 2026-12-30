@@ -17,6 +17,7 @@ ap.add_argument('--cible', default='reseaux', choices=CIBLES); ap.add_argument('
 ap.add_argument('--lang', default='fr', help='langue de la voix (fr, en… ; wo = wolof : contrôle voix/script sauté)')
 ap.add_argument('--fige', type=float, default=4.0, help='durée max sans aucun mouvement (s)')
 ap.add_argument('--rythme', default='addictif', choices=['addictif', 'dynamique', 'calme', 'non'], help='rythme visé : un changement visible toutes les ≤ 1,2 s (addictif), 1,8 s (dynamique), 3 s (calme)')
+ap.add_argument('--sans-voix', action='store_true', help='vidéo sans voix : les bruitages doivent rester discrets')
 a = ap.parse_args()
 res = []
 def ok(c, txt): res.append(c); print(('✓ ' if c else '✗ ') + txt)
@@ -61,12 +62,13 @@ if a.rythme != 'non':
 if not has_a: ok(False, "aucune piste son")
 else:
     I, TP = CIBLES[a.cible]; m = mesure(a.video)
-    ok(abs(m['input_i'] - I) <= 1.5, f"volume {m['input_i']:.1f} LUFS (cible {I:g}, tolérance 1,5)")
+    if a.sans_voix: ok(m['input_tp'] <= -4, f"bruitages seuls, discrets (pointe {m['input_tp']:.1f} dBTP, -4 au plus)")
+    else: ok(abs(m['input_i'] - I) <= 1.5, f"volume {m['input_i']:.1f} LUFS (cible {I:g}, tolérance 1,5)")
     ok(m['input_tp'] <= TP + 0.3, f"crête {m['input_tp']:.1f} dBTP (max {TP:g})")
     r3 = subprocess.run([FF, '-hide_banner', '-nostats', '-i', a.video, '-vn', '-af', 'silencedetect=n=-45dB:d=1.6', '-f', 'null', '-'], capture_output=True, text=True).stderr
     sil = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r3)]
     sil = [s for s in sil if 0.5 < s < dur - 3.6]  # la fin (mot + récompense) dure 3 s ou plus
-    ok(not sil, "aucun silence de plus de 1,6 s" + ('' if not sil else ' : à ' + ', '.join(f'{s:.1f} s' for s in sil)))
+    a.sans_voix or ok(not sil, "aucun silence de plus de 1,6 s" + ('' if not sil else ' : à ' + ', '.join(f'{s:.1f} s' for s in sil)))
 
 if a.script and has_a and a.lang in ('wo', 'wof'):
     print('· voix en wolof : contrôle voix/script sauté (Whisper ne connaît pas le wolof), écoute la voix en entier')

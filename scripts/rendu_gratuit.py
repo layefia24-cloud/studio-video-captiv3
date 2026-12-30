@@ -52,18 +52,12 @@ if os.path.exists(f'{d}/{n}/voix_finale.wav'):
     run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'voix_{n}.wav', '-af', f'apad=whole_dur={D}', f'voix_{n}_p.wav'])
 else:                          # pas de voix : bruitages seuls
     run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', D, f'voix_{n}_p.wav'])
-run([PY, f'{K}/sfx.py', f'voix_{n}_p.wav', f'{n}_sfx.json', '--out', f'son_{n}.wav'])
-if not os.path.exists(f'{d}/{n}/voix_finale.wav'):      # bruitages seuls : remontés au volume normal, les pointes retenues
-    lu = lambda f: float(subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
-    g = max(0, min(24, -11.8 - lu(f'son_{n}.wav')))
-    for _ in range(9):         # les pointes retenues font perdre un peu de volume : on corrige
-        run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'son_{n}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.74:level=false:attack=2:release=60,aresample=48000', f'son_{n}_f.wav'])
-        g = min(44, g + 1.3 * max(0, -14 - lu(f'son_{n}_f.wav')))
-    os.replace(f'son_{n}_f.wav', f'son_{n}.wav')
+MUET = not os.path.exists(f'{d}/{n}/voix_finale.wav')     # sans voix, les bruitages restent discrets : on ne les remonte pas au volume d'une voix
+run([PY, f'{K}/sfx.py', f'voix_{n}_p.wav', f'{n}_sfx.json', '--out', f'son_{n}.wav', *(['--niveau', '-17'] if MUET else [])])
 open(f'{M}/liste.txt', 'w').write(''.join(f"file '{p[0]:03}.mp4'\n" for p in parts))
 run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-i', f'{M}/liste.txt', '-i', f'son_{n}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
      '-af', 'apad', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', D, '-movflags', '+faststart', f'{n}.mp4'])
-q = subprocess.run([PY, f'{K}/qa.py', f'{n}.mp4', *(['--format', FMT] if FMT else []), '--rythme', 'dynamique', *(['--cible', 'youtube'] if LONG else [])], capture_output=True, text=True)
+q = subprocess.run([PY, f'{K}/qa.py', f'{n}.mp4', *(['--format', FMT] if FMT else []), '--rythme', 'dynamique', *(['--sans-voix'] if MUET else []), *(['--cible', 'youtube'] if LONG else [])], capture_output=True, text=True)
 print('\n'.join(l for l in q.stdout.splitlines() if '✗' in l or '/12' in l) or 'qa.py : ' + q.stderr[-300:])
 from PIL import Image
 w, h, c, r = (320, 180, 5, 5) if LONG else (180, round(180 * H / L), 8, 3)      # planches : taille d'une image, colonnes, lignes

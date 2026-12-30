@@ -14,6 +14,8 @@ Trois sources, toutes utilisables dans une vidéo commerciale. Dans cet ordre :
 [[1.2, "pop"], [2.4, "ui:minimal/success"], [3.8, "caisse.wav", -4]]
 ```
 `python3 <studio>/scripts/sfx.py voix.wav bruitages.json --out son.wav`. Un fichier se cherche à côté du `.json`.
+`pop`, `clic`, `whoosh`, `ding` et `choc` sont de vrais enregistrements adoucis (`scripts/sons_doux/`). `sfx.py` trie tout seul : un seul son à la fois, 0,7 s d'écart au moins, le plus important gagne. `tic` ne joue plus : répété, il fait un cliquetis pénible.
+**Vidéo sans voix** : les bruitages restent discrets (`--niveau -17`). Ne les remonte jamais au volume d'une voix : ils deviennent agressifs.
 `--pack minimal` remplace d'un coup clic, pop, whoosh, ding et tic par ceux d'un pack UI SFX.
 
 Packs discrets sous une voix : `minimal`, `soft`, `mechanical`, `organic`, `studio`. Plus mélodiques, à éviter si on ne veut aucune musique : `arcade`, `dreamy`, `glass`, `zen`.
