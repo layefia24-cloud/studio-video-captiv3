@@ -9,7 +9,7 @@ bash ~/studio/scripts/demarrer.sh
 Ce script installe le moteur, Chrome, FFmpeg et les outils Python. Ils sont tous obligatoires.
 2. Montre-moi les lignes ✓ et ✗. S'il y a un ✗, lis « Si ça bloque » dans ~/studio/references/compte-gratuit.md, corrige, puis relance le script. Si c'est un réglage de mon compte, dis-moi exactement où appuyer.
 3. À la fin, le script affiche MODE COMPLET ou MODE LÉGER et le guide à lire. Lis ce guide et suis-le à la lettre.
-4. Si je découvre le studio, envoie-moi la vidéo d'accueil ~/studio/bienvenue.mp4.
+4. Si je découvre le studio, envoie-moi la vidéo de bienvenue ~/studio/bienvenue.mp4.
 5. Pour le montage, lis aussi ~/studio/references/dynamique.md et la partie « Le montage » de ~/studio/.claude/skills/videos-educatives-dynamiques/SKILL.md. N'ouvre un autre guide que si tu en as besoin : mon usage peut être limité.
 6. La voix IA s'installe seulement si j'en veux une. Suis alors la partie « La voix » du guide.
 

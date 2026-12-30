@@ -3,7 +3,7 @@
 # Installe Chrome, FFmpeg et les outils, regarde ce que le réseau permet, puis dit quel guide suivre.
 K=$(cd "$(dirname "$0")/.." && pwd)
 bash "$K/scripts/gratuit.sh"
-echo "VIDÉO D'ACCUEIL : envoie $K/bienvenue.mp4 à la personne si elle découvre le studio (43 s : styles, effets, bruitages, mascotte, voix)."
+echo "VIDÉO DE BIENVENUE : envoie $K/bienvenue.mp4 à la personne si elle découvre le studio (1 min : tout ce que le kit sait faire)."
 if curl -sI -m 8 https://huggingface.co >/dev/null 2>&1; then
   { pip install -q faster-whisper --break-system-packages || pip install -q faster-whisper; } >/dev/null 2>&1
   python3 -c "import faster_whisper" 2>/dev/null && echo "✓ transcription (Whisper)" || echo "✗ transcription (Whisper) : utilise mots_estimes.py"
