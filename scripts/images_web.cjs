@@ -4,10 +4,18 @@
 //   node images_web.cjs page <url> <sortie.png> [largeur] [hauteur]       capture téléphone, thème sombre
 //   node images_web.cjs section <url> "<titre de section>" <sortie.png> [hauteur] [largeur]   ex. « Install » d'un README GitHub
 // Passe par le proxy https_proxy s'il existe (environnement cloud). Choisis des images sans visage de tiers.
-const {chromium} = require('playwright');
 const fs = require('fs');
+let pw; for (const m of process.env.SANS_PLAYWRIGHT ? ['playwright-core'] : ['playwright', 'playwright-core']) { try { pw = require(m); break } catch (e) {} }
+if (!pw) { require('child_process').execSync('npm i --silent --no-audit --no-fund --no-save playwright-core', {cwd: __dirname, stdio: 'ignore'}); pw = require('playwright-core') }   // compte claude.ai : playwright n'est pas là
+const {chromium} = pw;
 const px = process.env.https_proxy || process.env.HTTPS_PROXY;
-const launch = () => chromium.launch(px ? {proxy: {server: px}, args: ['--ignore-certificate-errors']} : {});
+const launch = async () => {
+  const o = px ? {proxy: {server: px}, args: ['--ignore-certificate-errors']} : {};
+  if (!process.env.SANS_PLAYWRIGHT) { try { return await chromium.launch(o) } catch (e) {} }
+  const c = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(f => f && fs.existsSync(f));   // sinon Chrome du système, puis celui installé par gratuit.sh
+  if (c && !process.env.SANS_PLAYWRIGHT) return chromium.launch({...o, executablePath: c});
+  const x = (await import('@sparticuz/chromium')).default; return chromium.launch({...o, executablePath: await x.executablePath(), args: [...x.args, ...(o.args || [])]});
+};
 const [mode, ...A] = process.argv.slice(2);
 (async () => {
   if (mode === 'pinterest') {
@@ -19,7 +27,7 @@ const [mode, ...A] = process.argv.slice(2);
     await p.setContent('<body style="margin:0;background:#fff;display:grid;grid-template-columns:repeat(8,170px);gap:4px">' + im.map((s, i) =>
       `<div style="position:relative;height:240px;overflow:hidden"><img src="${s}" style="width:170px;height:240px;object-fit:cover"><b style="position:absolute;left:4px;top:4px;background:#000;color:#fff;font:700 20px sans-serif;padding:2px 6px">${i}</b></div>`).join('') + '</body>');
     await p.waitForTimeout(3000); await p.setViewportSize({width: 1400, height: 740}); await p.screenshot({path: nom + '.png'}); await b.close();
-    console.log(`${im.length} images : regarde ${nom}.png puis « telecharger ${nom} 0,3 <dossier> »`);
+    console.log(!im.length ? '✗ 0 image : Pinterest est bloqué dans ce compte, ou la recherche ne donne rien. Demande les images à la personne.' : `${im.length} images : regarde ${nom}.png puis « telecharger ${nom} 0,3 <dossier> »`);
   } else if (mode === 'telecharger') {
     const [nom, ix, dir] = A; const L = JSON.parse(fs.readFileSync(nom + '.json')); fs.mkdirSync(dir, {recursive: true});
     const b = await launch(); const ctx = await b.newContext();
