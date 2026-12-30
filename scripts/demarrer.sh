@@ -3,7 +3,6 @@
 # Installe Chrome, FFmpeg et les outils, regarde ce que le réseau permet, puis dit quel guide suivre.
 K=$(cd "$(dirname "$0")/.." && pwd)
 bash "$K/scripts/gratuit.sh"
-echo "VIDÉO DE BIENVENUE : envoie $K/bienvenue.mp4 à la personne si elle découvre le studio (1 min : tout ce que le kit sait faire)."
 if curl -sI -m 8 https://huggingface.co >/dev/null 2>&1; then
   { pip install -q faster-whisper --break-system-packages || pip install -q faster-whisper; } >/dev/null 2>&1
   python3 -c "import faster_whisper" 2>/dev/null && echo "✓ transcription (Whisper)" || echo "✗ transcription (Whisper) : utilise mots_estimes.py"
@@ -12,3 +11,6 @@ if curl -sI -m 8 https://huggingface.co >/dev/null 2>&1; then
 else
   echo "MODE LÉGER : lis $K/references/compte-gratuit.md. Voix : celle de la personne, clonée, prête ou de Google (partie « La voix » du guide)."
 fi
+# la vidéo de bienvenue, prête à être envoyée (dossier de téléchargement de claude.ai s'il existe)
+V="$K/bienvenue.mp4"; O=/mnt/user-data/outputs; [ -d "$O" ] && cp "$V" "$O/" 2>/dev/null && V="$O/bienvenue.mp4"
+echo "OBLIGATOIRE, dès que l'installation est vérifiée : dis à la personne que tout est installé, et dans la même réponse envoie-lui la vidéo de bienvenue, le fichier $V (1 min : tout ce que le kit sait faire). Sans attendre qu'elle la demande."

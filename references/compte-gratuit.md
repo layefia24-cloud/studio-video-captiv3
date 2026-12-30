@@ -12,6 +12,8 @@ L'usage est limité par période de quelques heures : **une vidéo par conversat
 longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la partie « Le montage » de
 `.claude/skills/videos-educatives-dynamiques/SKILL.md`. Le reste (`codes.md`, `lookbook.md`…) seulement si on te le demande.
 
+**Après l'installation, obligatoire** : quand la personne demande d'installer le kit ou le découvre, dis-lui que tout est installé et envoie `bienvenue.mp4` dans la même réponse, sans attendre qu'elle la demande.
+
 ## Le déroulé (3 messages de la personne, pas plus)
 1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (pour qui, quelle fin elle veut,
    photos ou logo). Envoie dans la même réponse 3 hooks notés sur 10 et le script complet avec le meilleur : 45 à 65 mots,
