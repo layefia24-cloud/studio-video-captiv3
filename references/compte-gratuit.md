@@ -14,7 +14,7 @@ longues lectures. Ne lis que ce fichier, `catalogue-styles.md` et le guide du st
 
 **Après l'installation, obligatoire** : quand la personne demande d'installer le kit ou le découvre, dis-lui que tout est installé et envoie `bienvenue.mp4` dans la même réponse, sans attendre qu'elle la demande.
 
-**Les styles par leur nom** (Pub, Affiche, Nuit, Magazine, Bonhomme, Cinéma, Silence, Rythme, Douceur, Prestige, Papier, Mascotte, Objets, Décor, Maison 3D) : lis `catalogue-styles.md`. « Montre-moi les styles » : envoie les images `catalogue-styles-1.jpg` et `-2.jpg`. **La personne choisit librement**, n'impose rien selon son métier ; tu conseilles seulement si elle dit « aide-moi à choisir ».
+**Les styles par leur nom** (Pub Offre, Pub Preuve, Pub Studio, Pub Histoire, Affiche, Nuit, Magazine, Bonhomme, Cinéma, Silence, Rythme, Douceur, Prestige, Papier, Mascotte, Objets, Décor, Maison 3D) : lis `catalogue-styles.md`. « Montre-moi les styles » : envoie les images `catalogue-styles-1.jpg` et `-2.jpg`. **La personne choisit librement**, n'impose rien selon son métier ; tu conseilles seulement si elle dit « aide-moi à choisir ».
 
 ## Le déroulé (3 messages de la personne, pas plus)
 1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (quel style, avec les deux images du catalogue ; pour qui, quelle fin elle veut,

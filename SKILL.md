@@ -35,7 +35,7 @@ Ce skill contient tout le studio : le moteur de rendu (`scripts/`), le look book
 Pour un freelance, le plan et le guide servent à faire valider le client avant la fabrication.
 
 ## 2. Les styles et les codes du look book
-**Les styles par leur nom** (Pub, Affiche, Nuit, Magazine, Bonhomme, Cinéma, Silence, Rythme, Douceur, Prestige, Papier, Mascotte, Objets, Décor, Maison 3D) : lis `references/catalogue-styles.md`. « Montre-moi les styles » : envoie les images `references/catalogue-styles-1.jpg` et `-2.jpg`. **La personne choisit librement**, n'impose rien selon son métier ; tu conseilles seulement si elle dit « aide-moi à choisir ».
+**Les styles par leur nom** (Pub Offre, Pub Preuve, Pub Studio, Pub Histoire, Affiche, Nuit, Magazine, Bonhomme, Cinéma, Silence, Rythme, Douceur, Prestige, Papier, Mascotte, Objets, Décor, Maison 3D) : lis `references/catalogue-styles.md`. « Montre-moi les styles » : envoie les images `references/catalogue-styles-1.jpg` et `-2.jpg`. **La personne choisit librement**, n'impose rien selon son métier ; tu conseilles seulement si elle dit « aide-moi à choisir ».
 
 Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des looks la scène du moteur, ou le remplacement à proposer (↪) quand le moteur ne sait pas le faire : demande l'accord avant de fabriquer un remplacement.
 
@@ -43,7 +43,7 @@ Lis `references/codes.md` dès qu'un code apparaît. Il donne pour chacun des lo
 
 **Famille D « Affiche vivante »** (D1 à D73) : pour un conseil, une marque, une offre ou une histoire racontée avec des objets détourés, de grands titres et une caméra qui voyage sur une feuille. 396 illustrations prêtes (voir plus bas). Lis `references/affiche.md`, puis pars de `references/exemple-affiche.py` (papier) `references/exemple-affiche-nuit.py` (sombre et couleurs), `references/exemple-affiche-magazine.py` (élégant, ombre de fenêtre), `references/exemple-affiche-bonhomme.py` (bonhomme, plans, tableaux) ou `references/exemple-affiche-personnages.py` (une histoire jouée par les personnages).
 
-**Famille K « Studio premium »** (K1 à K90 : 55 scènes, 10 fonds, 15 passages, 12 effets) : le style le plus sobre et le plus classe, pour une **vidéo longue 16:9** (YouTube, formation, expert) ou une **courte 9:16**, avec ou sans personne filmée. Une seule couleur déclinée, textes fins avec un mot fort, chapitres, colonnes de verre, reçu, schémas, photo cinéma. Lis `references/studio.md`, puis pars de `references/exemple-studio-long.py` ou `references/exemple-studio-court.py` (nouvelles scènes : `exemple-studio-long2.py`, `exemple-studio-court2.py`).
+**Famille K « Studio premium »** (K1 à K91 : 56 scènes, 10 fonds, 15 passages, 12 effets) : le style le plus sobre et le plus classe, pour une **vidéo longue 16:9** (YouTube, formation, expert) ou une **courte 9:16**, avec ou sans personne filmée. Une seule couleur déclinée, textes fins avec un mot fort, chapitres, colonnes de verre, reçu, schémas, photo cinéma. Lis `references/studio.md`, puis pars de `references/exemple-studio-long.py` ou `references/exemple-studio-court.py` (nouvelles scènes : `exemple-studio-long2.py`, `exemple-studio-court2.py`).
 
 **Avant tout montage, dans n'importe quel style**, applique `references/conseils-premium.md` : quoi montrer selon la phrase, couleurs, textes, placement, rythme, bruitages, relecture.
 

@@ -465,3 +465,4 @@ Fond calme, une seule couleur déclinée, textes fins avec un mot fort. Se monte
 | K88 | Effet : Scène `visage` : des photos flottent autour de la personne | `autour=[images]` | ✅ |
 | K89 | Fin de pub : produit, prix barré, vrai prix, garantie, bouton et flèche | `offre` | ✅ |
 | K90 | Un chiffre géant plein écran | `numero` | ✅ |
+| K91 | Le produit tourne sous un projecteur | `tourne` | ✅ |

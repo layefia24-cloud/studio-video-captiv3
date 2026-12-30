@@ -15,7 +15,7 @@ import colorsys, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from affiche_lib import Affiche, O, OBJETS
 CHOSES = ('titre chapitre parcours carrousel schema cles anneau colonnes seuil jetons reseau fenetre recu prix phases courbe parts cible cinema citation visage mur collage eclats compte '
-          'arcs isole tableau aspire flotte frise demande palette avantapres messages ecran calendrier corrige compare pistes podium plan ondes equation telephone decompte rampe decoupe liste dossier document roue classement offre numero').split()
+          'arcs isole tableau aspire flotte frise demande palette avantapres messages ecran calendrier corrige compare pistes podium plan ondes equation telephone decompte rampe decoupe liste dossier document roue classement offre numero tourne').split()
 FONDS = 'rideau nuages charbon creme blanc plein nuit brume sable encre'.split()
 PASSAGES = 'zoom lumiere glisse plonge coupe rayons cercle voile paupiere store cote degrade pousse monte ouvre reduit'.split()
 AVANCE = dict(coupe=0, zoom=.08, lumiere=.05, glisse=.3, plonge=.3, rayons=0, cercle=0, voile=0, paupiere=0, store=.2, cote=.2, degrade=.2, pousse=.25, monte=.25, ouvre=.3, reduit=.25)
@@ -25,7 +25,7 @@ FORMATS = {'16:9': (1920, 1080), '9:16': (1080, 1920), '4:5': (1080, 1350), '1:1
 BESOIN = dict(parcours='items', carrousel='items', schema='image items', cles='items', anneau='images', colonnes='items', seuil='items', jetons='items', reseau='coeur', fenetre='items', recu='items total', prix='prix',
               phases='items', courbe='points', parts='items', cible='image', cinema='image', citation='qui', mur='images', collage='sujet mot', eclats='items', compte='n',
               isole='items', tableau='colonnes', aspire='images', flotte='images', frise='items', demande='texte', palette='image points', avantapres='avant', messages='messages', calendrier='jours', corrige='texte', compare='items', pistes='items',
-              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs', offre='image prix')
+              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs', offre='image prix', tourne='sujet')
 LIM = dict(parcours=(2, 7), cles=(2, 6), colonnes=(2, 5), seuil=(2, 4), jetons=(2, 4), phases=(2, 4), schema=(1, 4), fenetre=(2, 8), recu=(2, 8), parts=(2, 3), carrousel=(2, 8), isole=(4, 12), frise=(2, 7), compare=(2, 2), pistes=(2, 5), podium=(3, 3), plan=(2, 6), equation=(2, 3), rampe=(2, 6), liste=(2, 7), dossier=(2, 6))
 MEDIAS = ('page', 'texte', 'video', 'graphe')
 
@@ -159,6 +159,7 @@ def sons(S):
         elif k == 'schema': a(t + .1, 'whoosh', -7); it(s, .7, .55, 'clic', -4)
         elif k == 'cles': it(s, .2, .28, 'pop', -3)
         elif k == 'anneau': a(t + .1, 'whoosh', -4); [a(t + .8 + q * .35, 'tic', -8) for q in range(int((e - t - .8) / .35))]
+        elif k == 'tourne': a(t + .05, 'whoosh', -3); a(s.get('refletT', t + .9) + .1, 'whoosh', -8)
         elif k == 'numero': a(t + .05, 'ui:mechanical/press', 2)
         elif k == 'offre': b = s.get('barreT', t + .7); q = s.get('prixT', b + .35); g = s.get('garantieT', q + .9); z = s.get('boutonT', g + 1); a(t + .1, 'pop', -4); s.get('ancien') and a(b, 'whoosh', -7); a(q, 'ding', -3); s.get('garantie') and a(g, 'pop', -5); s.get('bouton') and (a(z, 'pop', -2), a(z + .4, 'whoosh', -7))
         elif k == 'colonnes': it(s, .3, .45, 'whoosh', -6); it(s, .75, .45, 'pop', -4)

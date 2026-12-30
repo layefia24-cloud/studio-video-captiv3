@@ -1,4 +1,4 @@
-# Famille K « Studio premium » (codes K1 à K90) : longues 16:9 et courtes 9:16
+# Famille K « Studio premium » (codes K1 à K91) : longues 16:9 et courtes 9:16
 
 Le style le plus sobre et le plus classe du kit : fond calme, **une seule couleur** déclinée en quatre, textes fins avec un mot fort, tout se révèle du flou au net. Pour une vidéo YouTube, une formation, une vidéo d'expert, une offre haut de gamme, avec ou sans personne filmée.
 
@@ -94,6 +94,7 @@ Réglages communs : `x`, `y` (0 à 1), `aligne` (`centre`, `gauche`, `droite`, `
 | K63 | `classement` | Des rangées, chaque image vole vers la sienne | `rangs=[dict(s='À garder', items=[images])]` (2 à 4 rangées de 6 au plus) |
 | K89 | `offre` | La fin d’une pub : produit, prix barré puis vrai prix, garantie, bouton, flèche | `image`, `prix`, `ancien`, `reduc`, `note`, `garantie`, `garantie2`, `bouton`, `fleche=0` (voir `pub-offre.md`) |
 | K90 | `numero` | Un chiffre géant plein écran | `n=1` |
+| K91 | `tourne` | Le produit tourne sous un projecteur, un reflet le traverse (fond `nuages`) | `sujet='i/produit.png'` ou `dict(n, s, x, y)` ; tour complet avec `tour=1` pour `montre`, `trophee`, `colis`, `telephone` (`vitesse`, `depart`) ; `refletT` |
 
 **La vidéo de la personne** (`visage`) : mets-la dans `proj/`. Si c'est elle qui parle, son image reste calée sur sa voix toute seule (sa voix = `voix_finale.wav`, même début que la vidéo). `debut=12.5` montre un autre passage.
 **Chiffres, avis, citations** : seulement les vrais de la personne. Sinon, écris « exemple » à l'écran.

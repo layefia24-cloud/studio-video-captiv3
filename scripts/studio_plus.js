@@ -73,7 +73,7 @@ K.classement=(sc,p,th)=>{const l=haut(sc,p,th),[a,b]=zone(sc),R=sc.rangs,n=R.len
 
 /* K89 offre : la fin d'une pub. Le produit, le prix barré puis le vrai, la garantie, le bouton et la flèche */
 K.offre=(sc,p,th)=>{const l=T(sc,p,th,{y:.075}),t0=sc.t,tb=sc.barreT??t0+.7,tp=sc.prixT??tb+.35,tg=sc.garantieT??tp+.9,bt=sc.boutonT??tg+1,w=V?900:760,x=V?W/2-w/2:W*.52,
- im=obj(p,{n:sc.image,x:V?.5:.26,y:V?.235:.5,s:V?600:760,t:t0+.02,ombre:0},th,t0),h=sc.note?340:300,y=V?H*.405:H*.2,c=carte(p,x,y,w,h,{r:34,ombre:.13}),
+ im=obj(p,{n:sc.image,x:V?.5:.26,y:V?.235:.5,s:V?600:680,t:t0+.02,ombre:0},th,t0),h=sc.note?340:300,y=V?H*.405:H*.2,c=carte(p,x,y,w,h,{r:34,ombre:.13}),
  an=sc.ancien?E(c.b,`left:0;right:0;top:34px;text-align:center;font-weight:600;font-size:52px;color:#a2a2a8;letter-spacing:-.03em`,`<span style="position:relative">${esc(sc.ancien)}<i style="position:absolute;left:-4%;width:108%;top:52%;height:6px;border-radius:4px;background:${P.acc};transform-origin:0 50%"></i></span>`):null,
  pr=E(c.b,`left:0;right:0;top:${sc.ancien?98:64}px;text-align:center;font-weight:700;line-height:1.15;letter-spacing:-.045em;white-space:nowrap;font-size:${Math.min(138,(w-90)/large(sc.prix,1,700,'Out',-.045))}px`,esc(sc.prix)),
  no=sc.note?E(c.b,`left:0;right:0;bottom:30px;text-align:center;font-weight:400;font-size:33px;color:#77777d`,esc(sc.note)):null,
@@ -87,3 +87,13 @@ K.offre=(sc,p,th)=>{const l=T(sc,p,th,{y:.075}),t0=sc.t,tb=sc.barreT??t0+.7,tp=s
  if(fl){const k=io(rp(t,bt+.35,bt+.95));fl.querySelector('#q').style.strokeDashoffset=1-k;fl.querySelector('#q').style.opacity=k>0?1:0;fl.querySelector('#z').style.opacity=rp(t,bt+.88,bt+1);fl.style.transform=t>bt+1?`translateX(${Math.sin((t-bt-1)*4.5)*9}px)`:'none'}}};
 /* K90 numero : un chiffre géant plein écran, puis ce qu'il annonce dessous */
 K.numero=(sc,p,th)=>{const fs=V?720:560,n=E(p,`left:0;right:0;top:${H*(V?.4:.4)-fs*.62}px;text-align:center;font-weight:700;font-size:${fs}px;line-height:1.24;letter-spacing:-.05em;color:${th.ink}`,esc(sc.n??1)),l=T(sc,p,th,{y:V?.64:.76,gros:1.15});return t=>{l(t);const e=eo5(rp(t,sc.t,sc.t+.5));n.style.opacity=e;n.style.filter=blur((1-e)*24);n.style.transform=`scale(${lerp(1.35,1,e)+rp(t,sc.t,sc.e)*.03})`}};
+/* K91 tourne : le produit sous un projecteur, il tourne (tour=1 : montre, trophee, colis, telephone) ou pivote doucement (toute image détourée), un reflet le traverse */
+K.tourne=(sc,p,th)=>{const o=typeof sc.sujet=='string'?{n:sc.sujet}:sc.sujet,tr=o.tour,[mw,mh]=tr?[480,480]:taille(o.n),s=o.s||(V?900:700),k=s/Math.max(mw,mh),w=mw*k,h=mh*k,cx=W*(o.x??.5),cy=H*(o.y??(V?.55:.58)),src=tr?`/__engine/objets/tour/${o.n}.webp`:chem(o.n),pl=tr?`${w*6}px ${h*4}px`:'100% 100%';
+ const co=E(p,`left:${cx-W*.75}px;top:${-H*.08}px;width:${W*1.5}px;height:${cy+h*.42+H*.08}px;background:linear-gradient(${al(P.vif,.34)},${al(P.vif,.05)});clip-path:polygon(46% 0,54% 0,${50+w/W*36}% 100%,${50-w/W*36}% 100%);filter:blur(18px)`),
+ so=E(p,`left:${cx-w*.75}px;top:${cy+h*.3}px;width:${w*1.5}px;height:${h*.26}px;border-radius:50%;background:radial-gradient(closest-side,${al(P.vif,.55)},${al(P.acc,.16)} 55%,transparent)`),
+ q=E(p,`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;perspective:1600px`),im=E(q,`inset:0;background:url("${src}") 0 0/${pl};filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))`),
+ re=E(im,`inset:0;-webkit-mask:url("${src}") 0 0/${pl};overflow:hidden`),br=E(re,`left:0;top:-20%;width:26%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)`),
+ D=Array.from({length:26},(_,i)=>{const z=3+rnd(i)*6;return E(p,`left:${cx+(rnd(i+7)-.5)*w*1.5}px;top:${cy+(rnd(i+19)-.6)*h*1.2}px;width:${z}px;height:${z}px;border-radius:50%;background:${mix(P.vif,'#ffffff',.4)};filter:blur(${i%4?.5:2.5}px)`)}),l=haut(sc,p,th),tb=sc.refletT??sc.t+.9;
+ return t=>{l(t);const e=eo(rp(t,sc.t,sc.t+.7)),u=t-sc.t;co.style.opacity=e;so.style.opacity=e;q.style.opacity=rp(t,sc.t+.05,sc.t+.35);q.style.transform=`translateY(${(1-e)*120+Math.sin(u*1.2)*8}px) scale(${lerp(.82,1,e)+u*.012})`;q.style.filter=blur((1-e)*16);
+ if(tr){const f=Math.floor((o.depart??18)+u*(o.vitesse||7))%24,x=`${-(f%6)*w}px ${-Math.floor(f/6)*h}px`;im.style.backgroundPosition=x;re.style.webkitMaskPosition=x}else im.style.transform=`rotateY(${Math.sin(u*1.5-1+(1-e)*-1.2)*30}deg)`;
+ br.style.transform=`translateX(${lerp(-1.4,5,io(rp(t,tb,tb+.9)))*100}%) skewX(-16deg)`;D.forEach((d,i)=>{d.style.transform=`translateY(${-((u*(16+rnd(i)*26))%180)}px)`;d.style.opacity=e*(.2+.7*Math.abs(Math.sin(u*1.3+i*2)))})}};
