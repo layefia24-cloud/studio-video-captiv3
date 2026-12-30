@@ -123,10 +123,11 @@ node scripts/images_web.cjs extrait atelier 3 proj/i 4 3                        
 Une recherche précise en anglais, avec le lieu et l'ambiance (« african », « warm light », « aesthetic »), donne de bien meilleures images.
 
 **Les règles**
-- **Court** : 1 à 3 secondes par illustration, 5 au plus. Jamais la vidéo entière de quelqu'un, jamais son montage recopié.
+- **Haut de gamme d'abord** : cherche avec « luxury », « cinematic », « commercial », « aesthetic », compare 2 ou 3 planches et garde les plus belles. Une vidéo de marque, logo visible, est permise si elle illustre bien la phrase : c'est la personne qui décide.
+- **Court** : le temps de la phrase, en général 1 à 5 secondes. Jamais la vidéo entière de quelqu'un, jamais son montage recopié.
 - **Au service de la phrase** : elle illustre ou prouve ce qui est dit. Sinon, on l'enlève.
-- **Jamais** une image avec un filigrane ou un logo de banque d'images (Adobe Stock, Shutterstock…), et on ne l'efface pas : on en prend une autre.
-- **Pas le visage d'un inconnu dans une pub** : il aurait l'air de recommander le produit. Mains, objets, lieux, silhouettes, personnes de dos.
+- **Filigrane de banque d'images** (Adobe Stock, Shutterstock…) : prends une autre image, ça gâche la vidéo, et on ne l'efface pas. Le logo d'une marque dans la scène, lui, ne gêne pas.
+- **Pas de fausse recommandation** : une marque ou une personne filmée ne doit pas avoir l'air de recommander le produit. Dans une pub, préfère les mains, les gestes, les lieux, les silhouettes.
 - **Regarde les détails** en grand avant de monter : textes, marques, billets, alcool, symboles.
 - **Largeur d'au moins 700 pixels**, en vertical si possible.
 

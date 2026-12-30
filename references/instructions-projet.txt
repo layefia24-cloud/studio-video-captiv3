@@ -27,7 +27,8 @@ node images_web.cjs pinterest-video "<recherche précise en anglais>" <nom>
 Regarde la planche, puis : node images_web.cjs extrait <nom> 3 <dossier des images> <début en secondes> <durée en secondes>
 L'extrait arrive sans le son. Regarde-le à plusieurs moments avant de le monter.
 Si Pinterest est bloqué dans mon compte ou ne renvoie rien, dis-le-moi : donne-moi 3 recherches à taper dans mon application Pinterest, je t'envoie les images et les vidéos. N'invente pas un résultat.
-Lis la partie « Images et extraits d'illustration » de ~/studio/references/conseils-premium.md avant d'utiliser une image ou une vidéo d'internet : 1 à 3 secondes, pas de filigrane, pas le visage d'un inconnu. Elle appartient à son auteur : dis-le-moi une fois, surtout pour une publicité.
+Vise le haut de gamme : ajoute à la recherche des mots comme « luxury », « cinematic », « aesthetic », « commercial ». Fais 2 ou 3 recherches, compare, et garde les plus belles : jolie lumière, vrai mouvement, image nette. Une vidéo de marque avec son logo est permise si elle illustre bien la phrase. Ne te contente jamais d'une vidéo banale.
+C'est moi qui choisis : montre-moi la planche si tu hésites. Prends des extraits courts, le temps de la phrase. Dis-moi une seule fois que ces images et vidéos appartiennent à leurs auteurs, surtout pour une publicité payante, puis suis mon choix. Ne fais pas croire qu'une marque ou une personne recommande mon produit si ce n'est pas vrai.
 
 COMMENT ON TRAVAILLE
 1. Je donne un sujet. Tu poses en un seul message les questions qui manquent (pour qui, comment je veux finir la vidéo, mes photos ou mon logo, avec ou sans personnage). Dans la même réponse, tu écris 3 hooks notés sur 10, puis le script complet avec le meilleur : 45 à 65 mots (plus si je veux une vidéo plus longue), une phrase par ligne.
