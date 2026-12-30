@@ -15,8 +15,8 @@ import colorsys, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from affiche_lib import Affiche, O, OBJETS
 CHOSES = ('titre chapitre parcours carrousel schema cles anneau colonnes seuil jetons reseau fenetre recu prix phases courbe parts cible cinema citation visage mur collage eclats compte '
-          'arcs isole tableau aspire flotte frise demande palette avantapres messages ecran calendrier corrige compare pistes podium plan ondes equation telephone decompte rampe decoupe liste dossier document roue classement').split()
-FONDS = 'rideau nuages charbon creme blanc plein nuit brume'.split()
+          'arcs isole tableau aspire flotte frise demande palette avantapres messages ecran calendrier corrige compare pistes podium plan ondes equation telephone decompte rampe decoupe liste dossier document roue classement offre numero').split()
+FONDS = 'rideau nuages charbon creme blanc plein nuit brume sable encre'.split()
 PASSAGES = 'zoom lumiere glisse plonge coupe rayons cercle voile paupiere store cote degrade pousse monte ouvre reduit'.split()
 AVANCE = dict(coupe=0, zoom=.08, lumiere=.05, glisse=.3, plonge=.3, rayons=0, cercle=0, voile=0, paupiere=0, store=.2, cote=.2, degrade=.2, pousse=.25, monte=.25, ouvre=.3, reduit=.25)
 CAMERAS = 'avance recule gauche droite monte descend fixe'.split()
@@ -25,7 +25,7 @@ FORMATS = {'16:9': (1920, 1080), '9:16': (1080, 1920), '4:5': (1080, 1350), '1:1
 BESOIN = dict(parcours='items', carrousel='items', schema='image items', cles='items', anneau='images', colonnes='items', seuil='items', jetons='items', reseau='coeur', fenetre='items', recu='items total', prix='prix',
               phases='items', courbe='points', parts='items', cible='image', cinema='image', citation='qui', mur='images', collage='sujet mot', eclats='items', compte='n',
               isole='items', tableau='colonnes', aspire='images', flotte='images', frise='items', demande='texte', palette='image points', avantapres='avant', messages='messages', calendrier='jours', corrige='texte', compare='items', pistes='items',
-              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs')
+              podium='items', plan='items', ondes='coeur', equation='items resultat', telephone='images', decompte='de', rampe='items', decoupe='sujet', liste='items', dossier='items', document='texte', roue='mots', classement='rangs', offre='image prix')
 LIM = dict(parcours=(2, 7), cles=(2, 6), colonnes=(2, 5), seuil=(2, 4), jetons=(2, 4), phases=(2, 4), schema=(1, 4), fenetre=(2, 8), recu=(2, 8), parts=(2, 3), carrousel=(2, 8), isole=(4, 12), frise=(2, 7), compare=(2, 2), pistes=(2, 5), podium=(3, 3), plan=(2, 6), equation=(2, 3), rampe=(2, 6), liste=(2, 7), dossier=(2, 6))
 MEDIAS = ('page', 'texte', 'video', 'graphe')
 
@@ -51,13 +51,13 @@ def couleur(photo, x, y):
     return '#%02x%02x%02x' % im.crop((int(max(0, x * w - r)), int(max(0, y * h - r)), int(min(w, x * w + r)), int(min(h, y * h + r)))).resize((1, 1), Image.BOX).getpixel((0, 0))
 
 class Studio(Affiche):
-    def __init__(self, words=None, format='9:16', acc='#c9643b', fond='charbon', marque=None, entree=None, deco=None, estime=None, **k):
+    def __init__(self, words=None, format='9:16', acc='#c9643b', fond='charbon', marque=None, entree=None, deco=None, estime=None, sous_titres=False, **k):
         super().__init__(words, acc, fond=fond, estime=estime, **k)
         if format not in FORMATS: sys.exit(f'✗ format inconnu : {format} ({", ".join(FORMATS)})')
         if not re.fullmatch('#[0-9a-fA-F]{6}', acc): sys.exit(f'✗ acc doit être une couleur comme #c9643b, pas « {acc} »')
-        self.w, self.h = FORMATS[format]; self.opt = {a: b for a, b in dict(marque=marque, entree=entree, deco=deco).items() if b is not None}
-    def scene(self, phrase, k='titre', th=None, tr=None, legende=True, **r):
-        """legende=False : la voix dit la phrase mais elle ne s'écrit pas"""
+        self.w, self.h = FORMATS[format]; self.opt = {a: b for a, b in dict(marque=marque, entree=entree, deco=deco).items() if b is not None}; self.st = [] if sous_titres and words else None
+    def scene(self, phrase, k='titre', th=None, tr=None, legende=True, titre=None, **r):
+        """legende=False : la voix dit la phrase mais elle ne s'écrit pas ; titre='Juste *ton téléphone*' : un titre court à la place de la phrase dite"""
         if k not in CHOSES: sys.exit(f'✗ scène inconnue : {k} ({", ".join(CHOSES)})')
         if tr and tr not in PASSAGES: sys.exit(f'✗ passage inconnu : {tr} ({", ".join(PASSAGES)})')
         if (th or self.fond) not in FONDS: sys.exit(f'✗ fond inconnu : {th or self.fond} ({", ".join(FONDS)})')
@@ -78,8 +78,23 @@ class Studio(Affiche):
         if t is None:
             if not ws: sys.exit(f'✗ scène « {k} » sans phrase : donne son début avec t=')
             t = ws[0][1] - .14
+        if self.st is not None: self.sous(L)
+        if titre is not None:                    # le titre n'est pas dit : ses mots arrivent vite, au début de la scène
+            garde = self.W, self.i, self.libre; self.W, self.i, self.libre = [], 0, True
+            L = self.lignes(titre, k, dict(t=max(0, t) + .02))[0] if titre else []; self.W, self.i, self.libre = garde
+            for lg in L:
+                for g in lg:
+                    for m in g['m']: m[1] = round(t + (m[1] - t) * .45, 2); m[2] = round(t + (m[2] - t) * .45, 2)
+            legende = True
         s = dict(t=round(max(0, t), 2) if self.S else 0, k=k, th=th or self.fond, tr=tr or 'zoom', lignes=L if legende else [], _w=ws, **r)
         self.S.append(s); return s
+    def sous(self, L):
+        """petits sous-titres : 3 mots au plus, coupés aux signes de ponctuation"""
+        g = []
+        for w in [w for lg in L for s in lg for w in s['m']]:
+            if g and (len(g) > 2 or sum(len(x[0]) for x in g) + len(w[0]) > 22 or g[-1][0][-1] in '.,!?:;'): self.st.append(g); g = []
+            g.append(w)
+        if g: self.st.append(g)
     def ecrire(self, path, fin=1.6, bruits=True, **k):
         if self.i < len(self.W): print(f'⚠ {len(self.W) - self.i} mots de la voix sans scène, à partir de « {self.W[self.i][0]} »')
         D = round(max(self.W[-1][2] if self.W else 0, self.S[-1]['t']) + fin + .049, 1); out = []; base = os.path.dirname(os.path.abspath(path)); nom = os.path.basename(path)[:-5]
@@ -116,7 +131,7 @@ class Studio(Affiche):
             n = len([x for x in os.listdir(f) if x.endswith('.jpg')])
             if not n: sys.exit(f'✗ {v} est trop courte : rien à montrer à {de:.1f} s')
             s['frames'] = dict(dossier=dos, n=n, t0=t0)
-        cfg = dict(engine='studio.html', width=self.w, height=self.h, fps=30, duration=D, acc=self.acc, **self.opt, scenes=out, **k)
+        cfg = dict(engine='studio.html', width=self.w, height=self.h, fps=30, duration=D, acc=self.acc, **self.opt, **({'st': self.st} if self.st else {}), scenes=out, **k)
         json.dump(cfg, open(path, 'w'), ensure_ascii=False); json.dump(sons(out) if bruits else [], open(re.sub(r'\.json$', '_sfx.json', path), 'w'))
         mx = 7 if self.w > self.h else 5
         lent = [f"{s['k']} à {s['t']:.1f} s ({s['e'] - s['t']:.1f} s)" for s in out[:-1] if s['e'] - s['t'] > mx and s['k'] not in ('visage', 'carrousel', 'frise', 'plan', 'document')]
@@ -144,6 +159,8 @@ def sons(S):
         elif k == 'schema': a(t + .1, 'whoosh', -7); it(s, .7, .55, 'clic', -4)
         elif k == 'cles': it(s, .2, .28, 'pop', -3)
         elif k == 'anneau': a(t + .1, 'whoosh', -4); [a(t + .8 + q * .35, 'tic', -8) for q in range(int((e - t - .8) / .35))]
+        elif k == 'numero': a(t + .05, 'ui:mechanical/press', 2)
+        elif k == 'offre': b = s.get('barreT', t + .7); q = s.get('prixT', b + .35); g = s.get('garantieT', q + .9); z = s.get('boutonT', g + 1); a(t + .1, 'pop', -4); s.get('ancien') and a(b, 'whoosh', -7); a(q, 'ding', -3); s.get('garantie') and a(g, 'pop', -5); s.get('bouton') and (a(z, 'pop', -2), a(z + .4, 'whoosh', -7))
         elif k == 'colonnes': it(s, .3, .45, 'whoosh', -6); it(s, .75, .45, 'pop', -4)
         elif k == 'seuil': [a(x.get('passe', x.get('t', t + 1.3 + q * .7)) + .15, 'ding', -5) for q, x in enumerate(s['items'])]; it(s, .2, .16, 'pop', -7)
         elif k == 'jetons': it(s, .25, .5, 'pop', -2)

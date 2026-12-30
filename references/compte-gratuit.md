@@ -9,13 +9,15 @@ Le kit marche dans un projet claude.ai normal, avec l'exécution de code. Trois 
 | Rendu | `rendu_gratuit.py`, par morceaux | une commande trop longue est coupée |
 
 L'usage est limité par période de quelques heures : **une vidéo par conversation, 15 à 25 s si la personne ne demande rien d'autre**, peu de messages, pas de
-longues lectures. Ne lis que ce fichier, puis `references/dynamique.md` et la partie « Le montage » de
+longues lectures. Ne lis que ce fichier, `catalogue-styles.md` et le guide du style choisi ; pour Rythme ou Mascotte : `references/dynamique.md` et la partie « Le montage » de
 `.claude/skills/videos-educatives-dynamiques/SKILL.md`. Le reste (`codes.md`, `lookbook.md`…) seulement si on te le demande.
 
 **Après l'installation, obligatoire** : quand la personne demande d'installer le kit ou le découvre, dis-lui que tout est installé et envoie `bienvenue.mp4` dans la même réponse, sans attendre qu'elle la demande.
 
+**Les styles par leur nom** (Pub, Affiche, Nuit, Magazine, Bonhomme, Cinéma, Silence, Rythme, Douceur, Prestige, Papier, Mascotte, Objets, Décor, Maison 3D) : lis `catalogue-styles.md`. « Montre-moi les styles » : envoie les images `catalogue-styles-1.jpg` et `-2.jpg`. **La personne choisit librement**, n'impose rien selon son métier ; tu conseilles seulement si elle dit « aide-moi à choisir ».
+
 ## Le déroulé (3 messages de la personne, pas plus)
-1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (pour qui, quelle fin elle veut,
+1. **Elle donne son sujet.** Pose les questions qui manquent en un seul message (quel style, avec les deux images du catalogue ; pour qui, quelle fin elle veut,
    photos ou logo). Envoie dans la même réponse 3 hooks notés sur 10 et le script complet avec le meilleur : 45 à 65 mots,
    **une phrase par ligne**, avec la fin qu'elle a choisie :
    WhatsApp, page à visiter, abonnement, question, phrase forte, ou « Commente mot pour recevoir … » (mot en minuscules). Aucune n'est obligatoire.

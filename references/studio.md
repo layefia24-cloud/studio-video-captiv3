@@ -1,4 +1,4 @@
-# Famille K « Studio premium » (codes K1 à K88) : longues 16:9 et courtes 9:16
+# Famille K « Studio premium » (codes K1 à K90) : longues 16:9 et courtes 9:16
 
 Le style le plus sobre et le plus classe du kit : fond calme, **une seule couleur** déclinée en quatre, textes fins avec un mot fort, tout se révèle du flou au net. Pour une vidéo YouTube, une formation, une vidéo d'expert, une offre haut de gamme, avec ou sans personne filmée.
 
@@ -31,6 +31,8 @@ Valeurs sûres : terracotta `#c9643b`, or `#b8863b`, bleu cobalt `#2f5bd8`, vert
 `/` = à la ligne. Texte simple = fin. `*mot fort, en couleur*`, `+gras+`, `#gras en couleur#`, `=dans un cadre=`, `[dans un cadre vif]`, `{petite étiquette}`, `_italique élégant_`, `&écriture à la main&`, `~barré~`, `^en contour^`.
 Réglages communs : `x`, `y` (0 à 1), `aligne` (`centre`, `gauche`, `droite`, `escalier`), `gros=1.2`, `large` (en pixels), `entree=` (`eparse` : les lettres arrivent dans le désordre ; voir aussi « Les effets »), `legende=False` (la phrase est dite, pas écrite).
 `'@mot'` dans un réglage = le moment où ce mot est dit ; `'@mot-0.2'`, `'@mot~2'` (2e fois).
+
+`titre='Juste / *ton téléphone*'` : un titre court à la place de la phrase dite (`titre=''` = aucun). `Studio(…, sous_titres=True)` : la phrase dite s’écrit en petit, en bas, mot à mot.
 
 ## Les scènes
 `items` accepte `'texte'` ou `dict(s='texte', t='@mot', …)`. `n` = un objet du kit (`python3 scripts/objets.py <mot>`) ou une image PNG détourée de `proj/`. `image` = une photo de `proj/`, un objet du kit, ou un petit dessin d'écran : `page`, `texte`, `video`, `graphe`.
@@ -90,6 +92,8 @@ Réglages communs : `x`, `y` (0 à 1), `aligne` (`centre`, `gauche`, `droite`, `
 | K61 | `document` | On lit la page : la ligne en cours est nette, les autres s’effacent | `texte=['ligne', dict(s='titre', g=1)]`, `nom` |
 | K62 | `roue` | Le début de la phrase reste, le dernier mot tourne | phrase courte + `mots=['parfum', 'tissu']` (l’avant-dernier défile, le dernier reste) |
 | K63 | `classement` | Des rangées, chaque image vole vers la sienne | `rangs=[dict(s='À garder', items=[images])]` (2 à 4 rangées de 6 au plus) |
+| K89 | `offre` | La fin d’une pub : produit, prix barré puis vrai prix, garantie, bouton, flèche | `image`, `prix`, `ancien`, `reduc`, `note`, `garantie`, `garantie2`, `bouton`, `fleche=0` (voir `pub-offre.md`) |
+| K90 | `numero` | Un chiffre géant plein écran | `n=1` |
 
 **La vidéo de la personne** (`visage`) : mets-la dans `proj/`. Si c'est elle qui parle, son image reste calée sur sa voix toute seule (sa voix = `voix_finale.wav`, même début que la vidéo). `debut=12.5` montre un autre passage.
 **Chiffres, avis, citations** : seulement les vrais de la personne. Sinon, écris « exemple » à l'écran.
@@ -105,6 +109,8 @@ Réglages communs : `x`, `y` (0 à 1), `aligne` (`centre`, `gauche`, `droite`, `
 | K31 | `plein` : la couleur de la marque, rayons doux | prix, appel à l'action (une seule fois) |
 | K64 | `nuit` : noir doux, grille de points qui avance lentement | logiciel, outils, personne détourée |
 | K65 | `brume` : brume de la couleur en haut, blanc en bas | calendrier, résultat, douceur |
+
+Pour une pub (`pub-offre.md`) : `sable` (crème uni) et `encre` (noir uni), avec des arcs fins dans deux coins ; `plein` avec `deco='arcs'`.
 
 Deux ou trois fonds par vidéo, pas plus.
 

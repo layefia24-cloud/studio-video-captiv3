@@ -463,3 +463,5 @@ Fond calme, une seule couleur déclinée, textes fins avec un mot fort. Se monte
 | K86 | Effet : Le texte s’écrit à la machine | `entree='machine'` | ✅ |
 | K87 | Effet : Le texte monte de derrière une ligne | `entree='monte'` | ✅ |
 | K88 | Effet : Scène `visage` : des photos flottent autour de la personne | `autour=[images]` | ✅ |
+| K89 | Fin de pub : produit, prix barré, vrai prix, garantie, bouton et flèche | `offre` | ✅ |
+| K90 | Un chiffre géant plein écran | `numero` | ✅ |

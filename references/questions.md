@@ -20,6 +20,8 @@ Si le brief ne le dit pas clairement, commence par cette question seule, puis ad
 | **Démo d'interface (application ou site web)** | SaaS, applications, boutiques en ligne, formations en ligne | Stageshow SS (★), téléphone E11, cartes d'interface L2, A10, B10, B18 | captures d'écran ou enregistrement de l'écran, liste des étapes à montrer |
 | **Pub en motion design (produit ou service)** | e-commerçants, entreprises, prestataires | Produit : P3 sans visage (★, photo dans un cadre + pastilles), P9, P16, B9, B16, E11, **dynamique e-commerce** (vidéo courte sans visage avec mascotte, vraies photos du produit, une identité par bénéfice, fin « commente MOT pour recevoir le lien » : skill `videos-educatives-dynamiques`) ; haut de gamme : K5, K9, K13, K14 ; Service : K3, K15, K11, E3, E4, E5, P17 ; appel à l'action L17 ou E15 | photos du produit ou du service, logo, l'offre exacte (prix seulement s'il est donné) |
 
+**Pour le style, montre d'abord les 15 noms** (`catalogue-styles.md` et ses deux images) : la personne choisit librement. Le tableau ci-dessus sert seulement si elle demande un conseil.
+
 Les couleurs du style s'adaptent toujours à la marque de la personne (logo, couleurs, ou image de sa vidéo) : demande-les (question 8 bis) et applique-les avec `palette.py` (`"ed"` pour l'éditorial crème, `"palette"` pour les autres styles).
 
 ## Bien se comprendre (le plus important)

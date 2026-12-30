@@ -17,9 +17,11 @@ def run(c, **k):
     if r.returncode: sys.exit(f'✗ {os.path.basename(str(c[1]))} : {(r.stderr or r.stdout)[-900:]}')
     return r.stdout
 P = f'{d}/proj'; os.makedirs(P, exist_ok=True)
+if not os.path.exists(f'{d}/{n}/build.py') and os.path.exists(f'{d}/{n}/config.json'):      # styles écrits en config.json (Douceur, Papier) : pas besoin de build.py
+    open(f'{d}/{n}/build.py', 'w').write(f"import shutil, subprocess, sys\nshutil.copy('config.json', '../proj/{n}.json')\nsubprocess.run([sys.executable, {K + '/motion_sfx.py'!r}, 'config.json', '--out', '../proj/{n}_sfx.json'], check=True)\n")
 print(run([PY, 'build.py'], cwd=f'{d}/{n}').strip()); os.chdir(P)
 cfg = json.load(open(f'{n}.json')); D = cfg['duration']
-ENG = cfg.get('engine', 'dyn.html')  # dyn.html, cine.html (famille C), affiche.html (famille D) ou studio.html (famille K)
+ENG = cfg.get('engine') or ('dyn.html' if 'beats' in cfg else 'engine.html')  # engine.html (styles Douceur et Papier), dyn.html, cine.html (famille C), affiche.html (famille D) ou studio.html (famille K)
 L, H = cfg.get('width', 1080), cfg.get('height', 1920); FMT = {(1920, 1080): '16:9', (1080, 1920): '9:16', (1080, 1350): '4:5', (1080, 1080): ''}.get((L, H), ''); LONG = L > H
 manque = [x for x in {v for b in cfg.get('beats', []) for w in b.get('w', []) for v in (w.get('src'), w.get('img'), w.get('a'), w.get('b')) if isinstance(v, str) and '.' in v} if not os.path.exists(x)]
 if manque: sys.exit('✗ images introuvables dans proj/ : ' + ', '.join(manque))
